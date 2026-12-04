@@ -231,6 +231,58 @@ def policy_policy(messages: Sequence[Message], tools: Sequence[dict[str, Any]]) 
     )
 
 
+# ---- budget ------------------------------------------------------------------------------------
+
+
+def budget_policy(messages: Sequence[Message], tools: Sequence[dict[str, Any]]) -> LLMResponse:
+    task = task_of(messages)
+    fund_id = str(task.get("fund_id", ""))
+    plan = [("get_fund_variance", {"fund_id": fund_id}),
+            ("get_fund_spend_breakdown", {"fund_id": fund_id})]  # fmt: skip
+    done = called(messages)
+    for n, (name, args) in enumerate(plan, start=1):
+        if name not in done:
+            return call(name, n, **args)
+    results = dict(tool_results(messages))
+    variance = (results.get("get_fund_variance") or {}).get("variance") or {}
+    breakdown = (results.get("get_fund_spend_breakdown") or {}).get("breakdown") or {}
+    drivers = [
+        {"ref": f"category:{c['expense_category']}", "amount": c["amount"],
+         "note": f"{c['entries']} ledger entries in {c['expense_category']} this fiscal year."}
+        for c in breakdown.get("by_category", [])[:2]
+    ] + [
+        {"ref": f"po:{p['po_id']}", "amount": p["amount"],
+         "note": f"Open commitment to {p['vendor_id']} issued {p['issued_on']}."}
+        for p in breakdown.get("open_commitments", [])[:1]
+    ]  # fmt: skip
+    risk = variance.get("risk_level", "ok")
+    if variance:
+        summary = (
+            f"{fund_id}: spent {variance['actual']} of {variance['budget']} with "
+            f"{variance['days_elapsed']} of {variance['days_in_year']} days elapsed; burn rate "
+            f"{variance['burn_rate_per_day']} per day projects {variance['projected_actual']} plus "
+            f"{variance['commitments']} open commitments, {variance['projected_overrun_pct']}% "
+            f"against budget. Risk level: {risk}."
+        )
+    else:
+        summary = f"{fund_id}: no budget position was found."
+    follow_ups = (
+        ["Confirm whether the largest open commitments are still required this fiscal year.",
+         "Review planned spend in the largest categories for the remaining months."]
+        if risk != "ok" else []
+    )  # fmt: skip
+    return final(
+        {
+            "fund_id": fund_id,
+            "risk_level": risk,
+            "summary": summary,
+            "drivers": drivers,
+            "follow_ups": follow_ups,
+            "evidence_refs": [f"fund:{fund_id}"] + [d["ref"] for d in drivers],
+        }
+    )
+
+
 # ---- briefing ----------------------------------------------------------------------------------
 
 
@@ -271,4 +323,5 @@ COOPERATIVE: dict[str, Policy] = {
     "reconciliation": reconciliation_policy,
     "policy": policy_policy,
     "briefing": briefing_policy,
+    "budget": budget_policy,
 }

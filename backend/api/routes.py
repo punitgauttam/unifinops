@@ -16,6 +16,7 @@ from backend.services.approvals import ApprovalError, Decision, decide
 from backend.store import ApprovalRec, SqlStore
 from workflows.common import WorkflowResult
 from workflows.wf1_invoice import run_wf1
+from workflows.wf3_funds import run_wf3
 
 router = APIRouter()
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
@@ -45,6 +46,17 @@ def upload_invoice(
     if not data.startswith(b"%PDF"):
         raise HTTPException(415, "only PDF invoices are accepted")
     return run_wf1(workflow_deps(session), data, user.id, idempotency_key)
+
+
+@router.post("/wf3/scans", tags=["workflows"])
+def fund_scan(
+    session: SessionDep,
+    user: UserDep,
+    idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
+) -> WorkflowResult:
+    """On-demand WF3 scan (the scheduled job runs the same code). Advisory only."""
+    require_role(user, "fund_owner", "finance_approver")
+    return run_wf3(workflow_deps(session), user.id, idempotency_key=idempotency_key)
 
 
 @router.get("/runs/{run_id}", tags=["workflows"])

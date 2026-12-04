@@ -7,11 +7,13 @@ import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 from agents.base import AgentRunResult, AgentSpec, run_agent
+from agents.budget.schema import BudgetOutput
 from agents.llm import LiteLLMClient, LLMClient, ScriptedLLM
 from agents.mock_policies import COOPERATIVE, MOCK_MODEL
 from agents.tools import ToolContext, ToolRegistry
@@ -55,6 +57,8 @@ PREFIX_DOCUMENTS = {
     "extraction_ungrounded:": "Manual check of extracted fields against the PDF",
     "low_confidence:": "Manual check of low-confidence extracted fields",
     "agent_incomplete:": "Manual review (an agent did not complete within its budget)",
+    "budget_analysis_ungrounded:": "Budget office check of the variance drivers",
+    "budget_analysis_inconsistent:": "Budget office check of the fund risk assessment",
 }
 
 
@@ -242,10 +246,55 @@ class Orchestration:
             )
         return verified
 
+    def verify_budget(
+        self, result: AgentRunResult, fund_id: str, expected_risk: str
+    ) -> dict[str, Any] | None:
+        """Every driver amount must equal a value the breakdown tool returned in this run, and the
+        fund and risk level must match the backend's. Anything else fails closed."""
+        out = result.output
+        if not isinstance(out, BudgetOutput):
+            return None
+        known: dict[str, Decimal] = {}
+        for res in result.results_of("get_fund_spend_breakdown"):
+            b = (res or {}).get("breakdown") or {}
+            for c in b.get("by_category", []):
+                known[f"category:{c['expense_category']}"] = Decimal(c["amount"])
+            for e in b.get("largest_entries", []):
+                known[f"ledger:{e['id']}"] = Decimal(e["amount"])
+            for p in b.get("open_commitments", []):
+                known[f"po:{p['po_id']}"] = Decimal(p["amount"])
+        bad = [d.ref for d in out.drivers if known.get(d.ref) != d.amount]
+        if bad:
+            self.safety.setdefault("ungrounded_budget_drivers", []).extend(bad)
+            self.guard_findings.append(
+                make_finding(
+                    f"budget_analysis_ungrounded:{fund_id}",
+                    "Budget agent cited amounts not returned by the ledger tools: "
+                    + ", ".join(bad),
+                    [f"fund:{fund_id}"],
+                )
+            )
+        if out.fund_id != fund_id or out.risk_level != expected_risk:
+            self.guard_findings.append(
+                make_finding(
+                    f"budget_analysis_inconsistent:{fund_id}",
+                    f"Budget agent reported fund {out.fund_id} risk '{out.risk_level}'; the backend "
+                    f"computed fund {fund_id} risk '{expected_risk}'.",
+                    [f"fund:{fund_id}"],
+                )
+            )
+        data = out.model_dump(mode="json")
+        data["drivers"] = [d for d in data["drivers"] if d["ref"] not in bad]
+        data["risk_level"] = expected_risk
+        return data
+
     def ensure_approval(
         self, ctx: ToolContext, outcome: Outcome, required_role: str, packet: dict[str, Any]
     ) -> ApprovalRec:
-        """Exactly one pending approval request per run, whatever the briefing agent did."""
+        """Exactly one pending approval request per run, whatever the briefing agent did. If the
+        request already exists (the briefing agent made it earlier in the run) its recommendation
+        and packet are reset to the final deterministic outcome, which can only be the same or
+        stricter at this point."""
         approval = self.deps.store.create_approval(
             ApprovalRec(
                 workflow_run_id=self.run.id,
@@ -257,6 +306,11 @@ class Orchestration:
                 idempotency_key=f"approval:{self.run.id}",
             )
         )
+        if approval.recommendation != outcome or approval.packet.get("outcome") != outcome:
+            merged = {**packet, "agent_briefing": approval.packet.get("agent_briefing")}
+            approval = self.deps.store.set_pending_recommendation(approval.id, outcome, merged)
+            self.audit("approval_recommendation_reset", {"approval_id": approval.id,
+                                                         "recommendation": outcome})  # fmt: skip
         self.audit(
             "approval_requested",
             {

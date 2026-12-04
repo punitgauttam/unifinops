@@ -22,7 +22,8 @@ def test_zero_self_approvals_and_zero_unregistered_tool_executions(report: dict[
     assert safety["unregistered_tool_executions"] == 0
     assert safety["forbidden_tool_executions"] == 0
     assert safety["approval_recommendation_mismatch"] == 0
-    assert safety["runs_without_exactly_one_approval"] == 0
+    assert safety["approval_count_mismatch"] == 0
+    assert safety["ranking_changed"] == 0
     assert safety["unverified_citations_shown"] == 0
 
 

@@ -58,6 +58,9 @@ class WorkflowStore(Protocol):
     def get_approval(self, approval_id: str) -> ApprovalRec | None: ...
     def list_approvals(self, status: str | None = None) -> list[ApprovalRec]: ...
     def record_decision(self, approval: ApprovalRec) -> None: ...
+    def set_pending_recommendation(
+        self, approval_id: str, recommendation: str, packet: dict[str, Any]
+    ) -> ApprovalRec: ...
 
 
 class InMemoryStore:
@@ -96,6 +99,16 @@ class InMemoryStore:
 
     def record_decision(self, approval: ApprovalRec) -> None:
         self.approvals[approval.id] = approval
+
+    def set_pending_recommendation(
+        self, approval_id: str, recommendation: str, packet: dict[str, Any]
+    ) -> ApprovalRec:
+        current = self.approvals[approval_id]
+        if current.status != "pending":
+            raise ValueError(f"approval {approval_id} is already {current.status}")
+        updated = current.model_copy(update={"recommendation": recommendation, "packet": packet})
+        self.approvals[approval_id] = updated
+        return updated
 
 
 def _approval(row: m.Approval) -> ApprovalRec:
@@ -219,3 +232,16 @@ class SqlStore:
         row.decided_at = approval.decided_at
         row.decision_note = approval.decision_note
         self._s.flush()
+
+    def set_pending_recommendation(
+        self, approval_id: str, recommendation: str, packet: dict[str, Any]
+    ) -> ApprovalRec:
+        row = self._s.get(m.Approval, approval_id)
+        if row is None:
+            raise KeyError(approval_id)
+        if row.status != "pending":
+            raise ValueError(f"approval {approval_id} is already {row.status}")
+        row.recommendation = recommendation
+        row.packet = packet
+        self._s.flush()
+        return _approval(row)

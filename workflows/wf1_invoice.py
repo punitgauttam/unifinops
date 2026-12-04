@@ -1,6 +1,7 @@
 """WF1 invoice-to-approval: a small hand-written deterministic state machine.
 
-RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> POLICY_REVIEW -> BRIEFING -> AWAITING_HUMAN
+RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> BUDGET_REVIEW -> POLICY_REVIEW -> BRIEFING
+-> AWAITING_HUMAN
 
 Agents gather and explain evidence. Deterministic services and the guards below decide the outcome,
 and the outcome only ever moves toward more scrutiny when something is missing or fails.
@@ -14,6 +15,7 @@ from decimal import Decimal
 from typing import Any
 
 from agents.briefing.agent import SPEC as BRIEFING
+from agents.budget.agent import SPEC as BUDGET
 from agents.intake.agent import SPEC as INTAKE
 from agents.intake.schema import IntakeOutput
 from agents.policy.agent import SPEC as POLICY
@@ -24,6 +26,7 @@ from backend.documents import pdf_text
 from backend.domain.findings import Finding, decide_outcome, make_finding, merge_findings
 from backend.domain.models import InvoiceData
 from backend.services.checks import evaluate_invoice
+from backend.services.fund_monitor import compute_variance
 from backend.store import RunRec
 from workflows.common import (
     MAX_TRANSITIONS,
@@ -75,6 +78,7 @@ class WF1:
         self.check_findings: list[Finding] = []
         self.reconciliation: ReconciliationOutput | None = None
         self.policy: PolicyOutput | None = None
+        self.budget: dict[str, Any] | None = None
         self.citations: list[dict[str, Any]] = []
         self.briefing: dict[str, Any] | None = None
         self.approval_id: str | None = None
@@ -127,6 +131,21 @@ class WF1:
         result = self.o.run_agent(RECONCILIATION, task, self.o.context(invoice=invoice))
         if isinstance(result.output, ReconciliationOutput):
             self.reconciliation = result.output
+        return "BUDGET_REVIEW"
+
+    def budget_review(self) -> str:
+        """Explains the charged fund's position; the budget pass/fail stays deterministic."""
+        repo = self.o.deps.repo
+        po = repo.get_po(self.invoice.po_id) if self.invoice and self.invoice.po_id else None
+        fund = repo.get_fund(po.fund_id) if po else None
+        position = repo.get_budget_position(fund.id) if fund else None
+        if fund is None or position is None:
+            return "POLICY_REVIEW"
+        risk = compute_variance(position, repo.as_of(), self.o.deps.cfg).risk_level
+        result = self.o.run_agent(
+            BUDGET, {"fund_id": fund.id}, self.o.context(invoice=self.invoice)
+        )
+        self.budget = self.o.verify_budget(result, fund.id, risk)
         return "POLICY_REVIEW"
 
     def policy_review(self) -> str:
@@ -155,6 +174,7 @@ class WF1:
             "citations": self.citations,
             "reconciliation": self.reconciliation.model_dump(mode="json") if self.reconciliation else None,
             "policy": self.policy.model_dump(mode="json") if self.policy else None,
+            "budget": self.budget,
             "synthetic": True,
             "notice": SYNTHETIC_NOTICE,
         }  # fmt: skip
@@ -174,11 +194,17 @@ class WF1:
             "context_summary": " ".join(
                 s for s in (
                     self.reconciliation.summary if self.reconciliation else "",
+                    self.budget["summary"] if self.budget else "",
                     self.policy.summary if self.policy else "",
                 ) if s
             ),
         }  # fmt: skip
         result = self.o.run_agent(BRIEFING, task, ctx)
+        findings = self.final_findings()  # the briefing agent itself may have failed closed
+        outcome = decide_outcome(findings)
+        packet["outcome"] = outcome
+        packet["findings"] = [f.model_dump(mode="json") for f in findings]
+        packet["required_documents"] = required_documents(findings)
         self.briefing = self.o.check_briefing(result.output, outcome)
         approval = self.o.ensure_approval(ctx, outcome, REQUIRED_ROLE, packet)
         self.approval_id = approval.id
@@ -199,6 +225,7 @@ class WF1:
             "EXTRACTING": self.extracting,
             "CHECKING": self.checking,
             "RECONCILING": self.reconciling,
+            "BUDGET_REVIEW": self.budget_review,
             "POLICY_REVIEW": self.policy_review,
             "BRIEFING": self.briefing_state,
         }

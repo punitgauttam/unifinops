@@ -16,6 +16,7 @@ from backend.domain.models import (
     FundRec,
     GrnRec,
     InvoiceRec,
+    LedgerEntryRec,
     PoLineRec,
     PoRec,
     RequisitionRec,
@@ -151,10 +152,41 @@ class SqlRepository:
         return BudgetPosition(
             fund_id=fund_id,
             fiscal_year=b.fiscal_year,
+            fy_start=b.fy_start,
+            fy_end=b.fy_end,
             budget=b.budget_amount,
             actual=Decimal(actual or 0),
             commitments=Decimal(commitments or 0),
         )
+
+    def list_ledger_entries(
+        self, fund_id: str, start: dt.date, end: dt.date
+    ) -> list[LedgerEntryRec]:
+        rows = self._s.scalars(
+            select(m.LedgerEntry)
+            .where(m.LedgerEntry.fund_id == fund_id, m.LedgerEntry.posted_on.between(start, end))
+            .order_by(m.LedgerEntry.posted_on, m.LedgerEntry.id)
+        )
+        return [
+            LedgerEntryRec(
+                id=e.id,
+                fund_id=e.fund_id,
+                posted_on=e.posted_on,
+                amount=e.amount,
+                expense_category=e.expense_category,
+                description=e.description,
+                source_ref=e.source_ref,
+            )
+            for e in rows
+        ]
+
+    def list_open_pos(self, fund_id: str) -> list[PoRec]:
+        ids = self._s.scalars(
+            select(m.PurchaseOrder.id)
+            .where(m.PurchaseOrder.fund_id == fund_id, m.PurchaseOrder.status == "open")
+            .order_by(m.PurchaseOrder.id)
+        )
+        return [po for po in (self.get_po(pid) for pid in list(ids)) if po is not None]
 
     def get_requisition(self, requisition_id: str) -> RequisitionRec | None:
         r = self._s.get(m.Requisition, requisition_id)

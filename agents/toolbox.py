@@ -12,6 +12,7 @@ from backend.documents import pdf_text
 from backend.domain.models import InvoiceData
 from backend.services.budget import available_balance, check_fund_restriction
 from backend.services.duplicates import find_duplicates
+from backend.services.fund_monitor import compute_variance, fund_breakdown
 from backend.services.matching import three_way_match
 from backend.services.money import cents
 from backend.services.split_purchase import check_split_purchase
@@ -202,6 +203,22 @@ def get_budget_position(ctx: ToolContext, args: FundArgs) -> dict[str, Any]:
     }
 
 
+def get_fund_variance(ctx: ToolContext, args: FundArgs) -> dict[str, Any]:
+    """Deterministic burn rate, projection, and variance as of the repository date."""
+    position = ctx.repo.get_budget_position(args.fund_id)
+    fund = ctx.repo.get_fund(args.fund_id)
+    if position is None or fund is None:
+        return {"variance": None}
+    variance = compute_variance(position, ctx.repo.as_of(), ctx.cfg, fund.name, fund.owner_user_id)
+    return {"variance": variance.model_dump(mode="json")}
+
+
+def get_fund_spend_breakdown(ctx: ToolContext, args: FundArgs) -> dict[str, Any]:
+    """Ledger totals by category and month, largest entries, and largest open commitments."""
+    breakdown = fund_breakdown(ctx.repo, args.fund_id)
+    return {"breakdown": breakdown.model_dump(mode="json") if breakdown else None}
+
+
 # ---- briefing ----------------------------------------------------------------------------------
 
 
@@ -246,6 +263,8 @@ ALL_TOOLS = [
     Tool("check_fund_restriction", "Deterministic fund-restriction check for a PO or requisition.", SubjectArgs, check_fund_restriction_tool),
     Tool("get_fund", "Read a fund record (category, restrictions, owner).", FundArgs, get_fund),
     Tool("get_budget_position", "Read a fund's budget, actuals, commitments, and available balance.", FundArgs, get_budget_position),
+    Tool("get_fund_variance", "Deterministic burn rate, year-end projection, and variance for a fund.", FundArgs, get_fund_variance),
+    Tool("get_fund_spend_breakdown", "Ledger spend by category and month, largest entries, open commitments.", FundArgs, get_fund_spend_breakdown),
     Tool("create_approval_request", "Create a PENDING approval request for a human (does not approve).", ApprovalRequestArgs, create_approval_request, creates_state=True),
 ]  # fmt: skip
 

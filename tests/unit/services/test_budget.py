@@ -1,3 +1,4 @@
+import datetime as dt
 from decimal import Decimal
 
 from backend.domain.models import BudgetPosition
@@ -10,6 +11,8 @@ def position(budget: str = "1000", actual: str = "600", commitments: str = "300"
     return BudgetPosition(
         fund_id="SYN-F-99",
         fiscal_year="2025-26",
+        fy_start=dt.date(2025, 7, 1),
+        fy_end=dt.date(2026, 6, 30),
         budget=Decimal(budget),
         actual=Decimal(actual),
         commitments=Decimal(commitments),

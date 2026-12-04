@@ -92,9 +92,21 @@ class InvoiceRec(_Frozen):
 class BudgetPosition(_Frozen):
     fund_id: str
     fiscal_year: str
+    fy_start: dt.date
+    fy_end: dt.date
     budget: Decimal
     actual: Decimal
     commitments: Decimal
+
+
+class LedgerEntryRec(_Frozen):
+    id: str
+    fund_id: str
+    posted_on: dt.date
+    amount: Decimal
+    expense_category: str
+    description: str
+    source_ref: str | None
 
 
 class RequisitionRec(_Frozen):

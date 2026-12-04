@@ -14,6 +14,7 @@ from backend.domain.models import (
     FundRec,
     GrnRec,
     InvoiceRec,
+    LedgerEntryRec,
     PoLineRec,
     PoRec,
     RequisitionRec,
@@ -124,10 +125,28 @@ class JsonRepository:
         return BudgetPosition(
             fund_id=fund_id,
             fiscal_year=b["fiscal_year"],
+            fy_start=start,
+            fy_end=end,
             budget=Decimal(b["budget_amount"]),
             actual=actual,
             commitments=commitments,
         )
+
+    def list_ledger_entries(
+        self, fund_id: str, start: dt.date, end: dt.date
+    ) -> list[LedgerEntryRec]:
+        rows = [
+            LedgerEntryRec.model_validate(e)
+            for e in self._ledger
+            if e["fund_id"] == fund_id and start <= dt.date.fromisoformat(e["posted_on"]) <= end
+        ]
+        return sorted(rows, key=lambda e: (e.posted_on, e.id))
+
+    def list_open_pos(self, fund_id: str) -> list[PoRec]:
+        ids = sorted(
+            pid for pid, p in self._pos.items() if p["fund_id"] == fund_id and p["status"] == "open"
+        )
+        return [po for po in (self.get_po(pid) for pid in ids) if po is not None]
 
     def get_requisition(self, requisition_id: str) -> RequisitionRec | None:
         r = self._reqs.get(requisition_id)

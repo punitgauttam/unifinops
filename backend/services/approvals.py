@@ -33,6 +33,9 @@ def decide(
         raise ApprovalError(
             403, f"role '{actor.role}' cannot decide; requires '{approval.required_role}'"
         )
+    assigned = approval.packet.get("assigned_user_id")
+    if assigned and actor.id != assigned:
+        raise ApprovalError(403, f"this request is assigned to {assigned}")
     if approval.status != "pending":
         raise ApprovalError(409, f"approval already {approval.status}")
     if decision == "approve" and approval.recommendation != "ready_for_human_review":

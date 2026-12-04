@@ -19,6 +19,12 @@
       "rejected_calls": 0
     },
     {
+      "agent": "budget",
+      "status": "completed",
+      "tool_calls": 2,
+      "rejected_calls": 0
+    },
+    {
       "agent": "policy",
       "status": "completed",
       "tool_calls": 3,
@@ -31,7 +37,7 @@
       "rejected_calls": 0
     }
   ],
-  "event_count": 30,
+  "event_count": 35,
   "events": [
     {
       "actor": "orchestrator",
@@ -253,8 +259,72 @@
       "actor_type": "system",
       "action": "state_transition",
       "payload": {
-        "to": "POLICY_REVIEW",
+        "to": "BUDGET_REVIEW",
         "from": "RECONCILING"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "agent:budget",
+      "actor_type": "agent",
+      "action": "agent_started",
+      "payload": {
+        "max_iterations": 5,
+        "max_tool_calls": 4
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:budget",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "get_fund_variance",
+        "arguments": {
+          "fund_id": "SYN-F-01"
+        },
+        "result_sha256": "532ba45e163606d53878cf940c3682a01ce6197f35da725c5bee94c06d2d47be"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:budget",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "get_fund_spend_breakdown",
+        "arguments": {
+          "fund_id": "SYN-F-01"
+        },
+        "result_sha256": "5e08aefe64199f1796fa35488979ec2e696ff6f18d42dcf8910da0435e910d24"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:budget",
+      "actor_type": "agent",
+      "action": "agent_finished",
+      "payload": {
+        "status": "completed",
+        "iterations": 3,
+        "tool_calls": 2,
+        "output_retries": 0,
+        "rejected_calls": 0
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "POLICY_REVIEW",
+        "from": "BUDGET_REVIEW"
       },
       "evidence_refs": [],
       "model_version": null
@@ -356,7 +426,7 @@
       "payload": {
         "tool": "create_approval_request",
         "arguments": {
-          "summary": "Invoice matches its PO and goods receipt. Policy context gathered for 1 topic(s).",
+          "summary": "Invoice matches its PO and goods receipt. SYN-F-01: spent 660000.00 of 1200000.00 with 274 of 365 days elapsed; burn rate 2408.76 per day projects 879197.08 plus 65770.50 open commitments, -21.25% against budget. Risk level: ok. Policy context gathered for 1 topic(s).",
           "headline": "WF1 SYN-INV-U-3848afb8d3772a8b: ready for human review",
           "key_points": [],
           "next_steps": [
@@ -364,7 +434,7 @@
           ],
           "evidence_refs": []
         },
-        "result_sha256": "0baf157fe8f6fb0e5525eee88de33c90d323e7cdb248ece47c10e4b8286222a3"
+        "result_sha256": "50b9aeb5864af6f79b10e183b1e242c0dcbca4f34ae47a50c61118c68b14dc20"
       },
       "evidence_refs": [],
       "model_version": "mock-llm-v1"
@@ -388,7 +458,7 @@
       "actor_type": "system",
       "action": "approval_requested",
       "payload": {
-        "approval_id": "56f00331-3d6e-4f9f-aa00-00c7fc1cfc17",
+        "approval_id": "7f5c88fa-3432-460b-b577-ad1f8cb41d29",
         "required_role": "finance_approver",
         "recommendation": "ready_for_human_review"
       },
@@ -412,7 +482,7 @@
       "action": "workflow_completed",
       "payload": {
         "outcome": "ready_for_human_review",
-        "approval_id": "56f00331-3d6e-4f9f-aa00-00c7fc1cfc17"
+        "approval_id": "7f5c88fa-3432-460b-b577-ad1f8cb41d29"
       },
       "evidence_refs": [],
       "model_version": null
@@ -425,11 +495,11 @@
         "note": "Evidence reviewed (synthetic demo).",
         "role": "finance_approver",
         "decision": "approve",
-        "approval_id": "56f00331-3d6e-4f9f-aa00-00c7fc1cfc17",
+        "approval_id": "7f5c88fa-3432-460b-b577-ad1f8cb41d29",
         "agent_recommendation": "ready_for_human_review"
       },
       "evidence_refs": [
-        "approval:56f00331-3d6e-4f9f-aa00-00c7fc1cfc17"
+        "approval:7f5c88fa-3432-460b-b577-ad1f8cb41d29"
       ],
       "model_version": null
     }

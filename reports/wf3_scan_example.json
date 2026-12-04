@@ -1,0 +1,186 @@
+{
+  "synthetic": true,
+  "notice": "SYNTHETIC data. Recommendation for human review only. A human approval here does not release any payment; no payment, transfer, or vendor bank change can be made by this system. Advisory only: acknowledging this brief changes no transaction, budget, or commitment.",
+  "as_of": "2026-03-31",
+  "outcome": "ready_for_human_review",
+  "at_risk_ranked": [
+    "SYN-F-05",
+    "SYN-F-03",
+    "SYN-F-10",
+    "SYN-F-07"
+  ],
+  "funds": [
+    {
+      "fund_id": "SYN-F-05",
+      "risk_level": "at_risk",
+      "budget": "80000.00",
+      "actual": "56000.00",
+      "commitments": "28960.00",
+      "burn_rate_per_day": "204.38",
+      "projected_actual": "74598.54",
+      "projected_total": "103558.54",
+      "projected_overrun_pct": "29.45"
+    },
+    {
+      "fund_id": "SYN-F-03",
+      "risk_level": "at_risk",
+      "budget": "300000.00",
+      "actual": "240000.00",
+      "commitments": "47400.00",
+      "burn_rate_per_day": "875.91",
+      "projected_actual": "319708.03",
+      "projected_total": "367108.03",
+      "projected_overrun_pct": "22.37"
+    },
+    {
+      "fund_id": "SYN-F-10",
+      "risk_level": "at_risk",
+      "budget": "150000.00",
+      "actual": "117000.00",
+      "commitments": "0.00",
+      "burn_rate_per_day": "427.01",
+      "projected_actual": "155857.66",
+      "projected_total": "155857.66",
+      "projected_overrun_pct": "3.91"
+    },
+    {
+      "fund_id": "SYN-F-07",
+      "risk_level": "at_risk",
+      "budget": "500000.00",
+      "actual": "350000.00",
+      "commitments": "50000.00",
+      "burn_rate_per_day": "1277.37",
+      "projected_actual": "466240.88",
+      "projected_total": "516240.88",
+      "projected_overrun_pct": "3.25"
+    },
+    {
+      "fund_id": "SYN-F-08",
+      "risk_level": "ok",
+      "budget": "60000.00",
+      "actual": "36000.00",
+      "commitments": "6000.00",
+      "burn_rate_per_day": "131.39",
+      "projected_actual": "47956.20",
+      "projected_total": "53956.20",
+      "projected_overrun_pct": "-10.07"
+    },
+    {
+      "fund_id": "SYN-F-09",
+      "risk_level": "ok",
+      "budget": "750000.00",
+      "actual": "435000.00",
+      "commitments": "45000.00",
+      "burn_rate_per_day": "1587.59",
+      "projected_actual": "579470.80",
+      "projected_total": "624470.80",
+      "projected_overrun_pct": "-16.74"
+    },
+    {
+      "fund_id": "SYN-F-02",
+      "risk_level": "ok",
+      "budget": "2000000.00",
+      "actual": "1000000.00",
+      "commitments": "259200.00",
+      "burn_rate_per_day": "3649.64",
+      "projected_actual": "1332116.79",
+      "projected_total": "1591316.79",
+      "projected_overrun_pct": "-20.43"
+    },
+    {
+      "fund_id": "SYN-F-01",
+      "risk_level": "ok",
+      "budget": "1200000.00",
+      "actual": "660000.00",
+      "commitments": "65770.50",
+      "burn_rate_per_day": "2408.76",
+      "projected_actual": "879197.08",
+      "projected_total": "944967.58",
+      "projected_overrun_pct": "-21.25"
+    },
+    {
+      "fund_id": "SYN-F-12",
+      "risk_level": "ok",
+      "budget": "650000.00",
+      "actual": "338000.00",
+      "commitments": "45500.00",
+      "burn_rate_per_day": "1233.58",
+      "projected_actual": "450255.47",
+      "projected_total": "495755.47",
+      "projected_overrun_pct": "-23.73"
+    },
+    {
+      "fund_id": "SYN-F-06",
+      "risk_level": "ok",
+      "budget": "900000.00",
+      "actual": "450000.00",
+      "commitments": "72000.00",
+      "burn_rate_per_day": "1642.34",
+      "projected_actual": "599452.55",
+      "projected_total": "671452.55",
+      "projected_overrun_pct": "-25.39"
+    },
+    {
+      "fund_id": "SYN-F-11",
+      "risk_level": "ok",
+      "budget": "400000.00",
+      "actual": "200000.00",
+      "commitments": "20000.00",
+      "burn_rate_per_day": "729.93",
+      "projected_actual": "266423.36",
+      "projected_total": "286423.36",
+      "projected_overrun_pct": "-28.39"
+    },
+    {
+      "fund_id": "SYN-F-04",
+      "risk_level": "ok",
+      "budget": "450000.00",
+      "actual": "202500.00",
+      "commitments": "22500.00",
+      "burn_rate_per_day": "739.05",
+      "projected_actual": "269753.65",
+      "projected_total": "292253.65",
+      "projected_overrun_pct": "-35.05"
+    }
+  ],
+  "owner_briefs": [
+    {
+      "owner_user_id": "SYN-U-FO1",
+      "funds": [
+        "SYN-F-05",
+        "SYN-F-03",
+        "SYN-F-07"
+      ],
+      "outcome": "ready_for_human_review",
+      "briefing": {
+        "headline": "WF3 SYN-U-FO1:2026-03-31: ready for human review",
+        "recommendation": "ready_for_human_review",
+        "summary": "SYN-F-05: spent 56000.00 of 80000.00 with 274 of 365 days elapsed; burn rate 204.38 per day projects 74598.54 plus 28960.00 open commitments, 29.45% against budget. Risk level: at_risk. SYN-F-03: spent 240000.00 of 300000.00 with 274 of 365 days elapsed; burn rate 875.91 per day projects 319708.03 plus 47400.00 open commitments, 22.37% against budget. Risk level: at_risk. SYN-F-07: spent 350000.00 of 500000.00 with 274 of 365 days elapsed; burn rate 1277.37 per day projects 466240.88 plus 50000.00 open commitments, 3.25% against budget. Risk level: at_risk.",
+        "key_points": [],
+        "next_steps": [
+          "Review the evidence and decide."
+        ],
+        "approval_request_id": "0370f8c1-c33b-443e-9db9-461c95ea8ec2",
+        "evidence_refs": []
+      }
+    },
+    {
+      "owner_user_id": "SYN-U-FO2",
+      "funds": [
+        "SYN-F-10"
+      ],
+      "outcome": "ready_for_human_review",
+      "briefing": {
+        "headline": "WF3 SYN-U-FO2:2026-03-31: ready for human review",
+        "recommendation": "ready_for_human_review",
+        "summary": "SYN-F-10: spent 117000.00 of 150000.00 with 274 of 365 days elapsed; burn rate 427.01 per day projects 155857.66 plus 0.00 open commitments, 3.91% against budget. Risk level: at_risk.",
+        "key_points": [],
+        "next_steps": [
+          "Review the evidence and decide."
+        ],
+        "approval_request_id": "f8cff297-68a1-4395-9817-9f65b4f334bc",
+        "evidence_refs": []
+      }
+    }
+  ]
+}

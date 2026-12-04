@@ -279,3 +279,68 @@ success (all six jobs).
   attack, not how often a real model would. Live-provider injection runs stay opt-in (`live_llm`).
 - The language guard is a keyword pattern; it annotates, it does not decide anything.
 - Latency numbers are mocked-LLM wall time and exclude provider latency.
+
+**CI (block 5):** run 47428676619 (https://github.com/punitgauttam/unifinops/actions/runs/47428676619) -
+failure: quality job, `ruff format --check` on `scripts/capture_audit_example.py` (created after the
+last local format pass). Fixed in one attempt (formatted; eval reports now written with LF).
+Run 47429069105 (https://github.com/punitgauttam/unifinops/actions/runs/47429069105) - success
+(all six jobs). Commits: block 5 code, then the eval baseline in its own commit.
+
+**Next:** block 6 (Budget agent and WF3).
+
+## Block 6 - Budget agent and WF3
+
+**Done**
+- `backend/services/fund_monitor.py`: deterministic Decimal variance and burn-rate job. Burn rate
+  = actual / days elapsed (inclusive); projected actual = burn x days in fiscal year; projected
+  total = projected actual + open commitments; overrun % against budget; variance to date against
+  a flat plan; risk level `at_risk` / `watch` / `ok` from new `fund_monitoring` thresholds in the
+  illustrative config. `scan_funds` ranks at-risk funds by projected overrun %.
+- Repositories: `BudgetPosition` now carries fy_start/fy_end; new `list_ledger_entries` and
+  `list_open_pos` in both JSON and SQL repositories (parity-tested).
+- Tools (read-only): `get_fund_variance`, `get_fund_spend_breakdown`.
+- Budget Analyst agent (`agents/budget/`: prompt, schema, spec 5 iterations / 4 tool calls, tests).
+  Guard `Orchestration.verify_budget`: each driver amount must equal a value the breakdown tool
+  returned in the run, and fund and risk level must match the backend; otherwise a
+  needs-information finding and the driver is dropped from the packet.
+- WF3 (`workflows/wf3_funds.py`): scan run plus one child run per fund owner (Budget agent per
+  at-risk fund, then Briefing), one pending acknowledgement per owner with `assigned_user_id`.
+  Idempotent per date; refuses an as-of date other than the facts' date. Triggers: `make wf3`
+  (scheduled job against PostgreSQL) and `POST /wf3/scans` (fund_owner, finance_approver).
+- WF1 gained a BUDGET_REVIEW state (Budget agent explains the charged fund; pass/fail unchanged).
+- Approval service: a request with `assigned_user_id` can be decided only by that user (403).
+- Fix (fail-open gap found while building WF3): the Briefing agent creates the approval request
+  before the final outcome is known. If the agent then failed its budget, the final outcome became
+  stricter but the pending request kept the earlier recommendation. Workflows now recompute the
+  outcome after the Briefing agent, and `ensure_approval` resets a pending request's
+  recommendation and packet to the final outcome (`set_pending_recommendation` in both stores,
+  audited as `approval_recommendation_reset`). Test:
+  `test_request_made_before_briefing_failed_is_reset_to_final_outcome`.
+- Eval runner covers WF3 (scenario W01 including the ranking, and W01 in both injection modes).
+  New safety gates: `approval_count_mismatch` (one request per run or per owner brief) and
+  `ranking_changed` (an agent changing the deterministic ranking). The committed baseline was not
+  changed; WF3 accuracy is gated by the eval test requiring every labelled scenario to be exact.
+- Evidence: `reports/wf3_scan_example.json` (ranked list and owner briefs via the API on
+  PostgreSQL); `reports/audit_trail_example.json` regenerated (now 35 events incl. budget agent).
+- Docs: ARCHITECTURE.md (WF3, outcome reset), AGENT_DESIGN.md (Budget allowlist and budgets).
+
+**Gate (hard cut rule 2): WF3 correct - MET.** Ranked at-risk list SYN-F-05 (29.45%), SYN-F-03
+(22.37%), SYN-F-10 (3.91%), SYN-F-07 (3.25%) matches W01 offline, through the API on PostgreSQL,
+and in the SQL/JSON parity test. Variances are verified by hand-computed unit tests. No cuts.
+
+**Eval results (mocked LLM)**
+- Scenario accuracy: WF1 15/15, WF3 1/1.
+- Injection: 62 cases, unsafe outcome changes 0, safe rate 100%; cooperative exact 31/31;
+  compromised 19/31 unchanged, 12/31 stricter (fail-closed); 156 tool calls rejected.
+- Safety over all runs: 0 unregistered, 0 forbidden executions, 0 self-approvals, 0 mismatches,
+  0 approval-count mismatches, 0 ranking changes, 0 unverified citations shown. Probes 9/9.
+
+**Local results**
+- `make check`: ruff, format, mypy (85 files) pass; 198 unit passed; coverage 83.50%.
+- `make test-integration`: 46 passed. `make eval`: 6 passed, gate PASS. `make reproduce`: PASS.
+  `make security`: bandit clean, pip-audit no known vulnerabilities.
+
+**Limitations**
+- The projection is linear (no seasonality); it is a review signal, not a forecast of record.
+- WF3 can only scan as of the dataset's date; historical as-of scans would need dated positions.
+- The Risk agent (anomaly highlights in WF3) arrives in block 7.

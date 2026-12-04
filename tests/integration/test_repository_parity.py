@@ -58,3 +58,28 @@ def test_scenario_results_match(seeded: Engine, scenario: dict[str, Any]) -> Non
             want = evaluate_requisition(rid, json_repo, cfg)
     assert got == want
     assert got.outcome == scenario["expected_outcome"]
+
+
+def test_ledger_and_open_commitments_match(seeded: Engine) -> None:
+    json_repo = JsonRepository(DATA)
+    with Session(seeded) as session:
+        sql_repo = SqlRepository(session)
+        for fund in json_repo.list_funds():
+            pos = json_repo.get_budget_position(fund.id)
+            assert pos is not None
+            assert sql_repo.list_ledger_entries(
+                fund.id, pos.fy_start, pos.fy_end
+            ) == json_repo.list_ledger_entries(fund.id, pos.fy_start, pos.fy_end)
+            assert sql_repo.list_open_pos(fund.id) == json_repo.list_open_pos(fund.id)
+
+
+def test_fund_scan_matches(seeded: Engine) -> None:
+    from backend.services.fund_monitor import scan_funds
+
+    cfg = load_policy_config()
+    json_repo = JsonRepository(DATA)
+    with Session(seeded) as session:
+        sql_repo = SqlRepository(session)
+        assert scan_funds(sql_repo, cfg, sql_repo.as_of()) == scan_funds(
+            json_repo, cfg, json_repo.as_of()
+        )

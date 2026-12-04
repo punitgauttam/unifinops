@@ -56,6 +56,7 @@ def test_audit_trail_covers_run() -> None:
         "EXTRACTING",
         "CHECKING",
         "RECONCILING",
+        "BUDGET_REVIEW",
         "POLICY_REVIEW",
         "BRIEFING",
         "AWAITING_HUMAN",

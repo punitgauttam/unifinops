@@ -19,14 +19,35 @@ reference institution only. Diagram source: `reports/architecture.mmd`.
 
 ## WF1 state machine
 
-`RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> POLICY_REVIEW -> BRIEFING -> AWAITING_HUMAN`
+`RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> BUDGET_REVIEW -> POLICY_REVIEW -> BRIEFING ->
+AWAITING_HUMAN`
 
 - Intake extracts fields; a grounding guard requires each value to appear in the PDF text.
 - Deterministic checks (`backend/services/checks.py`) produce findings and the outcome.
-- Reconciliation and Policy agents explain; their claims cannot change findings.
+- Reconciliation, Budget, and Policy agents explain; their claims cannot change findings.
 - Policy citations count only if `search_policy` returned that chunk in the same run.
 - Briefing writes the packet; the approval request's recommendation comes from code.
 - Any agent that does not complete adds a needs-information finding (fail closed).
+- The outcome is recomputed after the Briefing agent; if a request was already created with a less
+  strict recommendation, it is reset to the final outcome before it is shown (audited).
+
+## WF3 fund monitoring
+
+Scan run: `RECEIVED -> SCANNING -> BRIEFING_OWNERS -> AWAITING_HUMAN` (or `COMPLETED` when no fund
+is at risk). One child run per fund owner: `ANALYZING -> BRIEFING -> AWAITING_HUMAN`.
+
+- `backend/services/fund_monitor.py` computes, in Decimal, the burn rate (actual / days elapsed),
+  linear year-end projection, open commitments, variance to date, and risk level from
+  `fund_monitoring` thresholds in the illustrative config. At-risk funds are ranked by projected
+  overrun percentage.
+- The Budget agent explains each at-risk fund from ledger evidence. Every driver amount must equal
+  a value the breakdown tool returned in that run, and its risk level must match the backend's;
+  otherwise a needs-information finding is added and the driver is dropped.
+- The Briefing agent drafts one brief per owner; each gets one pending acknowledgement request with
+  role `fund_owner` and `assigned_user_id`; only that user can decide it. Advisory only.
+- Triggers: `make wf3` (scheduled job against PostgreSQL) or `POST /wf3/scans`
+  (fund_owner, finance_approver). Idempotent per as-of date; the scan refuses a date other than
+  the facts' date.
 
 Outcome rule: any blocking finding gives `blocked`; else any needs-information finding gives
 `needs_more_information`; else `ready_for_human_review`. Unknown finding codes need information.

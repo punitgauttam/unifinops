@@ -37,6 +37,10 @@ split_purchase:
   same_vendor_required: true
 review:
   high_value_human_review_usd: 25000
+fund_monitoring:
+  # Linear projection: year-end actual = actual to date / days elapsed * days in fiscal year.
+  at_risk_projected_overrun_pct: 0.0   # at risk when projected actual + open commitments exceed budget by more than this
+  watch_projected_utilization_pct: 95.0  # watch when projected actual + commitments reach this share of budget
 agents:
   max_iterations_default: 6
   max_tool_calls_default: 12

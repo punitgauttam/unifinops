@@ -32,6 +32,8 @@ class PolicyConfig(BaseModel):
     split_window_days: int
     split_same_vendor_required: bool
     high_value_human_review_usd: Decimal
+    at_risk_projected_overrun_pct: Decimal
+    watch_projected_utilization_pct: Decimal
     max_iterations_default: int
     max_tool_calls_default: int
     thresholds_source: dict[str, Any]
@@ -62,6 +64,10 @@ def _load(path: Path) -> PolicyConfig:
         split_window_days=raw["split_purchase"]["window_days"],
         split_same_vendor_required=raw["split_purchase"]["same_vendor_required"],
         high_value_human_review_usd=_dec(raw["review"]["high_value_human_review_usd"]),
+        at_risk_projected_overrun_pct=_dec(raw["fund_monitoring"]["at_risk_projected_overrun_pct"]),
+        watch_projected_utilization_pct=_dec(
+            raw["fund_monitoring"]["watch_projected_utilization_pct"]
+        ),
         max_iterations_default=raw["agents"]["max_iterations_default"],
         max_tool_calls_default=raw["agents"]["max_tool_calls_default"],
         thresholds_source={
