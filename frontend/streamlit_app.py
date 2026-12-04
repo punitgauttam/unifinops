@@ -26,6 +26,13 @@ OUTCOME_LABEL = {
 }
 
 st.set_page_config(page_title="UniFinOps (SYNTHETIC)", layout="wide")
+# A fixed badge keeps the SYNTHETIC label on screen while scrolling (constant markup, no user data).
+st.markdown(
+    '<div data-testid="synthetic-badge" style="position:fixed;top:3.4rem;right:1.2rem;'
+    "z-index:999990;background:#b3261e;color:#fff;padding:3px 12px;border-radius:4px;"
+    'font-weight:700;letter-spacing:.04em">SYNTHETIC DATA</div>',
+    unsafe_allow_html=True,
+)
 st.error(SYNTHETIC_BANNER)
 st.title("UniFinOps - finance operations work queue")
 
@@ -208,9 +215,10 @@ with tab_funds:
         st.markdown(
             f"Scan as of **{details['as_of']}**. At-risk funds, ranked by projected overrun:"
         )
-        st.dataframe([{k: f[k] for k in ("fund_id", "fund_name", "owner_user_id", "risk_level",
-                                          "budget", "actual", "commitments", "burn_rate_per_day",
-                                          "projected_total", "projected_overrun_pct")}
+        st.dataframe([{k: f[k] for k in ("fund_id", "fund_name", "risk_level",
+                                          "projected_overrun_pct", "projected_total", "budget",
+                                          "actual", "commitments", "burn_rate_per_day",
+                                          "owner_user_id")}
                       for f in details["funds"]], use_container_width=True)  # fmt: skip
         for brief in details["owner_briefs"]:
             with st.expander(f"Brief for {brief['owner_user_id']}: {', '.join(brief['funds'])} "
@@ -229,10 +237,13 @@ with tab_audit:
     if cid:
         try:
             events = api.audit(cid.strip())
-            st.dataframe([{"time": e.get("occurred_at"), "actor": e["actor"], "type": e["actor_type"],
-                           "action": e["action"], "model": e.get("model_version"),
-                           "evidence": ", ".join(e.get("evidence_refs", []))} for e in events],
-                         use_container_width=True)  # fmt: skip
+            humans = [e for e in events if e["actor_type"] == "user"]
+            st.caption(f"{len(events)} event(s); {len(humans)} human decision(s), recorded "
+                       "separately from agent recommendations.")  # fmt: skip
+            # A plain table so the trail can be read, printed and searched as text.
+            st.table([{"time": e.get("occurred_at"), "actor": e["actor"], "type": e["actor_type"],
+                       "action": e["action"], "model": e.get("model_version") or "",
+                       "evidence": ", ".join(e.get("evidence_refs", []))} for e in events])  # fmt: skip
         except ApiError as exc:
             show_error(exc)
 

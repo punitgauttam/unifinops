@@ -9,7 +9,7 @@ endif
 DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up stack down api ui wf3 data db-migrate db-seed db knowledge ingest
+.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up stack down api ui demo wf3 data db-migrate db-seed db knowledge ingest
 
 install:
 	uv sync --all-groups
@@ -96,3 +96,8 @@ api:
 
 ui:
 	uv run streamlit run frontend/streamlit_app.py
+
+# Screenshots + 90-120 s WebM of the dashboard (needs `make up`; drives the installed Chrome via
+# Playwright; reseeds the SYNTHETIC dataset). Output: reports/demo_assets/. Local only, not in CI.
+demo:
+	uv run python scripts/capture_demo.py

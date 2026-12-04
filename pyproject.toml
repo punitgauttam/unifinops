@@ -41,6 +41,9 @@ dev = [
   "pre-commit>=4.0,<5.0",
   "types-pyyaml",
 ]
+demo = [
+  "playwright>=1.49,<2.0",  # dev-only: scripts/capture_demo.py (make demo); not used at runtime
+]
 
 [build-system]
 requires = ["hatchling>=1.27,<2.0"]
