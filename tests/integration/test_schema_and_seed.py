@@ -86,3 +86,21 @@ def test_audit_events_reject_update_delete_truncate(session: Session, statement:
     with pytest.raises(DBAPIError, match="append-only"):
         session.execute(text(statement))
     session.rollback()
+
+
+def test_sql_audit_sink_writes_rows(session: Session) -> None:
+    from backend.audit import AuditRecord, SqlAuditSink
+
+    SqlAuditSink(session).record(
+        AuditRecord(
+            correlation_id="corr-sink",
+            actor="agent:test",
+            actor_type="agent",
+            action="tool_call",
+            payload={"tool": "get_vendor"},
+            model_version="mock-llm-v1",
+        )
+    )
+    session.commit()
+    row = session.scalar(select(m.AuditEvent).where(m.AuditEvent.correlation_id == "corr-sink"))
+    assert row is not None and row.payload == {"tool": "get_vendor"} and row.synthetic is True

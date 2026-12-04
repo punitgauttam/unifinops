@@ -132,3 +132,34 @@ deliberately public demo credentials for the local synthetic prototype, not secr
   21 WF1/WF2 scenario results).
 - `make reproduce`: PASS. `make security`: bandit clean, pip-audit no known vulnerabilities.
 - `make eval`, `make drift`: SKIP.
+
+**CI (block 2):** run 47420788301 (https://github.com/punitgauttam/unifinops/actions/runs/47420788301) -
+success. Logs: unit 91 passed, integration 30 passed, reproducibility PASS, eval and drift SKIP.
+
+## Block 3 - Agent runtime core
+
+**Done**
+- `agents/base.py`: hand-written bounded loop. `AgentSpec` declares prompt file, Pydantic output
+  model, tool allowlist, iteration budget, tool-call budget, output-retry bound. The loop rejects
+  any call that is not both registered and allowlisted (audited as `tool_call_rejected`, reported
+  to the model as an error, counted against the budget), validates arguments with the tool's
+  Pydantic model, catches tool exceptions, stops on either budget, and retries invalid output at
+  most twice. Task data and tool results are wrapped in `<untrusted_data>` (closing tag escaped).
+- `agents/tools.py`: `ToolRegistry` refuses to register any name matching approve/pay/transfer/
+  wire/bank/release/disburse/refund/change_vendor/update_vendor/edit_vendor.
+- `agents/llm.py`: `LLMClient` protocol, `LiteLLMClient` (env-configured adapter, transport only,
+  never called in CI), `ScriptedLLM` (deterministic mock: replay or policy function).
+- `backend/audit.py`: `AuditRecord`, in-memory and SQL sinks. Every agent event carries model
+  version, prompt SHA-256 and config SHA-256. `backend/logging_setup.py`: JSON logs with correlation
+  ID.
+- Renamed `tests/unit/agents` to `tests/unit/agent_core` (it shadowed the `agents` package).
+
+**Local results**
+- `make check`: ruff/format/mypy (40 files) pass, 115 unit passed, coverage 88.05%. New runtime
+  tests (24) prove: unregistered tool rejected and not executed; registered-but-not-allowlisted
+  tool rejected; only allowlisted schemas are offered; tool-call budget stops at 3; rejected calls
+  count against budget; iteration budget stops at 2; invalid output retried then bounded at 3 LLM
+  calls; invalid args not executed; tool errors reported; 7 dangerous tool names refused.
+- `make test-integration`: 31 passed (adds SQL audit sink write).
+- `make reproduce`: PASS. `make security`: clean.
+- `make eval`, `make drift`: SKIP.
