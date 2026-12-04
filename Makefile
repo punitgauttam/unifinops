@@ -6,10 +6,10 @@ SHELL := bash
 endif
 .SHELLFLAGS := -eu -o pipefail -c
 
-DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@localhost:5432/unifinops
+DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval drift reproduce security check up down api ui
+.PHONY: install lint format typecheck test test-integration eval drift reproduce security check up down api ui data db-migrate db-seed db
 
 install:
 	uv sync --all-groups
@@ -45,6 +45,17 @@ drift:
 
 reproduce:
 	bash scripts/reproduce.sh
+
+data:
+	uv run python -m ml.generate_data --seed 42 --out data/synthetic
+
+db-migrate:
+	uv run alembic upgrade head
+
+db-seed:
+	uv run python -m backend.db.seed
+
+db: db-migrate db-seed
 
 security:
 	uv run bandit -q -r backend agents workflows rag ml

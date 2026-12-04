@@ -23,6 +23,9 @@ thresholds:
     verified_on: null
 
 # Project-internal rules (not UC policy; chosen for the prototype)
+invoice:
+  currency: USD
+  tax_rate_pct: 8.00  # flat illustrative sales-tax rate for the fictional campus
 matching:
   price_tolerance_pct: 2.0
   quantity_tolerance_units: 0

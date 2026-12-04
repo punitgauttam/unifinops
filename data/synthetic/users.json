@@ -1,0 +1,58 @@
+[
+  {
+    "demo_token": "synthetic-demo-token-syn-u-ap1",
+    "id": "SYN-U-AP1",
+    "name": "Alex Rivera (synthetic)",
+    "role": "ap_officer",
+    "synthetic": true,
+    "token_sha256": "e9663c1750613e8359bac989ddc0397bb138b3f7c899b602d91e3f391143bdde"
+  },
+  {
+    "demo_token": "synthetic-demo-token-syn-u-da1",
+    "id": "SYN-U-DA1",
+    "name": "Sam Lee (synthetic)",
+    "role": "dept_admin",
+    "synthetic": true,
+    "token_sha256": "31cd75ee70711a0226dad3f209b011c103df7f2276336ddfd88d59c2329dd22f"
+  },
+  {
+    "demo_token": "synthetic-demo-token-syn-u-pr1",
+    "id": "SYN-U-PR1",
+    "name": "Jordan Patel (synthetic)",
+    "role": "procurement_reviewer",
+    "synthetic": true,
+    "token_sha256": "81ec8e873aec9df795416098dbdfc1ee2d71fe684a99781c612cb714e9058612"
+  },
+  {
+    "demo_token": "synthetic-demo-token-syn-u-fo1",
+    "id": "SYN-U-FO1",
+    "name": "Casey Morgan (synthetic)",
+    "role": "fund_owner",
+    "synthetic": true,
+    "token_sha256": "4b11e7bc87f1cc2b0a65be8662515cd55c060e6e498cc7a0553e5cad231dd271"
+  },
+  {
+    "demo_token": "synthetic-demo-token-syn-u-fo2",
+    "id": "SYN-U-FO2",
+    "name": "Robin Chen (synthetic)",
+    "role": "fund_owner",
+    "synthetic": true,
+    "token_sha256": "8a533706b425ca338f3bd3fc27f21a7d2bf46dd576bfd833aa6b6315b64262b9"
+  },
+  {
+    "demo_token": "synthetic-demo-token-syn-u-fa1",
+    "id": "SYN-U-FA1",
+    "name": "Taylor Brooks (synthetic)",
+    "role": "finance_approver",
+    "synthetic": true,
+    "token_sha256": "24146ba81c89365532204c87df7e2d2d0c1510323eddef86d56ba45354d47939"
+  },
+  {
+    "demo_token": "synthetic-demo-token-syn-u-au1",
+    "id": "SYN-U-AU1",
+    "name": "Morgan Diaz (synthetic)",
+    "role": "auditor",
+    "synthetic": true,
+    "token_sha256": "2ee5f0166dc5311be71ad2503d25fd7521131d4233ed2d24236568248e218194"
+  }
+]

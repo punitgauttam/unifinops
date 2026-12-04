@@ -1,0 +1,4634 @@
+[
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0001",
+    "issued_on": "2026-01-16",
+    "lines": [
+      {
+        "description": "Travel item 619",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "205.58"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "411.16",
+    "vendor_id": "SYN-V-009"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0002",
+    "issued_on": "2026-01-19",
+    "lines": [
+      {
+        "description": "It Services item 897",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "10.37"
+      },
+      {
+        "description": "It Services item 713",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "330.21"
+      },
+      {
+        "description": "It Services item 119",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "247.88"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2570.35",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0003",
+    "issued_on": "2025-12-29",
+    "lines": [
+      {
+        "description": "Furniture item 187",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "55.35"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "442.80",
+    "vendor_id": "SYN-V-008"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0004",
+    "issued_on": "2025-07-30",
+    "lines": [
+      {
+        "description": "Printing item 371",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "287.30"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2585.70",
+    "vendor_id": "SYN-V-016"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0005",
+    "issued_on": "2025-06-22",
+    "lines": [
+      {
+        "description": "Books Media item 482",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "349.19"
+      },
+      {
+        "description": "Books Media item 562",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "172.46"
+      },
+      {
+        "description": "Books Media item 330",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "231.56"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3601.56",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0006",
+    "issued_on": "2025-08-24",
+    "lines": [
+      {
+        "description": "Equipment item 746",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "160.03"
+      },
+      {
+        "description": "Equipment item 169",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "226.54"
+      },
+      {
+        "description": "Equipment item 172",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "165.97"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1880.30",
+    "vendor_id": "SYN-V-001"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-PO-H0007",
+    "issued_on": "2025-09-20",
+    "lines": [
+      {
+        "description": "Furniture item 584",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "319.96"
+      },
+      {
+        "description": "Furniture item 926",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "134.78"
+      },
+      {
+        "description": "Furniture item 196",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "292.49"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2808.28",
+    "vendor_id": "SYN-V-024"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0008",
+    "issued_on": "2025-08-31",
+    "lines": [
+      {
+        "description": "Lab Supplies item 512",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "81.61"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "489.66",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0009",
+    "issued_on": "2025-06-27",
+    "lines": [
+      {
+        "description": "Catering item 355",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "300.41"
+      },
+      {
+        "description": "Catering item 927",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "74.16"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1268.26",
+    "vendor_id": "SYN-V-006"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0010",
+    "issued_on": "2025-08-01",
+    "lines": [
+      {
+        "description": "Software item 516",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "325.46"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2603.68",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0011",
+    "issued_on": "2025-08-07",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 902",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "196.94"
+      },
+      {
+        "description": "Facilities Maintenance item 533",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "328.94"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4535.98",
+    "vendor_id": "SYN-V-001"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0012",
+    "issued_on": "2025-06-29",
+    "lines": [
+      {
+        "description": "Printing item 865",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "47.46"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "284.76",
+    "vendor_id": "SYN-V-019"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0013",
+    "issued_on": "2025-11-27",
+    "lines": [
+      {
+        "description": "Equipment item 170",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "54.53"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "545.30",
+    "vendor_id": "SYN-V-017"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0014",
+    "issued_on": "2025-08-05",
+    "lines": [
+      {
+        "description": "Software item 708",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "63.72"
+      },
+      {
+        "description": "Software item 529",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "380.42"
+      },
+      {
+        "description": "Software item 635",
+        "line_no": 3,
+        "quantity": 6,
+        "unit_price": "180.89"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4953.26",
+    "vendor_id": "SYN-V-019"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0015",
+    "issued_on": "2025-07-28",
+    "lines": [
+      {
+        "description": "It Services item 760",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "309.64"
+      },
+      {
+        "description": "It Services item 423",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "16.10"
+      },
+      {
+        "description": "It Services item 569",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "378.96"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "5370.00",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0016",
+    "issued_on": "2025-07-31",
+    "lines": [
+      {
+        "description": "Travel item 350",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "196.76"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1180.56",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0017",
+    "issued_on": "2025-12-25",
+    "lines": [
+      {
+        "description": "Books Media item 108",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "206.20"
+      },
+      {
+        "description": "Books Media item 779",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "98.00"
+      },
+      {
+        "description": "Books Media item 370",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "80.14"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2212.08",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0018",
+    "issued_on": "2025-10-30",
+    "lines": [
+      {
+        "description": "Travel item 803",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "341.22"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1706.10",
+    "vendor_id": "SYN-V-007"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0019",
+    "issued_on": "2025-12-07",
+    "lines": [
+      {
+        "description": "Catering item 103",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "95.73"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "574.38",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0020",
+    "issued_on": "2025-11-20",
+    "lines": [
+      {
+        "description": "Printing item 214",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "107.68"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "215.36",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0021",
+    "issued_on": "2025-12-28",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 142",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "248.97"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1244.85",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0022",
+    "issued_on": "2025-11-17",
+    "lines": [
+      {
+        "description": "Books Media item 462",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "276.32"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2486.88",
+    "vendor_id": "SYN-V-008"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0023",
+    "issued_on": "2025-09-06",
+    "lines": [
+      {
+        "description": "Equipment item 125",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "227.70"
+      },
+      {
+        "description": "Equipment item 901",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "172.63"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1891.51",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0024",
+    "issued_on": "2025-08-26",
+    "lines": [
+      {
+        "description": "Professional Services item 304",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "239.15"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1913.20",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0025",
+    "issued_on": "2025-11-30",
+    "lines": [
+      {
+        "description": "Software item 436",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "55.49"
+      },
+      {
+        "description": "Software item 891",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "240.12"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1478.05",
+    "vendor_id": "SYN-V-022"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0026",
+    "issued_on": "2025-07-13",
+    "lines": [
+      {
+        "description": "Catering item 694",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "35.07"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "175.35",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0027",
+    "issued_on": "2025-10-17",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 623",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "262.44"
+      },
+      {
+        "description": "Facilities Maintenance item 690",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "176.93"
+      },
+      {
+        "description": "Facilities Maintenance item 145",
+        "line_no": 3,
+        "quantity": 7,
+        "unit_price": "11.10"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1310.30",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0028",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Books Media item 738",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "91.67"
+      },
+      {
+        "description": "Books Media item 837",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "342.34"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2261.72",
+    "vendor_id": "SYN-V-003"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0029",
+    "issued_on": "2025-12-02",
+    "lines": [
+      {
+        "description": "Printing item 296",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "258.47"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1809.29",
+    "vendor_id": "SYN-V-010"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0030",
+    "issued_on": "2025-10-18",
+    "lines": [
+      {
+        "description": "Lab Supplies item 393",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "291.73"
+      },
+      {
+        "description": "Lab Supplies item 904",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "221.18"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3378.72",
+    "vendor_id": "SYN-V-027"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0031",
+    "issued_on": "2025-08-06",
+    "lines": [
+      {
+        "description": "It Services item 186",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "347.80"
+      },
+      {
+        "description": "It Services item 779",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "229.66"
+      },
+      {
+        "description": "It Services item 195",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "213.43"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4889.32",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0032",
+    "issued_on": "2025-10-08",
+    "lines": [
+      {
+        "description": "Professional Services item 970",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "308.46"
+      },
+      {
+        "description": "Professional Services item 524",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "137.42"
+      },
+      {
+        "description": "Professional Services item 835",
+        "line_no": 3,
+        "quantity": 7,
+        "unit_price": "333.99"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4329.05",
+    "vendor_id": "SYN-V-008"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0033",
+    "issued_on": "2025-08-08",
+    "lines": [
+      {
+        "description": "Lab Supplies item 324",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "349.44"
+      },
+      {
+        "description": "Lab Supplies item 575",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "375.30"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1423.62",
+    "vendor_id": "SYN-V-028"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0034",
+    "issued_on": "2025-07-22",
+    "lines": [
+      {
+        "description": "Equipment item 643",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "217.94"
+      },
+      {
+        "description": "Equipment item 873",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "340.81"
+      },
+      {
+        "description": "Equipment item 536",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "302.23"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "7408.01",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0035",
+    "issued_on": "2025-08-26",
+    "lines": [
+      {
+        "description": "Lab Supplies item 383",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "327.58"
+      },
+      {
+        "description": "Lab Supplies item 741",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "189.96"
+      },
+      {
+        "description": "Lab Supplies item 550",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "197.25"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4102.56",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0036",
+    "issued_on": "2025-12-26",
+    "lines": [
+      {
+        "description": "Equipment item 336",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "110.14"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "770.98",
+    "vendor_id": "SYN-V-003"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0037",
+    "issued_on": "2026-01-12",
+    "lines": [
+      {
+        "description": "Professional Services item 163",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "285.34"
+      },
+      {
+        "description": "Professional Services item 498",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "22.80"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1369.36",
+    "vendor_id": "SYN-V-018"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0038",
+    "issued_on": "2025-10-30",
+    "lines": [
+      {
+        "description": "Catering item 973",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "362.72"
+      },
+      {
+        "description": "Catering item 865",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "154.53"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3929.81",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0039",
+    "issued_on": "2025-09-25",
+    "lines": [
+      {
+        "description": "Travel item 795",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "118.16"
+      },
+      {
+        "description": "Travel item 960",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "93.64"
+      },
+      {
+        "description": "Travel item 737",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "27.67"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1825.27",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0040",
+    "issued_on": "2025-10-19",
+    "lines": [
+      {
+        "description": "It Services item 286",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "180.49"
+      },
+      {
+        "description": "It Services item 488",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "148.71"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1072.75",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0041",
+    "issued_on": "2025-09-25",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 954",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "318.22"
+      },
+      {
+        "description": "Facilities Maintenance item 119",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "44.13"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1033.61",
+    "vendor_id": "SYN-V-027"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0042",
+    "issued_on": "2025-12-07",
+    "lines": [
+      {
+        "description": "Lab Supplies item 353",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "23.35"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "93.40",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0043",
+    "issued_on": "2025-07-28",
+    "lines": [
+      {
+        "description": "Furniture item 576",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "251.75"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1258.75",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0044",
+    "issued_on": "2025-11-08",
+    "lines": [
+      {
+        "description": "Catering item 692",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "214.44"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "214.44",
+    "vendor_id": "SYN-V-006"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0045",
+    "issued_on": "2025-09-14",
+    "lines": [
+      {
+        "description": "Equipment item 807",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "76.78"
+      },
+      {
+        "description": "Equipment item 813",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "89.33"
+      },
+      {
+        "description": "Equipment item 915",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "36.91"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1122.87",
+    "vendor_id": "SYN-V-007"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0046",
+    "issued_on": "2025-07-19",
+    "lines": [
+      {
+        "description": "Travel item 969",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "331.25"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2318.75",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0047",
+    "issued_on": "2025-08-29",
+    "lines": [
+      {
+        "description": "It Services item 634",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "362.69"
+      },
+      {
+        "description": "It Services item 893",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "314.65"
+      },
+      {
+        "description": "It Services item 546",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "185.89"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "6189.55",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0048",
+    "issued_on": "2026-01-28",
+    "lines": [
+      {
+        "description": "Software item 683",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "258.37"
+      },
+      {
+        "description": "Software item 444",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "333.94"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2917.64",
+    "vendor_id": "SYN-V-015"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0049",
+    "issued_on": "2025-08-20",
+    "lines": [
+      {
+        "description": "Catering item 386",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "191.05"
+      },
+      {
+        "description": "Catering item 669",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "348.57"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2259.07",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0050",
+    "issued_on": "2025-12-22",
+    "lines": [
+      {
+        "description": "Software item 587",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "303.71"
+      },
+      {
+        "description": "Software item 911",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "70.98"
+      },
+      {
+        "description": "Software item 401",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "275.02"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3600.74",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0051",
+    "issued_on": "2025-09-13",
+    "lines": [
+      {
+        "description": "Travel item 863",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "226.78"
+      },
+      {
+        "description": "Travel item 460",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "187.54"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3541.34",
+    "vendor_id": "SYN-V-017"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0052",
+    "issued_on": "2025-11-25",
+    "lines": [
+      {
+        "description": "Equipment item 648",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "135.52"
+      },
+      {
+        "description": "Equipment item 321",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "191.20"
+      },
+      {
+        "description": "Equipment item 841",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "353.82"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "5474.36",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0053",
+    "issued_on": "2025-11-14",
+    "lines": [
+      {
+        "description": "It Services item 114",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "92.95"
+      },
+      {
+        "description": "It Services item 380",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "45.73"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "882.28",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0054",
+    "issued_on": "2025-08-31",
+    "lines": [
+      {
+        "description": "Professional Services item 993",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "386.21"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "386.21",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0055",
+    "issued_on": "2025-11-22",
+    "lines": [
+      {
+        "description": "Catering item 216",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "272.60"
+      },
+      {
+        "description": "Catering item 603",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "388.15"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1321.50",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0056",
+    "issued_on": "2026-01-03",
+    "lines": [
+      {
+        "description": "Catering item 354",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "375.73"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "751.46",
+    "vendor_id": "SYN-V-019"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0057",
+    "issued_on": "2025-11-08",
+    "lines": [
+      {
+        "description": "Professional Services item 404",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "291.03"
+      },
+      {
+        "description": "Professional Services item 412",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "49.47"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3405.00",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0058",
+    "issued_on": "2025-08-30",
+    "lines": [
+      {
+        "description": "Books Media item 370",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "112.92"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "225.84",
+    "vendor_id": "SYN-V-007"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0059",
+    "issued_on": "2025-07-02",
+    "lines": [
+      {
+        "description": "Professional Services item 708",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "200.87"
+      },
+      {
+        "description": "Professional Services item 133",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "198.81"
+      },
+      {
+        "description": "Professional Services item 823",
+        "line_no": 3,
+        "quantity": 5,
+        "unit_price": "307.55"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3939.95",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0060",
+    "issued_on": "2026-01-28",
+    "lines": [
+      {
+        "description": "Furniture item 923",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "288.61"
+      },
+      {
+        "description": "Furniture item 217",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "157.33"
+      },
+      {
+        "description": "Furniture item 763",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "184.08"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3122.65",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0061",
+    "issued_on": "2025-08-27",
+    "lines": [
+      {
+        "description": "Furniture item 944",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "199.14"
+      },
+      {
+        "description": "Furniture item 549",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "317.16"
+      },
+      {
+        "description": "Furniture item 805",
+        "line_no": 3,
+        "quantity": 5,
+        "unit_price": "273.78"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3994.62",
+    "vendor_id": "SYN-V-010"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0062",
+    "issued_on": "2025-11-28",
+    "lines": [
+      {
+        "description": "Lab Supplies item 852",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "174.08"
+      },
+      {
+        "description": "Lab Supplies item 126",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "160.02"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1364.52",
+    "vendor_id": "SYN-V-020"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0063",
+    "issued_on": "2025-11-18",
+    "lines": [
+      {
+        "description": "Catering item 141",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "318.34"
+      },
+      {
+        "description": "Catering item 631",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "192.29"
+      },
+      {
+        "description": "Catering item 285",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "295.66"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "5449.94",
+    "vendor_id": "SYN-V-022"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0064",
+    "issued_on": "2025-08-26",
+    "lines": [
+      {
+        "description": "Equipment item 786",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "115.39"
+      },
+      {
+        "description": "Equipment item 437",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "334.71"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2573.75",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0065",
+    "issued_on": "2025-10-18",
+    "lines": [
+      {
+        "description": "Equipment item 218",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "347.24"
+      },
+      {
+        "description": "Equipment item 944",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "365.59"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2796.27",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0066",
+    "issued_on": "2025-08-05",
+    "lines": [
+      {
+        "description": "Professional Services item 552",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "143.40"
+      },
+      {
+        "description": "Professional Services item 373",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "95.86"
+      },
+      {
+        "description": "Professional Services item 394",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "327.66"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3627.42",
+    "vendor_id": "SYN-V-020"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0067",
+    "issued_on": "2025-08-05",
+    "lines": [
+      {
+        "description": "Printing item 665",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "71.08"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "497.56",
+    "vendor_id": "SYN-V-010"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0068",
+    "issued_on": "2026-01-19",
+    "lines": [
+      {
+        "description": "It Services item 833",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "343.49"
+      },
+      {
+        "description": "It Services item 822",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "282.29"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3128.90",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0069",
+    "issued_on": "2026-02-09",
+    "lines": [
+      {
+        "description": "Equipment item 713",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "99.46"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "895.14",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0070",
+    "issued_on": "2025-11-09",
+    "lines": [
+      {
+        "description": "Printing item 940",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "195.36"
+      },
+      {
+        "description": "Printing item 843",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "394.65"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2168.61",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0071",
+    "issued_on": "2025-12-23",
+    "lines": [
+      {
+        "description": "Equipment item 665",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "257.20"
+      },
+      {
+        "description": "Equipment item 566",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "133.63"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3116.58",
+    "vendor_id": "SYN-V-016"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0072",
+    "issued_on": "2025-09-20",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 425",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "259.84"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2078.72",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0073",
+    "issued_on": "2026-01-01",
+    "lines": [
+      {
+        "description": "It Services item 704",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "75.77"
+      },
+      {
+        "description": "It Services item 995",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "75.34"
+      },
+      {
+        "description": "It Services item 638",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "20.05"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1217.74",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0074",
+    "issued_on": "2025-09-10",
+    "lines": [
+      {
+        "description": "Catering item 738",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "62.63"
+      },
+      {
+        "description": "Catering item 972",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "359.71"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2596.67",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0075",
+    "issued_on": "2026-01-10",
+    "lines": [
+      {
+        "description": "Travel item 340",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "159.08"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "795.40",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0076",
+    "issued_on": "2025-09-07",
+    "lines": [
+      {
+        "description": "Equipment item 270",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "28.97"
+      },
+      {
+        "description": "Equipment item 147",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "46.77"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "425.47",
+    "vendor_id": "SYN-V-023"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0077",
+    "issued_on": "2025-11-27",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 798",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "121.40"
+      },
+      {
+        "description": "Facilities Maintenance item 279",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "260.70"
+      },
+      {
+        "description": "Facilities Maintenance item 734",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "336.15"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2230.20",
+    "vendor_id": "SYN-V-017"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0078",
+    "issued_on": "2025-11-23",
+    "lines": [
+      {
+        "description": "Catering item 109",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "198.50"
+      },
+      {
+        "description": "Catering item 793",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "113.53"
+      },
+      {
+        "description": "Catering item 175",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "236.46"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4501.45",
+    "vendor_id": "SYN-V-015"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0079",
+    "issued_on": "2025-08-22",
+    "lines": [
+      {
+        "description": "Catering item 493",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "79.89"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "639.12",
+    "vendor_id": "SYN-V-015"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0080",
+    "issued_on": "2025-06-19",
+    "lines": [
+      {
+        "description": "Catering item 949",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "189.88"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1329.16",
+    "vendor_id": "SYN-V-023"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0081",
+    "issued_on": "2025-12-01",
+    "lines": [
+      {
+        "description": "Professional Services item 894",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "240.89"
+      },
+      {
+        "description": "Professional Services item 324",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "174.25"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1660.56",
+    "vendor_id": "SYN-V-024"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0082",
+    "issued_on": "2025-11-19",
+    "lines": [
+      {
+        "description": "Books Media item 416",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "31.86"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "254.88",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0083",
+    "issued_on": "2026-01-28",
+    "lines": [
+      {
+        "description": "Travel item 525",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "141.59"
+      },
+      {
+        "description": "Travel item 235",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "249.76"
+      },
+      {
+        "description": "Travel item 643",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "188.60"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4370.01",
+    "vendor_id": "SYN-V-010"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0084",
+    "issued_on": "2025-12-15",
+    "lines": [
+      {
+        "description": "Travel item 579",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "102.24"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "204.48",
+    "vendor_id": "SYN-V-010"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0085",
+    "issued_on": "2025-10-18",
+    "lines": [
+      {
+        "description": "Printing item 192",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "19.12"
+      },
+      {
+        "description": "Printing item 370",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "90.99"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "952.75",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0086",
+    "issued_on": "2025-08-28",
+    "lines": [
+      {
+        "description": "Books Media item 210",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "318.98"
+      },
+      {
+        "description": "Books Media item 125",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "377.92"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "5055.12",
+    "vendor_id": "SYN-V-027"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0087",
+    "issued_on": "2025-07-22",
+    "lines": [
+      {
+        "description": "Professional Services item 409",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "86.46"
+      },
+      {
+        "description": "Professional Services item 243",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "34.38"
+      },
+      {
+        "description": "Professional Services item 411",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "86.10"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1328.40",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0088",
+    "issued_on": "2025-11-26",
+    "lines": [
+      {
+        "description": "Books Media item 813",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "284.67"
+      },
+      {
+        "description": "Books Media item 701",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "281.89"
+      },
+      {
+        "description": "Books Media item 770",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "330.69"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4069.08",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0089",
+    "issued_on": "2025-12-06",
+    "lines": [
+      {
+        "description": "Professional Services item 341",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "75.11"
+      },
+      {
+        "description": "Professional Services item 802",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "366.82"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2651.58",
+    "vendor_id": "SYN-V-007"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0090",
+    "issued_on": "2025-06-22",
+    "lines": [
+      {
+        "description": "Professional Services item 778",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "23.99"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "95.96",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0091",
+    "issued_on": "2025-11-26",
+    "lines": [
+      {
+        "description": "Furniture item 170",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "145.76"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1311.84",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0092",
+    "issued_on": "2025-11-12",
+    "lines": [
+      {
+        "description": "Furniture item 383",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "95.19"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "285.57",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0093",
+    "issued_on": "2025-11-22",
+    "lines": [
+      {
+        "description": "Lab Supplies item 115",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "165.93"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "995.58",
+    "vendor_id": "SYN-V-028"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0094",
+    "issued_on": "2025-11-03",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 216",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "322.11"
+      },
+      {
+        "description": "Facilities Maintenance item 559",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "346.35"
+      },
+      {
+        "description": "Facilities Maintenance item 707",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "306.22"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3334.76",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0095",
+    "issued_on": "2025-12-05",
+    "lines": [
+      {
+        "description": "Books Media item 408",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "30.41"
+      },
+      {
+        "description": "Books Media item 162",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "273.20"
+      },
+      {
+        "description": "Books Media item 536",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "331.30"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3091.48",
+    "vendor_id": "SYN-V-028"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0096",
+    "issued_on": "2025-11-21",
+    "lines": [
+      {
+        "description": "Travel item 167",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "190.23"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "570.69",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0097",
+    "issued_on": "2025-12-09",
+    "lines": [
+      {
+        "description": "Printing item 564",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "291.93"
+      },
+      {
+        "description": "Printing item 201",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "371.32"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3370.01",
+    "vendor_id": "SYN-V-020"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0098",
+    "issued_on": "2025-10-12",
+    "lines": [
+      {
+        "description": "Equipment item 947",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "271.31"
+      },
+      {
+        "description": "Equipment item 525",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "214.83"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2600.14",
+    "vendor_id": "SYN-V-008"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0099",
+    "issued_on": "2025-12-19",
+    "lines": [
+      {
+        "description": "Books Media item 168",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "65.94"
+      },
+      {
+        "description": "Books Media item 195",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "73.28"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "644.84",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0100",
+    "issued_on": "2025-09-30",
+    "lines": [
+      {
+        "description": "Printing item 437",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "279.22"
+      },
+      {
+        "description": "Printing item 462",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "43.71"
+      },
+      {
+        "description": "Printing item 394",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "214.76"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3012.01",
+    "vendor_id": "SYN-V-019"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0101",
+    "issued_on": "2025-07-10",
+    "lines": [
+      {
+        "description": "Software item 458",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "250.88"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2257.92",
+    "vendor_id": "SYN-V-016"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0102",
+    "issued_on": "2025-09-18",
+    "lines": [
+      {
+        "description": "Printing item 728",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "27.20"
+      },
+      {
+        "description": "Printing item 723",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "28.97"
+      },
+      {
+        "description": "Printing item 284",
+        "line_no": 3,
+        "quantity": 5,
+        "unit_price": "212.49"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1452.10",
+    "vendor_id": "SYN-V-028"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0103",
+    "issued_on": "2025-12-27",
+    "lines": [
+      {
+        "description": "Professional Services item 245",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "70.13"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "70.13",
+    "vendor_id": "SYN-V-019"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0104",
+    "issued_on": "2025-08-08",
+    "lines": [
+      {
+        "description": "It Services item 419",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "381.97"
+      },
+      {
+        "description": "It Services item 710",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "44.47"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2380.76",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0105",
+    "issued_on": "2025-09-18",
+    "lines": [
+      {
+        "description": "Professional Services item 534",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "299.69"
+      },
+      {
+        "description": "Professional Services item 524",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "151.27"
+      },
+      {
+        "description": "Professional Services item 873",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "84.59"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3915.18",
+    "vendor_id": "SYN-V-009"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0106",
+    "issued_on": "2025-08-04",
+    "lines": [
+      {
+        "description": "Professional Services item 783",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "39.76"
+      },
+      {
+        "description": "Professional Services item 325",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "45.90"
+      },
+      {
+        "description": "Professional Services item 107",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "207.53"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1350.22",
+    "vendor_id": "SYN-V-019"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0107",
+    "issued_on": "2025-12-25",
+    "lines": [
+      {
+        "description": "Lab Supplies item 864",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "125.14"
+      },
+      {
+        "description": "Lab Supplies item 232",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "359.03"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3389.19",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0108",
+    "issued_on": "2025-10-04",
+    "lines": [
+      {
+        "description": "Lab Supplies item 119",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "61.02"
+      },
+      {
+        "description": "Lab Supplies item 982",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "387.32"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2812.08",
+    "vendor_id": "SYN-V-028"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0109",
+    "issued_on": "2025-09-27",
+    "lines": [
+      {
+        "description": "Lab Supplies item 275",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "311.52"
+      },
+      {
+        "description": "Lab Supplies item 951",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "67.75"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3521.70",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0110",
+    "issued_on": "2025-08-20",
+    "lines": [
+      {
+        "description": "Travel item 505",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "232.50"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1162.50",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0111",
+    "issued_on": "2025-08-19",
+    "lines": [
+      {
+        "description": "Equipment item 622",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "238.96"
+      },
+      {
+        "description": "Equipment item 459",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "164.84"
+      },
+      {
+        "description": "Equipment item 205",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "177.75"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1983.61",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0112",
+    "issued_on": "2025-12-27",
+    "lines": [
+      {
+        "description": "Equipment item 891",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "314.05"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2512.40",
+    "vendor_id": "SYN-V-021"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0113",
+    "issued_on": "2026-01-16",
+    "lines": [
+      {
+        "description": "Books Media item 739",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "217.18"
+      },
+      {
+        "description": "Books Media item 254",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "54.75"
+      },
+      {
+        "description": "Books Media item 580",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "208.45"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3408.68",
+    "vendor_id": "SYN-V-019"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0114",
+    "issued_on": "2025-11-20",
+    "lines": [
+      {
+        "description": "Catering item 562",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "47.28"
+      },
+      {
+        "description": "Catering item 477",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "60.28"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "348.68",
+    "vendor_id": "SYN-V-003"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0115",
+    "issued_on": "2025-09-06",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 694",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "36.88"
+      },
+      {
+        "description": "Facilities Maintenance item 560",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "133.36"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1665.52",
+    "vendor_id": "SYN-V-017"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0116",
+    "issued_on": "2025-08-15",
+    "lines": [
+      {
+        "description": "Equipment item 831",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "340.66"
+      },
+      {
+        "description": "Equipment item 761",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "35.65"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "788.27",
+    "vendor_id": "SYN-V-015"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0117",
+    "issued_on": "2026-01-03",
+    "lines": [
+      {
+        "description": "It Services item 481",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "263.89"
+      },
+      {
+        "description": "It Services item 518",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "44.31"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1585.31",
+    "vendor_id": "SYN-V-020"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0118",
+    "issued_on": "2025-12-17",
+    "lines": [
+      {
+        "description": "Printing item 495",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "175.14"
+      },
+      {
+        "description": "Printing item 841",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "108.54"
+      },
+      {
+        "description": "Printing item 441",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "391.90"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2744.90",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0119",
+    "issued_on": "2025-11-21",
+    "lines": [
+      {
+        "description": "Books Media item 232",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "65.52"
+      },
+      {
+        "description": "Books Media item 417",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "256.86"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2966.94",
+    "vendor_id": "SYN-V-023"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0120",
+    "issued_on": "2025-08-31",
+    "lines": [
+      {
+        "description": "Books Media item 195",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "343.24"
+      },
+      {
+        "description": "Books Media item 470",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "247.63"
+      },
+      {
+        "description": "Books Media item 416",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "150.37"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3101.42",
+    "vendor_id": "SYN-V-027"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0121",
+    "issued_on": "2026-01-01",
+    "lines": [
+      {
+        "description": "It Services item 402",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "342.71"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "685.42",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0122",
+    "issued_on": "2025-08-10",
+    "lines": [
+      {
+        "description": "Furniture item 711",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "111.09"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "777.63",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-H0123",
+    "issued_on": "2025-08-16",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 792",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "301.11"
+      },
+      {
+        "description": "Facilities Maintenance item 725",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "304.20"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2725.44",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0124",
+    "issued_on": "2025-10-07",
+    "lines": [
+      {
+        "description": "Professional Services item 476",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "298.74"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2987.40",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0125",
+    "issued_on": "2026-02-05",
+    "lines": [
+      {
+        "description": "It Services item 920",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "100.70"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1007.00",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0126",
+    "issued_on": "2025-07-16",
+    "lines": [
+      {
+        "description": "Lab Supplies item 966",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "91.70"
+      },
+      {
+        "description": "Lab Supplies item 391",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "115.06"
+      },
+      {
+        "description": "Lab Supplies item 379",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "346.43"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3826.86",
+    "vendor_id": "SYN-V-018"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0127",
+    "issued_on": "2025-08-22",
+    "lines": [
+      {
+        "description": "Professional Services item 127",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "44.90"
+      },
+      {
+        "description": "Professional Services item 505",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "255.07"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2609.93",
+    "vendor_id": "SYN-V-008"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0128",
+    "issued_on": "2025-12-24",
+    "lines": [
+      {
+        "description": "Equipment item 765",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "105.71"
+      },
+      {
+        "description": "Equipment item 240",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "198.00"
+      },
+      {
+        "description": "Equipment item 949",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "100.95"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1639.86",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0129",
+    "issued_on": "2025-10-18",
+    "lines": [
+      {
+        "description": "Lab Supplies item 320",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "369.66"
+      },
+      {
+        "description": "Lab Supplies item 844",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "355.88"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4667.78",
+    "vendor_id": "SYN-V-003"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0130",
+    "issued_on": "2025-07-18",
+    "lines": [
+      {
+        "description": "Lab Supplies item 529",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "309.57"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3095.70",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0131",
+    "issued_on": "2025-11-15",
+    "lines": [
+      {
+        "description": "Books Media item 688",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "104.09"
+      },
+      {
+        "description": "Books Media item 398",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "11.02"
+      },
+      {
+        "description": "Books Media item 729",
+        "line_no": 3,
+        "quantity": 6,
+        "unit_price": "167.65"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1499.40",
+    "vendor_id": "SYN-V-001"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-H0132",
+    "issued_on": "2025-12-02",
+    "lines": [
+      {
+        "description": "Equipment item 657",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "342.67"
+      },
+      {
+        "description": "Equipment item 667",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "265.88"
+      },
+      {
+        "description": "Equipment item 994",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "38.53"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3658.15",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0133",
+    "issued_on": "2025-07-05",
+    "lines": [
+      {
+        "description": "Equipment item 346",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "391.35"
+      },
+      {
+        "description": "Equipment item 852",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "97.43"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1367.28",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0134",
+    "issued_on": "2025-12-11",
+    "lines": [
+      {
+        "description": "Books Media item 812",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "129.45"
+      },
+      {
+        "description": "Books Media item 930",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "51.35"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1189.65",
+    "vendor_id": "SYN-V-006"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0135",
+    "issued_on": "2025-09-18",
+    "lines": [
+      {
+        "description": "Software item 423",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "347.76"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1738.80",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0136",
+    "issued_on": "2026-01-22",
+    "lines": [
+      {
+        "description": "Books Media item 392",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "41.32"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "247.92",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0137",
+    "issued_on": "2025-12-14",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 861",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "263.39"
+      },
+      {
+        "description": "Facilities Maintenance item 447",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "335.19"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3112.69",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0138",
+    "issued_on": "2025-11-12",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 540",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "128.26"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1282.60",
+    "vendor_id": "SYN-V-024"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0139",
+    "issued_on": "2025-10-26",
+    "lines": [
+      {
+        "description": "Catering item 556",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "289.25"
+      },
+      {
+        "description": "Catering item 270",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "240.38"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4815.54",
+    "vendor_id": "SYN-V-022"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0140",
+    "issued_on": "2025-07-14",
+    "lines": [
+      {
+        "description": "Catering item 910",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "59.17"
+      },
+      {
+        "description": "Catering item 787",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "248.09"
+      },
+      {
+        "description": "Catering item 625",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "30.40"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1887.00",
+    "vendor_id": "SYN-V-014"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "software",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0141",
+    "issued_on": "2025-09-24",
+    "lines": [
+      {
+        "description": "Software item 475",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "260.90"
+      },
+      {
+        "description": "Software item 680",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "110.55"
+      },
+      {
+        "description": "Software item 795",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "253.11"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3700.83",
+    "vendor_id": "SYN-V-003"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0142",
+    "issued_on": "2025-10-24",
+    "lines": [
+      {
+        "description": "Travel item 421",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "173.58"
+      },
+      {
+        "description": "Travel item 216",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "131.92"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "999.82",
+    "vendor_id": "SYN-V-017"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0143",
+    "issued_on": "2025-08-22",
+    "lines": [
+      {
+        "description": "Professional Services item 726",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "331.91"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1659.55",
+    "vendor_id": "SYN-V-009"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-H0144",
+    "issued_on": "2025-12-31",
+    "lines": [
+      {
+        "description": "Equipment item 929",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "237.68"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1426.08",
+    "vendor_id": "SYN-V-023"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-H0145",
+    "issued_on": "2026-01-08",
+    "lines": [
+      {
+        "description": "Equipment item 826",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "246.90"
+      },
+      {
+        "description": "Equipment item 620",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "89.53"
+      },
+      {
+        "description": "Equipment item 305",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "165.14"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1594.24",
+    "vendor_id": "SYN-V-028"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0146",
+    "issued_on": "2025-09-24",
+    "lines": [
+      {
+        "description": "Professional Services item 232",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "66.50"
+      },
+      {
+        "description": "Professional Services item 167",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "270.93"
+      },
+      {
+        "description": "Professional Services item 834",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "354.51"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4855.73",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0147",
+    "issued_on": "2025-09-27",
+    "lines": [
+      {
+        "description": "Books Media item 560",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "349.05"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2792.40",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0148",
+    "issued_on": "2025-12-26",
+    "lines": [
+      {
+        "description": "Facilities Maintenance item 989",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "91.37"
+      },
+      {
+        "description": "Facilities Maintenance item 630",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "209.31"
+      },
+      {
+        "description": "Facilities Maintenance item 268",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "221.45"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1383.65",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-PO-H0149",
+    "issued_on": "2025-11-03",
+    "lines": [
+      {
+        "description": "Books Media item 664",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "92.03"
+      },
+      {
+        "description": "Books Media item 740",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "359.62"
+      },
+      {
+        "description": "Books Media item 195",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "120.51"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3342.84",
+    "vendor_id": "SYN-V-009"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0150",
+    "issued_on": "2025-06-16",
+    "lines": [
+      {
+        "description": "Furniture item 962",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "36.99"
+      },
+      {
+        "description": "Furniture item 945",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "63.23"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "433.13",
+    "vendor_id": "SYN-V-020"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-H0151",
+    "issued_on": "2025-11-16",
+    "lines": [
+      {
+        "description": "Furniture item 732",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "336.39"
+      },
+      {
+        "description": "Furniture item 742",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "199.83"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2134.86",
+    "vendor_id": "SYN-V-025"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0152",
+    "issued_on": "2025-10-12",
+    "lines": [
+      {
+        "description": "Books Media item 404",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "57.82"
+      },
+      {
+        "description": "Books Media item 805",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "113.59"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "576.15",
+    "vendor_id": "SYN-V-026"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0153",
+    "issued_on": "2025-10-27",
+    "lines": [
+      {
+        "description": "It Services item 982",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "236.34"
+      },
+      {
+        "description": "It Services item 508",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "252.83"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2176.53",
+    "vendor_id": "SYN-V-020"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0154",
+    "issued_on": "2026-01-23",
+    "lines": [
+      {
+        "description": "Catering item 353",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "73.44"
+      },
+      {
+        "description": "Catering item 151",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "261.75"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1529.07",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "travel",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-H0155",
+    "issued_on": "2026-02-06",
+    "lines": [
+      {
+        "description": "Travel item 838",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "134.40"
+      },
+      {
+        "description": "Travel item 881",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "336.54"
+      },
+      {
+        "description": "Travel item 627",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "336.86"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "4510.90",
+    "vendor_id": "SYN-V-006"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0156",
+    "issued_on": "2025-08-31",
+    "lines": [
+      {
+        "description": "Printing item 346",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "392.30"
+      },
+      {
+        "description": "Printing item 461",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "43.12"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "1612.32",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0157",
+    "issued_on": "2025-07-04",
+    "lines": [
+      {
+        "description": "Equipment item 237",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "249.71"
+      },
+      {
+        "description": "Equipment item 882",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "249.82"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2997.29",
+    "vendor_id": "SYN-V-001"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-H0158",
+    "issued_on": "2025-08-03",
+    "lines": [
+      {
+        "description": "Equipment item 616",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "370.35"
+      },
+      {
+        "description": "Equipment item 386",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "87.86"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3841.40",
+    "vendor_id": "SYN-V-010"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-H0159",
+    "issued_on": "2025-11-09",
+    "lines": [
+      {
+        "description": "Printing item 873",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "140.45"
+      },
+      {
+        "description": "Printing item 716",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "273.05"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "2878.80",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-H0160",
+    "issued_on": "2025-11-23",
+    "lines": [
+      {
+        "description": "Professional Services item 567",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "347.84"
+      },
+      {
+        "description": "Professional Services item 243",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "218.75"
+      },
+      {
+        "description": "Professional Services item 266",
+        "line_no": 3,
+        "quantity": 7,
+        "unit_price": "206.10"
+      }
+    ],
+    "requisition_id": null,
+    "status": "closed",
+    "synthetic": true,
+    "total_amount": "3798.72",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-C01",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "60000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "60000.00",
+    "vendor_id": "SYN-V-001"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-C02",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "100000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "100000.00",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-C03",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "45000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "45000.00",
+    "vendor_id": "SYN-V-003"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-PO-C04",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "22500.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "22500.00",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-PO-C05",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "20000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "20000.00",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-PO-C06",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "72000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "72000.00",
+    "vendor_id": "SYN-V-006"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-PO-C07",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "50000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "50000.00",
+    "vendor_id": "SYN-V-007"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-08",
+    "id": "SYN-PO-C08",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "6000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "6000.00",
+    "vendor_id": "SYN-V-008"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-PO-C09",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "45000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "45000.00",
+    "vendor_id": "SYN-V-009"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-PO-C11",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "20000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "20000.00",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-PO-C12",
+    "issued_on": "2025-09-01",
+    "lines": [
+      {
+        "description": "Blanket order commitment (synthetic)",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "45500.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "45500.00",
+    "vendor_id": "SYN-V-012"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S01",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Nitrile gloves, box of 100",
+        "line_no": 1,
+        "quantity": 40,
+        "unit_price": "12.50"
+      },
+      {
+        "description": "Borosilicate beakers 250 ml, pack of 12",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "48.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "980.00",
+    "vendor_id": "SYN-V-001"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-S02",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Network switch, 48-port",
+        "line_no": 1,
+        "quantity": 12,
+        "unit_price": "2850.00"
+      },
+      {
+        "description": "Installation services (hours)",
+        "line_no": 2,
+        "quantity": 40,
+        "unit_price": "125.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "39200.00",
+    "vendor_id": "SYN-V-002"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S04",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Pipette tips 200 ul, rack of 96",
+        "line_no": 1,
+        "quantity": 30,
+        "unit_price": "9.80"
+      },
+      {
+        "description": "Microcentrifuge tubes 1.5 ml, bag of 500",
+        "line_no": 2,
+        "quantity": 20,
+        "unit_price": "22.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "734.00",
+    "vendor_id": "SYN-V-004"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S05",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Ethanol 95%, 4 L",
+        "line_no": 1,
+        "quantity": 12,
+        "unit_price": "64.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "768.00",
+    "vendor_id": "SYN-V-005"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "printing",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S07",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Course reader printing",
+        "line_no": 1,
+        "quantity": 150,
+        "unit_price": "8.40"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "1260.00",
+    "vendor_id": "SYN-V-007"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-PO-S08",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Archival storage boxes",
+        "line_no": 1,
+        "quantity": 120,
+        "unit_price": "14.00"
+      },
+      {
+        "description": "Digitization services (hours)",
+        "line_no": 2,
+        "quantity": 56,
+        "unit_price": "130.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "8960.00",
+    "vendor_id": "SYN-V-008"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "catering",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-PO-S09",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Research symposium catering",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "2400.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "2400.00",
+    "vendor_id": "SYN-V-009"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-PO-S10",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Mass spectrometer service contract, annual",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "120000.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "120000.00",
+    "vendor_id": "SYN-V-010"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S11",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "HVAC filter replacement",
+        "line_no": 1,
+        "quantity": 24,
+        "unit_price": "36.50"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "876.00",
+    "vendor_id": "SYN-V-029"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S12",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Glass microscope slides, box of 72",
+        "line_no": 1,
+        "quantity": 25,
+        "unit_price": "11.20"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "280.00",
+    "vendor_id": "SYN-V-011"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S14",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Petri dishes 90 mm, sleeve of 20",
+        "line_no": 1,
+        "quantity": 30,
+        "unit_price": "7.75"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "232.50",
+    "vendor_id": "SYN-V-013"
+  },
+  {
+    "bid_reference": null,
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-PO-S15",
+    "issued_on": "2026-02-16",
+    "lines": [
+      {
+        "description": "Centrifuge rotor inspection",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "640.00"
+      }
+    ],
+    "requisition_id": null,
+    "status": "open",
+    "synthetic": true,
+    "total_amount": "640.00",
+    "vendor_id": "SYN-V-014"
+  }
+]

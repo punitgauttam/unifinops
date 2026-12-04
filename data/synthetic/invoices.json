@@ -1,0 +1,5428 @@
+[
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0001",
+    "invoice_date": "2026-02-15",
+    "invoice_number": "INV-009-1001",
+    "lines": [
+      {
+        "amount": "411.16",
+        "description": "Travel item 619",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "205.58"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0001",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "411.16",
+    "synthetic": true,
+    "tax": "32.89",
+    "total": "444.05",
+    "vendor_id": "SYN-V-009",
+    "vendor_name": "Sierra Office 009 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0002",
+    "invoice_date": "2026-02-24",
+    "invoice_number": "INV-025-1002",
+    "lines": [
+      {
+        "amount": "93.33",
+        "description": "It Services item 897",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "10.37"
+      },
+      {
+        "amount": "1981.26",
+        "description": "It Services item 713",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "330.21"
+      },
+      {
+        "amount": "495.76",
+        "description": "It Services item 119",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "247.88"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0002",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2570.35",
+    "synthetic": true,
+    "tax": "205.63",
+    "total": "2775.98",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0003",
+    "invoice_date": "2026-01-25",
+    "invoice_number": "INV-008-1003",
+    "lines": [
+      {
+        "amount": "442.80",
+        "description": "Furniture item 187",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "55.35"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0003",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "442.80",
+    "synthetic": true,
+    "tax": "35.42",
+    "total": "478.22",
+    "vendor_id": "SYN-V-008",
+    "vendor_name": "Sierra Supply 008 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0004",
+    "invoice_date": "2025-09-07",
+    "invoice_number": "INV-016-1004",
+    "lines": [
+      {
+        "amount": "2585.70",
+        "description": "Printing item 371",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "287.30"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0004",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2585.70",
+    "synthetic": true,
+    "tax": "206.86",
+    "total": "2792.56",
+    "vendor_id": "SYN-V-016",
+    "vendor_name": "Harbor Supply 016 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0005",
+    "invoice_date": "2025-07-20",
+    "invoice_number": "INV-013-1005",
+    "lines": [
+      {
+        "amount": "2793.52",
+        "description": "Books Media item 482",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "349.19"
+      },
+      {
+        "amount": "344.92",
+        "description": "Books Media item 562",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "172.46"
+      },
+      {
+        "amount": "463.12",
+        "description": "Books Media item 330",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "231.56"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0005",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3601.56",
+    "synthetic": true,
+    "tax": "288.12",
+    "total": "3889.68",
+    "vendor_id": "SYN-V-013",
+    "vendor_name": "Redwood Labs 013 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0006",
+    "invoice_date": "2025-09-24",
+    "invoice_number": "INV-001-1006",
+    "lines": [
+      {
+        "amount": "160.03",
+        "description": "Equipment item 746",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "160.03"
+      },
+      {
+        "amount": "226.54",
+        "description": "Equipment item 169",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "226.54"
+      },
+      {
+        "amount": "1493.73",
+        "description": "Equipment item 172",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "165.97"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0006",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1880.30",
+    "synthetic": true,
+    "tax": "150.42",
+    "total": "2030.72",
+    "vendor_id": "SYN-V-001",
+    "vendor_name": "Golden Scientific 001 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-INV-H0007",
+    "invoice_date": "2025-10-13",
+    "invoice_number": "INV-024-1007",
+    "lines": [
+      {
+        "amount": "1279.84",
+        "description": "Furniture item 584",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "319.96"
+      },
+      {
+        "amount": "943.46",
+        "description": "Furniture item 926",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "134.78"
+      },
+      {
+        "amount": "584.98",
+        "description": "Furniture item 196",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "292.49"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0007",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2808.28",
+    "synthetic": true,
+    "tax": "224.66",
+    "total": "3032.94",
+    "vendor_id": "SYN-V-024",
+    "vendor_name": "Sierra Services 024 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0008",
+    "invoice_date": "2025-09-16",
+    "invoice_number": "INV-002-1008",
+    "lines": [
+      {
+        "amount": "489.66",
+        "description": "Lab Supplies item 512",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "81.61"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0008",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "489.66",
+    "synthetic": true,
+    "tax": "39.17",
+    "total": "528.83",
+    "vendor_id": "SYN-V-002",
+    "vendor_name": "Redwood Systems 002 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0009",
+    "invoice_date": "2025-07-27",
+    "invoice_number": "INV-006-1009",
+    "lines": [
+      {
+        "amount": "600.82",
+        "description": "Catering item 355",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "300.41"
+      },
+      {
+        "amount": "667.44",
+        "description": "Catering item 927",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "74.16"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0009",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1268.26",
+    "synthetic": true,
+    "tax": "101.46",
+    "total": "1369.72",
+    "vendor_id": "SYN-V-006",
+    "vendor_name": "Harbor Scientific 006 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0010",
+    "invoice_date": "2025-09-07",
+    "invoice_number": "INV-025-1010",
+    "lines": [
+      {
+        "amount": "2603.68",
+        "description": "Software item 516",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "325.46"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0010",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2603.68",
+    "synthetic": true,
+    "tax": "208.29",
+    "total": "2811.97",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0011",
+    "invoice_date": "2025-08-23",
+    "invoice_number": "INV-001-1011",
+    "lines": [
+      {
+        "amount": "1575.52",
+        "description": "Facilities Maintenance item 902",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "196.94"
+      },
+      {
+        "amount": "2960.46",
+        "description": "Facilities Maintenance item 533",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "328.94"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0011",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4535.98",
+    "synthetic": true,
+    "tax": "362.88",
+    "total": "4898.86",
+    "vendor_id": "SYN-V-001",
+    "vendor_name": "Golden Scientific 001 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0012",
+    "invoice_date": "2025-07-27",
+    "invoice_number": "INV-019-1012",
+    "lines": [
+      {
+        "amount": "284.76",
+        "description": "Printing item 865",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "47.46"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0012",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "284.76",
+    "synthetic": true,
+    "tax": "22.78",
+    "total": "307.54",
+    "vendor_id": "SYN-V-019",
+    "vendor_name": "Pacific Services 019 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0013",
+    "invoice_date": "2026-01-03",
+    "invoice_number": "INV-017-1013",
+    "lines": [
+      {
+        "amount": "545.30",
+        "description": "Equipment item 170",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "54.53"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0013",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "545.30",
+    "synthetic": true,
+    "tax": "43.62",
+    "total": "588.92",
+    "vendor_id": "SYN-V-017",
+    "vendor_name": "Redwood Systems 017 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0014",
+    "invoice_date": "2025-09-05",
+    "invoice_number": "INV-019-1014",
+    "lines": [
+      {
+        "amount": "63.72",
+        "description": "Software item 708",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "63.72"
+      },
+      {
+        "amount": "3804.20",
+        "description": "Software item 529",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "380.42"
+      },
+      {
+        "amount": "1085.34",
+        "description": "Software item 635",
+        "line_no": 3,
+        "quantity": 6,
+        "unit_price": "180.89"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0014",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4953.26",
+    "synthetic": true,
+    "tax": "396.26",
+    "total": "5349.52",
+    "vendor_id": "SYN-V-019",
+    "vendor_name": "Pacific Services 019 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0015",
+    "invoice_date": "2025-08-09",
+    "invoice_number": "INV-013-1015",
+    "lines": [
+      {
+        "amount": "1548.20",
+        "description": "It Services item 760",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "309.64"
+      },
+      {
+        "amount": "32.20",
+        "description": "It Services item 423",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "16.10"
+      },
+      {
+        "amount": "3789.60",
+        "description": "It Services item 569",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "378.96"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0015",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "5370.00",
+    "synthetic": true,
+    "tax": "429.60",
+    "total": "5799.60",
+    "vendor_id": "SYN-V-013",
+    "vendor_name": "Redwood Labs 013 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0016",
+    "invoice_date": "2025-08-24",
+    "invoice_number": "INV-005-1016",
+    "lines": [
+      {
+        "amount": "1180.56",
+        "description": "Travel item 350",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "196.76"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0016",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1180.56",
+    "synthetic": true,
+    "tax": "94.44",
+    "total": "1275.00",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0017",
+    "invoice_date": "2026-01-21",
+    "invoice_number": "INV-026-1017",
+    "lines": [
+      {
+        "amount": "1855.80",
+        "description": "Books Media item 108",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "206.20"
+      },
+      {
+        "amount": "196.00",
+        "description": "Books Media item 779",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "98.00"
+      },
+      {
+        "amount": "160.28",
+        "description": "Books Media item 370",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "80.14"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0017",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2212.08",
+    "synthetic": true,
+    "tax": "176.97",
+    "total": "2389.05",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0018",
+    "invoice_date": "2025-11-17",
+    "invoice_number": "INV-007-1018",
+    "lines": [
+      {
+        "amount": "1706.10",
+        "description": "Travel item 803",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "341.22"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0018",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1706.10",
+    "synthetic": true,
+    "tax": "136.49",
+    "total": "1842.59",
+    "vendor_id": "SYN-V-007",
+    "vendor_name": "Coastal Office 007 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0019",
+    "invoice_date": "2025-12-25",
+    "invoice_number": "INV-014-1019",
+    "lines": [
+      {
+        "amount": "574.38",
+        "description": "Catering item 103",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "95.73"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0019",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "574.38",
+    "synthetic": true,
+    "tax": "45.95",
+    "total": "620.33",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0020",
+    "invoice_date": "2025-12-01",
+    "invoice_number": "INV-014-1020",
+    "lines": [
+      {
+        "amount": "215.36",
+        "description": "Printing item 214",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "107.68"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0020",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "215.36",
+    "synthetic": true,
+    "tax": "17.23",
+    "total": "232.59",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0021",
+    "invoice_date": "2026-02-03",
+    "invoice_number": "INV-005-1021",
+    "lines": [
+      {
+        "amount": "1244.85",
+        "description": "Facilities Maintenance item 142",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "248.97"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0021",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1244.85",
+    "synthetic": true,
+    "tax": "99.59",
+    "total": "1344.44",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0022",
+    "invoice_date": "2025-12-20",
+    "invoice_number": "INV-008-1022",
+    "lines": [
+      {
+        "amount": "2486.88",
+        "description": "Books Media item 462",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "276.32"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0022",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2486.88",
+    "synthetic": true,
+    "tax": "198.95",
+    "total": "2685.83",
+    "vendor_id": "SYN-V-008",
+    "vendor_name": "Sierra Supply 008 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0023",
+    "invoice_date": "2025-09-21",
+    "invoice_number": "INV-026-1023",
+    "lines": [
+      {
+        "amount": "683.10",
+        "description": "Equipment item 125",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "227.70"
+      },
+      {
+        "amount": "1208.41",
+        "description": "Equipment item 901",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "172.63"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0023",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1891.51",
+    "synthetic": true,
+    "tax": "151.32",
+    "total": "2042.83",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0024",
+    "invoice_date": "2025-10-01",
+    "invoice_number": "INV-002-1024",
+    "lines": [
+      {
+        "amount": "1913.20",
+        "description": "Professional Services item 304",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "239.15"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0024",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1913.20",
+    "synthetic": true,
+    "tax": "153.06",
+    "total": "2066.26",
+    "vendor_id": "SYN-V-002",
+    "vendor_name": "Redwood Systems 002 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0025",
+    "invoice_date": "2025-12-26",
+    "invoice_number": "INV-022-1025",
+    "lines": [
+      {
+        "amount": "277.45",
+        "description": "Software item 436",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "55.49"
+      },
+      {
+        "amount": "1200.60",
+        "description": "Software item 891",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "240.12"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0025",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1478.05",
+    "synthetic": true,
+    "tax": "118.24",
+    "total": "1596.29",
+    "vendor_id": "SYN-V-022",
+    "vendor_name": "Valley Systems 022 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0026",
+    "invoice_date": "2025-08-11",
+    "invoice_number": "INV-004-1026",
+    "lines": [
+      {
+        "amount": "175.35",
+        "description": "Catering item 694",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "35.07"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0026",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "175.35",
+    "synthetic": true,
+    "tax": "14.03",
+    "total": "189.38",
+    "vendor_id": "SYN-V-004",
+    "vendor_name": "Redwood Services 004 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0027",
+    "invoice_date": "2025-11-25",
+    "invoice_number": "INV-011-1027",
+    "lines": [
+      {
+        "amount": "524.88",
+        "description": "Facilities Maintenance item 623",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "262.44"
+      },
+      {
+        "amount": "707.72",
+        "description": "Facilities Maintenance item 690",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "176.93"
+      },
+      {
+        "amount": "77.70",
+        "description": "Facilities Maintenance item 145",
+        "line_no": 3,
+        "quantity": 7,
+        "unit_price": "11.10"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0027",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1310.30",
+    "synthetic": true,
+    "tax": "104.82",
+    "total": "1415.12",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0028",
+    "invoice_date": "2025-10-02",
+    "invoice_number": "INV-003-1028",
+    "lines": [
+      {
+        "amount": "550.02",
+        "description": "Books Media item 738",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "91.67"
+      },
+      {
+        "amount": "1711.70",
+        "description": "Books Media item 837",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "342.34"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0028",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2261.72",
+    "synthetic": true,
+    "tax": "180.94",
+    "total": "2442.66",
+    "vendor_id": "SYN-V-003",
+    "vendor_name": "Golden Tech 003 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0029",
+    "invoice_date": "2026-01-04",
+    "invoice_number": "INV-010-1029",
+    "lines": [
+      {
+        "amount": "1809.29",
+        "description": "Printing item 296",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "258.47"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0029",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1809.29",
+    "synthetic": true,
+    "tax": "144.74",
+    "total": "1954.03",
+    "vendor_id": "SYN-V-010",
+    "vendor_name": "Pacific Works 010 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0030",
+    "invoice_date": "2025-11-11",
+    "invoice_number": "INV-027-1030",
+    "lines": [
+      {
+        "amount": "1166.92",
+        "description": "Lab Supplies item 393",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "291.73"
+      },
+      {
+        "amount": "2211.80",
+        "description": "Lab Supplies item 904",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "221.18"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0030",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3378.72",
+    "synthetic": true,
+    "tax": "270.30",
+    "total": "3649.02",
+    "vendor_id": "SYN-V-027",
+    "vendor_name": "Golden Tech 027 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0031",
+    "invoice_date": "2025-09-10",
+    "invoice_number": "INV-026-1031",
+    "lines": [
+      {
+        "amount": "1739.00",
+        "description": "It Services item 186",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "347.80"
+      },
+      {
+        "amount": "2296.60",
+        "description": "It Services item 779",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "229.66"
+      },
+      {
+        "amount": "853.72",
+        "description": "It Services item 195",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "213.43"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0031",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4889.32",
+    "synthetic": true,
+    "tax": "391.15",
+    "total": "5280.47",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0032",
+    "invoice_date": "2025-10-25",
+    "invoice_number": "INV-008-1032",
+    "lines": [
+      {
+        "amount": "616.92",
+        "description": "Professional Services item 970",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "308.46"
+      },
+      {
+        "amount": "1374.20",
+        "description": "Professional Services item 524",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "137.42"
+      },
+      {
+        "amount": "2337.93",
+        "description": "Professional Services item 835",
+        "line_no": 3,
+        "quantity": 7,
+        "unit_price": "333.99"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0032",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4329.05",
+    "synthetic": true,
+    "tax": "346.32",
+    "total": "4675.37",
+    "vendor_id": "SYN-V-008",
+    "vendor_name": "Sierra Supply 008 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0033",
+    "invoice_date": "2025-09-16",
+    "invoice_number": "INV-028-1033",
+    "lines": [
+      {
+        "amount": "1048.32",
+        "description": "Lab Supplies item 324",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "349.44"
+      },
+      {
+        "amount": "375.30",
+        "description": "Lab Supplies item 575",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "375.30"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0033",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1423.62",
+    "synthetic": true,
+    "tax": "113.89",
+    "total": "1537.51",
+    "vendor_id": "SYN-V-028",
+    "vendor_name": "Harbor Scientific 028 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0034",
+    "invoice_date": "2025-08-24",
+    "invoice_number": "INV-026-1034",
+    "lines": [
+      {
+        "amount": "1961.46",
+        "description": "Equipment item 643",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "217.94"
+      },
+      {
+        "amount": "2726.48",
+        "description": "Equipment item 873",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "340.81"
+      },
+      {
+        "amount": "2720.07",
+        "description": "Equipment item 536",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "302.23"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0034",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "7408.01",
+    "synthetic": true,
+    "tax": "592.64",
+    "total": "8000.65",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0035",
+    "invoice_date": "2025-09-13",
+    "invoice_number": "INV-025-1035",
+    "lines": [
+      {
+        "amount": "2948.22",
+        "description": "Lab Supplies item 383",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "327.58"
+      },
+      {
+        "amount": "759.84",
+        "description": "Lab Supplies item 741",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "189.96"
+      },
+      {
+        "amount": "394.50",
+        "description": "Lab Supplies item 550",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "197.25"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0035",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4102.56",
+    "synthetic": true,
+    "tax": "328.20",
+    "total": "4430.76",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0036",
+    "invoice_date": "2026-01-11",
+    "invoice_number": "INV-003-1036",
+    "lines": [
+      {
+        "amount": "770.98",
+        "description": "Equipment item 336",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "110.14"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0036",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "770.98",
+    "synthetic": true,
+    "tax": "61.68",
+    "total": "832.66",
+    "vendor_id": "SYN-V-003",
+    "vendor_name": "Golden Tech 003 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0037",
+    "invoice_date": "2026-02-19",
+    "invoice_number": "INV-018-1037",
+    "lines": [
+      {
+        "amount": "1141.36",
+        "description": "Professional Services item 163",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "285.34"
+      },
+      {
+        "amount": "228.00",
+        "description": "Professional Services item 498",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "22.80"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0037",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1369.36",
+    "synthetic": true,
+    "tax": "109.55",
+    "total": "1478.91",
+    "vendor_id": "SYN-V-018",
+    "vendor_name": "Redwood Office 018 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0038",
+    "invoice_date": "2025-11-16",
+    "invoice_number": "INV-012-1038",
+    "lines": [
+      {
+        "amount": "2539.04",
+        "description": "Catering item 973",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "362.72"
+      },
+      {
+        "amount": "1390.77",
+        "description": "Catering item 865",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "154.53"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0038",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3929.81",
+    "synthetic": true,
+    "tax": "314.38",
+    "total": "4244.19",
+    "vendor_id": "SYN-V-012",
+    "vendor_name": "Sierra Services 012 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0039",
+    "invoice_date": "2025-10-23",
+    "invoice_number": "INV-013-1039",
+    "lines": [
+      {
+        "amount": "827.12",
+        "description": "Travel item 795",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "118.16"
+      },
+      {
+        "amount": "749.12",
+        "description": "Travel item 960",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "93.64"
+      },
+      {
+        "amount": "249.03",
+        "description": "Travel item 737",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "27.67"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0039",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1825.27",
+    "synthetic": true,
+    "tax": "146.02",
+    "total": "1971.29",
+    "vendor_id": "SYN-V-013",
+    "vendor_name": "Redwood Labs 013 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0040",
+    "invoice_date": "2025-11-08",
+    "invoice_number": "INV-014-1040",
+    "lines": [
+      {
+        "amount": "180.49",
+        "description": "It Services item 286",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "180.49"
+      },
+      {
+        "amount": "892.26",
+        "description": "It Services item 488",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "148.71"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0040",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1072.75",
+    "synthetic": true,
+    "tax": "85.82",
+    "total": "1158.57",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0041",
+    "invoice_date": "2025-10-12",
+    "invoice_number": "INV-027-1041",
+    "lines": [
+      {
+        "amount": "636.44",
+        "description": "Facilities Maintenance item 954",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "318.22"
+      },
+      {
+        "amount": "397.17",
+        "description": "Facilities Maintenance item 119",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "44.13"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0041",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1033.61",
+    "synthetic": true,
+    "tax": "82.69",
+    "total": "1116.30",
+    "vendor_id": "SYN-V-027",
+    "vendor_name": "Golden Tech 027 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0042",
+    "invoice_date": "2025-12-21",
+    "invoice_number": "INV-021-1042",
+    "lines": [
+      {
+        "amount": "93.40",
+        "description": "Lab Supplies item 353",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "23.35"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0042",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "93.40",
+    "synthetic": true,
+    "tax": "7.47",
+    "total": "100.87",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0043",
+    "invoice_date": "2025-08-26",
+    "invoice_number": "INV-004-1043",
+    "lines": [
+      {
+        "amount": "1258.75",
+        "description": "Furniture item 576",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "251.75"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0043",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1258.75",
+    "synthetic": true,
+    "tax": "100.70",
+    "total": "1359.45",
+    "vendor_id": "SYN-V-004",
+    "vendor_name": "Redwood Services 004 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0044",
+    "invoice_date": "2025-12-09",
+    "invoice_number": "INV-006-1044",
+    "lines": [
+      {
+        "amount": "214.44",
+        "description": "Catering item 692",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "214.44"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0044",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "214.44",
+    "synthetic": true,
+    "tax": "17.16",
+    "total": "231.60",
+    "vendor_id": "SYN-V-006",
+    "vendor_name": "Harbor Scientific 006 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0045",
+    "invoice_date": "2025-10-11",
+    "invoice_number": "INV-007-1045",
+    "lines": [
+      {
+        "amount": "307.12",
+        "description": "Equipment item 807",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "76.78"
+      },
+      {
+        "amount": "446.65",
+        "description": "Equipment item 813",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "89.33"
+      },
+      {
+        "amount": "369.10",
+        "description": "Equipment item 915",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "36.91"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0045",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1122.87",
+    "synthetic": true,
+    "tax": "89.83",
+    "total": "1212.70",
+    "vendor_id": "SYN-V-007",
+    "vendor_name": "Coastal Office 007 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0046",
+    "invoice_date": "2025-08-11",
+    "invoice_number": "INV-021-1046",
+    "lines": [
+      {
+        "amount": "2318.75",
+        "description": "Travel item 969",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "331.25"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0046",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2318.75",
+    "synthetic": true,
+    "tax": "185.50",
+    "total": "2504.25",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0047",
+    "invoice_date": "2025-10-05",
+    "invoice_number": "INV-014-1047",
+    "lines": [
+      {
+        "amount": "1813.45",
+        "description": "It Services item 634",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "362.69"
+      },
+      {
+        "amount": "2517.20",
+        "description": "It Services item 893",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "314.65"
+      },
+      {
+        "amount": "1858.90",
+        "description": "It Services item 546",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "185.89"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0047",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "6189.55",
+    "synthetic": true,
+    "tax": "495.16",
+    "total": "6684.71",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0048",
+    "invoice_date": "2026-02-17",
+    "invoice_number": "INV-015-1048",
+    "lines": [
+      {
+        "amount": "2583.70",
+        "description": "Software item 683",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "258.37"
+      },
+      {
+        "amount": "333.94",
+        "description": "Software item 444",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "333.94"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0048",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2917.64",
+    "synthetic": true,
+    "tax": "233.41",
+    "total": "3151.05",
+    "vendor_id": "SYN-V-015",
+    "vendor_name": "Sierra Systems 015 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0049",
+    "invoice_date": "2025-09-01",
+    "invoice_number": "INV-026-1049",
+    "lines": [
+      {
+        "amount": "1910.50",
+        "description": "Catering item 386",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "191.05"
+      },
+      {
+        "amount": "348.57",
+        "description": "Catering item 669",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "348.57"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0049",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2259.07",
+    "synthetic": true,
+    "tax": "180.73",
+    "total": "2439.80",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0050",
+    "invoice_date": "2026-01-08",
+    "invoice_number": "INV-025-1050",
+    "lines": [
+      {
+        "amount": "2429.68",
+        "description": "Software item 587",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "303.71"
+      },
+      {
+        "amount": "70.98",
+        "description": "Software item 911",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "70.98"
+      },
+      {
+        "amount": "1100.08",
+        "description": "Software item 401",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "275.02"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0050",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3600.74",
+    "synthetic": true,
+    "tax": "288.06",
+    "total": "3888.80",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0051",
+    "invoice_date": "2025-10-01",
+    "invoice_number": "INV-017-1051",
+    "lines": [
+      {
+        "amount": "2041.02",
+        "description": "Travel item 863",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "226.78"
+      },
+      {
+        "amount": "1500.32",
+        "description": "Travel item 460",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "187.54"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0051",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3541.34",
+    "synthetic": true,
+    "tax": "283.31",
+    "total": "3824.65",
+    "vendor_id": "SYN-V-017",
+    "vendor_name": "Redwood Systems 017 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0052",
+    "invoice_date": "2025-12-14",
+    "invoice_number": "INV-011-1052",
+    "lines": [
+      {
+        "amount": "406.56",
+        "description": "Equipment item 648",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "135.52"
+      },
+      {
+        "amount": "1529.60",
+        "description": "Equipment item 321",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "191.20"
+      },
+      {
+        "amount": "3538.20",
+        "description": "Equipment item 841",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "353.82"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0052",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "5474.36",
+    "synthetic": true,
+    "tax": "437.95",
+    "total": "5912.31",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0053",
+    "invoice_date": "2025-12-03",
+    "invoice_number": "INV-012-1053",
+    "lines": [
+      {
+        "amount": "836.55",
+        "description": "It Services item 114",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "92.95"
+      },
+      {
+        "amount": "45.73",
+        "description": "It Services item 380",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "45.73"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0053",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "882.28",
+    "synthetic": true,
+    "tax": "70.58",
+    "total": "952.86",
+    "vendor_id": "SYN-V-012",
+    "vendor_name": "Sierra Services 012 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0054",
+    "invoice_date": "2025-09-25",
+    "invoice_number": "INV-025-1054",
+    "lines": [
+      {
+        "amount": "386.21",
+        "description": "Professional Services item 993",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "386.21"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0054",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "386.21",
+    "synthetic": true,
+    "tax": "30.90",
+    "total": "417.11",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0055",
+    "invoice_date": "2025-12-23",
+    "invoice_number": "INV-002-1055",
+    "lines": [
+      {
+        "amount": "545.20",
+        "description": "Catering item 216",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "272.60"
+      },
+      {
+        "amount": "776.30",
+        "description": "Catering item 603",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "388.15"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0055",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1321.50",
+    "synthetic": true,
+    "tax": "105.72",
+    "total": "1427.22",
+    "vendor_id": "SYN-V-002",
+    "vendor_name": "Redwood Systems 002 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0056",
+    "invoice_date": "2026-01-26",
+    "invoice_number": "INV-019-1056",
+    "lines": [
+      {
+        "amount": "751.46",
+        "description": "Catering item 354",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "375.73"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0056",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "751.46",
+    "synthetic": true,
+    "tax": "60.12",
+    "total": "811.58",
+    "vendor_id": "SYN-V-019",
+    "vendor_name": "Pacific Services 019 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0057",
+    "invoice_date": "2025-12-18",
+    "invoice_number": "INV-013-1057",
+    "lines": [
+      {
+        "amount": "2910.30",
+        "description": "Professional Services item 404",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "291.03"
+      },
+      {
+        "amount": "494.70",
+        "description": "Professional Services item 412",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "49.47"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0057",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3405.00",
+    "synthetic": true,
+    "tax": "272.40",
+    "total": "3677.40",
+    "vendor_id": "SYN-V-013",
+    "vendor_name": "Redwood Labs 013 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0058",
+    "invoice_date": "2025-09-14",
+    "invoice_number": "INV-007-1058",
+    "lines": [
+      {
+        "amount": "225.84",
+        "description": "Books Media item 370",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "112.92"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0058",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "225.84",
+    "synthetic": true,
+    "tax": "18.07",
+    "total": "243.91",
+    "vendor_id": "SYN-V-007",
+    "vendor_name": "Coastal Office 007 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0059",
+    "invoice_date": "2025-08-02",
+    "invoice_number": "INV-014-1059",
+    "lines": [
+      {
+        "amount": "1606.96",
+        "description": "Professional Services item 708",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "200.87"
+      },
+      {
+        "amount": "795.24",
+        "description": "Professional Services item 133",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "198.81"
+      },
+      {
+        "amount": "1537.75",
+        "description": "Professional Services item 823",
+        "line_no": 3,
+        "quantity": 5,
+        "unit_price": "307.55"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0059",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3939.95",
+    "synthetic": true,
+    "tax": "315.20",
+    "total": "4255.15",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0060",
+    "invoice_date": "2026-02-11",
+    "invoice_number": "INV-021-1060",
+    "lines": [
+      {
+        "amount": "1154.44",
+        "description": "Furniture item 923",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "288.61"
+      },
+      {
+        "amount": "1415.97",
+        "description": "Furniture item 217",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "157.33"
+      },
+      {
+        "amount": "552.24",
+        "description": "Furniture item 763",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "184.08"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0060",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3122.65",
+    "synthetic": true,
+    "tax": "249.81",
+    "total": "3372.46",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0061",
+    "invoice_date": "2025-09-22",
+    "invoice_number": "INV-010-1061",
+    "lines": [
+      {
+        "amount": "1991.40",
+        "description": "Furniture item 944",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "199.14"
+      },
+      {
+        "amount": "634.32",
+        "description": "Furniture item 549",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "317.16"
+      },
+      {
+        "amount": "1368.90",
+        "description": "Furniture item 805",
+        "line_no": 3,
+        "quantity": 5,
+        "unit_price": "273.78"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0061",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3994.62",
+    "synthetic": true,
+    "tax": "319.57",
+    "total": "4314.19",
+    "vendor_id": "SYN-V-010",
+    "vendor_name": "Pacific Works 010 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0062",
+    "invoice_date": "2026-01-03",
+    "invoice_number": "INV-020-1062",
+    "lines": [
+      {
+        "amount": "1044.48",
+        "description": "Lab Supplies item 852",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "174.08"
+      },
+      {
+        "amount": "320.04",
+        "description": "Lab Supplies item 126",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "160.02"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0062",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1364.52",
+    "synthetic": true,
+    "tax": "109.16",
+    "total": "1473.68",
+    "vendor_id": "SYN-V-020",
+    "vendor_name": "Sierra Tech 020 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0063",
+    "invoice_date": "2025-12-24",
+    "invoice_number": "INV-022-1063",
+    "lines": [
+      {
+        "amount": "955.02",
+        "description": "Catering item 141",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "318.34"
+      },
+      {
+        "amount": "1538.32",
+        "description": "Catering item 631",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "192.29"
+      },
+      {
+        "amount": "2956.60",
+        "description": "Catering item 285",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "295.66"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0063",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "5449.94",
+    "synthetic": true,
+    "tax": "436.00",
+    "total": "5885.94",
+    "vendor_id": "SYN-V-022",
+    "vendor_name": "Valley Systems 022 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0064",
+    "invoice_date": "2025-09-26",
+    "invoice_number": "INV-014-1064",
+    "lines": [
+      {
+        "amount": "230.78",
+        "description": "Equipment item 786",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "115.39"
+      },
+      {
+        "amount": "2342.97",
+        "description": "Equipment item 437",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "334.71"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0064",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2573.75",
+    "synthetic": true,
+    "tax": "205.90",
+    "total": "2779.65",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0065",
+    "invoice_date": "2025-11-10",
+    "invoice_number": "INV-011-1065",
+    "lines": [
+      {
+        "amount": "2430.68",
+        "description": "Equipment item 218",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "347.24"
+      },
+      {
+        "amount": "365.59",
+        "description": "Equipment item 944",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "365.59"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0065",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2796.27",
+    "synthetic": true,
+    "tax": "223.70",
+    "total": "3019.97",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0066",
+    "invoice_date": "2025-08-15",
+    "invoice_number": "INV-020-1066",
+    "lines": [
+      {
+        "amount": "143.40",
+        "description": "Professional Services item 552",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "143.40"
+      },
+      {
+        "amount": "862.74",
+        "description": "Professional Services item 373",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "95.86"
+      },
+      {
+        "amount": "2621.28",
+        "description": "Professional Services item 394",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "327.66"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0066",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3627.42",
+    "synthetic": true,
+    "tax": "290.19",
+    "total": "3917.61",
+    "vendor_id": "SYN-V-020",
+    "vendor_name": "Sierra Tech 020 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0067",
+    "invoice_date": "2025-09-10",
+    "invoice_number": "INV-010-1067",
+    "lines": [
+      {
+        "amount": "497.56",
+        "description": "Printing item 665",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "71.08"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0067",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "497.56",
+    "synthetic": true,
+    "tax": "39.80",
+    "total": "537.36",
+    "vendor_id": "SYN-V-010",
+    "vendor_name": "Pacific Works 010 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0068",
+    "invoice_date": "2026-02-13",
+    "invoice_number": "INV-021-1068",
+    "lines": [
+      {
+        "amount": "1717.45",
+        "description": "It Services item 833",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "343.49"
+      },
+      {
+        "amount": "1411.45",
+        "description": "It Services item 822",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "282.29"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0068",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3128.90",
+    "synthetic": true,
+    "tax": "250.31",
+    "total": "3379.21",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0069",
+    "invoice_date": "2026-02-21",
+    "invoice_number": "INV-005-1069",
+    "lines": [
+      {
+        "amount": "895.14",
+        "description": "Equipment item 713",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "99.46"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0069",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "895.14",
+    "synthetic": true,
+    "tax": "71.61",
+    "total": "966.75",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0070",
+    "invoice_date": "2025-12-10",
+    "invoice_number": "INV-026-1070",
+    "lines": [
+      {
+        "amount": "195.36",
+        "description": "Printing item 940",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "195.36"
+      },
+      {
+        "amount": "1973.25",
+        "description": "Printing item 843",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "394.65"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0070",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2168.61",
+    "synthetic": true,
+    "tax": "173.49",
+    "total": "2342.10",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0071",
+    "invoice_date": "2026-01-09",
+    "invoice_number": "INV-016-1071",
+    "lines": [
+      {
+        "amount": "2314.80",
+        "description": "Equipment item 665",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "257.20"
+      },
+      {
+        "amount": "801.78",
+        "description": "Equipment item 566",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "133.63"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0071",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3116.58",
+    "synthetic": true,
+    "tax": "249.33",
+    "total": "3365.91",
+    "vendor_id": "SYN-V-016",
+    "vendor_name": "Harbor Supply 016 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0072",
+    "invoice_date": "2025-10-21",
+    "invoice_number": "INV-025-1072",
+    "lines": [
+      {
+        "amount": "2078.72",
+        "description": "Facilities Maintenance item 425",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "259.84"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0072",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2078.72",
+    "synthetic": true,
+    "tax": "166.30",
+    "total": "2245.02",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0073",
+    "invoice_date": "2026-01-15",
+    "invoice_number": "INV-002-1073",
+    "lines": [
+      {
+        "amount": "454.62",
+        "description": "It Services item 704",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "75.77"
+      },
+      {
+        "amount": "602.72",
+        "description": "It Services item 995",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "75.34"
+      },
+      {
+        "amount": "160.40",
+        "description": "It Services item 638",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "20.05"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0073",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1217.74",
+    "synthetic": true,
+    "tax": "97.42",
+    "total": "1315.16",
+    "vendor_id": "SYN-V-002",
+    "vendor_name": "Redwood Systems 002 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0074",
+    "invoice_date": "2025-10-20",
+    "invoice_number": "INV-026-1074",
+    "lines": [
+      {
+        "amount": "438.41",
+        "description": "Catering item 738",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "62.63"
+      },
+      {
+        "amount": "2158.26",
+        "description": "Catering item 972",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "359.71"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0074",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2596.67",
+    "synthetic": true,
+    "tax": "207.73",
+    "total": "2804.40",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0075",
+    "invoice_date": "2026-01-22",
+    "invoice_number": "INV-002-1075",
+    "lines": [
+      {
+        "amount": "795.40",
+        "description": "Travel item 340",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "159.08"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0075",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "795.40",
+    "synthetic": true,
+    "tax": "63.63",
+    "total": "859.03",
+    "vendor_id": "SYN-V-002",
+    "vendor_name": "Redwood Systems 002 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0076",
+    "invoice_date": "2025-09-28",
+    "invoice_number": "INV-023-1076",
+    "lines": [
+      {
+        "amount": "144.85",
+        "description": "Equipment item 270",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "28.97"
+      },
+      {
+        "amount": "280.62",
+        "description": "Equipment item 147",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "46.77"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0076",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "425.47",
+    "synthetic": true,
+    "tax": "34.04",
+    "total": "459.51",
+    "vendor_id": "SYN-V-023",
+    "vendor_name": "Harbor Tech 023 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0077",
+    "invoice_date": "2025-12-11",
+    "invoice_number": "INV-017-1077",
+    "lines": [
+      {
+        "amount": "364.20",
+        "description": "Facilities Maintenance item 798",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "121.40"
+      },
+      {
+        "amount": "521.40",
+        "description": "Facilities Maintenance item 279",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "260.70"
+      },
+      {
+        "amount": "1344.60",
+        "description": "Facilities Maintenance item 734",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "336.15"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0077",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2230.20",
+    "synthetic": true,
+    "tax": "178.42",
+    "total": "2408.62",
+    "vendor_id": "SYN-V-017",
+    "vendor_name": "Redwood Systems 017 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0078",
+    "invoice_date": "2025-12-12",
+    "invoice_number": "INV-015-1078",
+    "lines": [
+      {
+        "amount": "1588.00",
+        "description": "Catering item 109",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "198.50"
+      },
+      {
+        "amount": "1021.77",
+        "description": "Catering item 793",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "113.53"
+      },
+      {
+        "amount": "1891.68",
+        "description": "Catering item 175",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "236.46"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0078",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4501.45",
+    "synthetic": true,
+    "tax": "360.12",
+    "total": "4861.57",
+    "vendor_id": "SYN-V-015",
+    "vendor_name": "Sierra Systems 015 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0079",
+    "invoice_date": "2025-09-13",
+    "invoice_number": "INV-015-1079",
+    "lines": [
+      {
+        "amount": "639.12",
+        "description": "Catering item 493",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "79.89"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0079",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "639.12",
+    "synthetic": true,
+    "tax": "51.13",
+    "total": "690.25",
+    "vendor_id": "SYN-V-015",
+    "vendor_name": "Sierra Systems 015 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0080",
+    "invoice_date": "2025-07-17",
+    "invoice_number": "INV-023-1080",
+    "lines": [
+      {
+        "amount": "1329.16",
+        "description": "Catering item 949",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "189.88"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0080",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1329.16",
+    "synthetic": true,
+    "tax": "106.33",
+    "total": "1435.49",
+    "vendor_id": "SYN-V-023",
+    "vendor_name": "Harbor Tech 023 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0081",
+    "invoice_date": "2026-01-04",
+    "invoice_number": "INV-024-1081",
+    "lines": [
+      {
+        "amount": "963.56",
+        "description": "Professional Services item 894",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "240.89"
+      },
+      {
+        "amount": "697.00",
+        "description": "Professional Services item 324",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "174.25"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0081",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1660.56",
+    "synthetic": true,
+    "tax": "132.84",
+    "total": "1793.40",
+    "vendor_id": "SYN-V-024",
+    "vendor_name": "Sierra Services 024 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0082",
+    "invoice_date": "2025-12-10",
+    "invoice_number": "INV-021-1082",
+    "lines": [
+      {
+        "amount": "254.88",
+        "description": "Books Media item 416",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "31.86"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0082",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "254.88",
+    "synthetic": true,
+    "tax": "20.39",
+    "total": "275.27",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0083",
+    "invoice_date": "2026-02-12",
+    "invoice_number": "INV-010-1083",
+    "lines": [
+      {
+        "amount": "424.77",
+        "description": "Travel item 525",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "141.59"
+      },
+      {
+        "amount": "2247.84",
+        "description": "Travel item 235",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "249.76"
+      },
+      {
+        "amount": "1697.40",
+        "description": "Travel item 643",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "188.60"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0083",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4370.01",
+    "synthetic": true,
+    "tax": "349.60",
+    "total": "4719.61",
+    "vendor_id": "SYN-V-010",
+    "vendor_name": "Pacific Works 010 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0084",
+    "invoice_date": "2026-01-24",
+    "invoice_number": "INV-010-1084",
+    "lines": [
+      {
+        "amount": "204.48",
+        "description": "Travel item 579",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "102.24"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0084",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "204.48",
+    "synthetic": true,
+    "tax": "16.36",
+    "total": "220.84",
+    "vendor_id": "SYN-V-010",
+    "vendor_name": "Pacific Works 010 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0085",
+    "invoice_date": "2025-11-08",
+    "invoice_number": "INV-026-1085",
+    "lines": [
+      {
+        "amount": "133.84",
+        "description": "Printing item 192",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "19.12"
+      },
+      {
+        "amount": "818.91",
+        "description": "Printing item 370",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "90.99"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0085",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "952.75",
+    "synthetic": true,
+    "tax": "76.22",
+    "total": "1028.97",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0086",
+    "invoice_date": "2025-10-06",
+    "invoice_number": "INV-027-1086",
+    "lines": [
+      {
+        "amount": "1275.92",
+        "description": "Books Media item 210",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "318.98"
+      },
+      {
+        "amount": "3779.20",
+        "description": "Books Media item 125",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "377.92"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0086",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "5055.12",
+    "synthetic": true,
+    "tax": "404.41",
+    "total": "5459.53",
+    "vendor_id": "SYN-V-027",
+    "vendor_name": "Golden Tech 027 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0087",
+    "invoice_date": "2025-08-08",
+    "invoice_number": "INV-021-1087",
+    "lines": [
+      {
+        "amount": "605.22",
+        "description": "Professional Services item 409",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "86.46"
+      },
+      {
+        "amount": "34.38",
+        "description": "Professional Services item 243",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "34.38"
+      },
+      {
+        "amount": "688.80",
+        "description": "Professional Services item 411",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "86.10"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0087",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1328.40",
+    "synthetic": true,
+    "tax": "106.27",
+    "total": "1434.67",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0088",
+    "invoice_date": "2025-12-19",
+    "invoice_number": "INV-012-1088",
+    "lines": [
+      {
+        "amount": "2562.03",
+        "description": "Books Media item 813",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "284.67"
+      },
+      {
+        "amount": "845.67",
+        "description": "Books Media item 701",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "281.89"
+      },
+      {
+        "amount": "661.38",
+        "description": "Books Media item 770",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "330.69"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0088",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4069.08",
+    "synthetic": true,
+    "tax": "325.53",
+    "total": "4394.61",
+    "vendor_id": "SYN-V-012",
+    "vendor_name": "Sierra Services 012 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0089",
+    "invoice_date": "2025-12-27",
+    "invoice_number": "INV-007-1089",
+    "lines": [
+      {
+        "amount": "450.66",
+        "description": "Professional Services item 341",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "75.11"
+      },
+      {
+        "amount": "2200.92",
+        "description": "Professional Services item 802",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "366.82"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0089",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2651.58",
+    "synthetic": true,
+    "tax": "212.13",
+    "total": "2863.71",
+    "vendor_id": "SYN-V-007",
+    "vendor_name": "Coastal Office 007 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0090",
+    "invoice_date": "2025-07-27",
+    "invoice_number": "INV-004-1090",
+    "lines": [
+      {
+        "amount": "95.96",
+        "description": "Professional Services item 778",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "23.99"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0090",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "95.96",
+    "synthetic": true,
+    "tax": "7.68",
+    "total": "103.64",
+    "vendor_id": "SYN-V-004",
+    "vendor_name": "Redwood Services 004 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0091",
+    "invoice_date": "2025-12-12",
+    "invoice_number": "INV-026-1091",
+    "lines": [
+      {
+        "amount": "1311.84",
+        "description": "Furniture item 170",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "145.76"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0091",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1311.84",
+    "synthetic": true,
+    "tax": "104.95",
+    "total": "1416.79",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0092",
+    "invoice_date": "2025-11-30",
+    "invoice_number": "INV-005-1092",
+    "lines": [
+      {
+        "amount": "285.57",
+        "description": "Furniture item 383",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "95.19"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0092",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "285.57",
+    "synthetic": true,
+    "tax": "22.85",
+    "total": "308.42",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0093",
+    "invoice_date": "2025-12-12",
+    "invoice_number": "INV-028-1093",
+    "lines": [
+      {
+        "amount": "995.58",
+        "description": "Lab Supplies item 115",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "165.93"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0093",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "995.58",
+    "synthetic": true,
+    "tax": "79.65",
+    "total": "1075.23",
+    "vendor_id": "SYN-V-028",
+    "vendor_name": "Harbor Scientific 028 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0094",
+    "invoice_date": "2025-11-20",
+    "invoice_number": "INV-005-1094",
+    "lines": [
+      {
+        "amount": "644.22",
+        "description": "Facilities Maintenance item 216",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "322.11"
+      },
+      {
+        "amount": "2078.10",
+        "description": "Facilities Maintenance item 559",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "346.35"
+      },
+      {
+        "amount": "612.44",
+        "description": "Facilities Maintenance item 707",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "306.22"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0094",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3334.76",
+    "synthetic": true,
+    "tax": "266.78",
+    "total": "3601.54",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0095",
+    "invoice_date": "2026-01-13",
+    "invoice_number": "INV-028-1095",
+    "lines": [
+      {
+        "amount": "243.28",
+        "description": "Books Media item 408",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "30.41"
+      },
+      {
+        "amount": "2185.60",
+        "description": "Books Media item 162",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "273.20"
+      },
+      {
+        "amount": "662.60",
+        "description": "Books Media item 536",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "331.30"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0095",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3091.48",
+    "synthetic": true,
+    "tax": "247.32",
+    "total": "3338.80",
+    "vendor_id": "SYN-V-028",
+    "vendor_name": "Harbor Scientific 028 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0096",
+    "invoice_date": "2025-12-21",
+    "invoice_number": "INV-011-1096",
+    "lines": [
+      {
+        "amount": "570.69",
+        "description": "Travel item 167",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "190.23"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0096",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "570.69",
+    "synthetic": true,
+    "tax": "45.66",
+    "total": "616.35",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0097",
+    "invoice_date": "2026-01-15",
+    "invoice_number": "INV-020-1097",
+    "lines": [
+      {
+        "amount": "2627.37",
+        "description": "Printing item 564",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "291.93"
+      },
+      {
+        "amount": "742.64",
+        "description": "Printing item 201",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "371.32"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0097",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3370.01",
+    "synthetic": true,
+    "tax": "269.60",
+    "total": "3639.61",
+    "vendor_id": "SYN-V-020",
+    "vendor_name": "Sierra Tech 020 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0098",
+    "invoice_date": "2025-11-01",
+    "invoice_number": "INV-008-1098",
+    "lines": [
+      {
+        "amount": "2170.48",
+        "description": "Equipment item 947",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "271.31"
+      },
+      {
+        "amount": "429.66",
+        "description": "Equipment item 525",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "214.83"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0098",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2600.14",
+    "synthetic": true,
+    "tax": "208.01",
+    "total": "2808.15",
+    "vendor_id": "SYN-V-008",
+    "vendor_name": "Sierra Supply 008 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0099",
+    "invoice_date": "2026-01-21",
+    "invoice_number": "INV-005-1099",
+    "lines": [
+      {
+        "amount": "131.88",
+        "description": "Books Media item 168",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "65.94"
+      },
+      {
+        "amount": "512.96",
+        "description": "Books Media item 195",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "73.28"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0099",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "644.84",
+    "synthetic": true,
+    "tax": "51.59",
+    "total": "696.43",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0100",
+    "invoice_date": "2025-10-13",
+    "invoice_number": "INV-019-1100",
+    "lines": [
+      {
+        "amount": "558.44",
+        "description": "Printing item 437",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "279.22"
+      },
+      {
+        "amount": "305.97",
+        "description": "Printing item 462",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "43.71"
+      },
+      {
+        "amount": "2147.60",
+        "description": "Printing item 394",
+        "line_no": 3,
+        "quantity": 10,
+        "unit_price": "214.76"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0100",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3012.01",
+    "synthetic": true,
+    "tax": "240.96",
+    "total": "3252.97",
+    "vendor_id": "SYN-V-019",
+    "vendor_name": "Pacific Services 019 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0101",
+    "invoice_date": "2025-08-13",
+    "invoice_number": "INV-016-1101",
+    "lines": [
+      {
+        "amount": "2257.92",
+        "description": "Software item 458",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "250.88"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0101",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2257.92",
+    "synthetic": true,
+    "tax": "180.63",
+    "total": "2438.55",
+    "vendor_id": "SYN-V-016",
+    "vendor_name": "Harbor Supply 016 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0102",
+    "invoice_date": "2025-10-09",
+    "invoice_number": "INV-028-1102",
+    "lines": [
+      {
+        "amount": "244.80",
+        "description": "Printing item 728",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "27.20"
+      },
+      {
+        "amount": "144.85",
+        "description": "Printing item 723",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "28.97"
+      },
+      {
+        "amount": "1062.45",
+        "description": "Printing item 284",
+        "line_no": 3,
+        "quantity": 5,
+        "unit_price": "212.49"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0102",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1452.10",
+    "synthetic": true,
+    "tax": "116.17",
+    "total": "1568.27",
+    "vendor_id": "SYN-V-028",
+    "vendor_name": "Harbor Scientific 028 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0103",
+    "invoice_date": "2026-01-22",
+    "invoice_number": "INV-019-1103",
+    "lines": [
+      {
+        "amount": "70.13",
+        "description": "Professional Services item 245",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "70.13"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0103",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "70.13",
+    "synthetic": true,
+    "tax": "5.61",
+    "total": "75.74",
+    "vendor_id": "SYN-V-019",
+    "vendor_name": "Pacific Services 019 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0104",
+    "invoice_date": "2025-08-23",
+    "invoice_number": "INV-011-1104",
+    "lines": [
+      {
+        "amount": "2291.82",
+        "description": "It Services item 419",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "381.97"
+      },
+      {
+        "amount": "88.94",
+        "description": "It Services item 710",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "44.47"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0104",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2380.76",
+    "synthetic": true,
+    "tax": "190.46",
+    "total": "2571.22",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0105",
+    "invoice_date": "2025-10-11",
+    "invoice_number": "INV-009-1105",
+    "lines": [
+      {
+        "amount": "2397.52",
+        "description": "Professional Services item 534",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "299.69"
+      },
+      {
+        "amount": "756.35",
+        "description": "Professional Services item 524",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "151.27"
+      },
+      {
+        "amount": "761.31",
+        "description": "Professional Services item 873",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "84.59"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0105",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3915.18",
+    "synthetic": true,
+    "tax": "313.21",
+    "total": "4228.39",
+    "vendor_id": "SYN-V-009",
+    "vendor_name": "Sierra Office 009 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0106",
+    "invoice_date": "2025-09-07",
+    "invoice_number": "INV-019-1106",
+    "lines": [
+      {
+        "amount": "198.80",
+        "description": "Professional Services item 783",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "39.76"
+      },
+      {
+        "amount": "321.30",
+        "description": "Professional Services item 325",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "45.90"
+      },
+      {
+        "amount": "830.12",
+        "description": "Professional Services item 107",
+        "line_no": 3,
+        "quantity": 4,
+        "unit_price": "207.53"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0106",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1350.22",
+    "synthetic": true,
+    "tax": "108.02",
+    "total": "1458.24",
+    "vendor_id": "SYN-V-019",
+    "vendor_name": "Pacific Services 019 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0107",
+    "invoice_date": "2026-01-11",
+    "invoice_number": "INV-004-1107",
+    "lines": [
+      {
+        "amount": "875.98",
+        "description": "Lab Supplies item 864",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "125.14"
+      },
+      {
+        "amount": "2513.21",
+        "description": "Lab Supplies item 232",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "359.03"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0107",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3389.19",
+    "synthetic": true,
+    "tax": "271.14",
+    "total": "3660.33",
+    "vendor_id": "SYN-V-004",
+    "vendor_name": "Redwood Services 004 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0108",
+    "invoice_date": "2025-11-01",
+    "invoice_number": "INV-028-1108",
+    "lines": [
+      {
+        "amount": "488.16",
+        "description": "Lab Supplies item 119",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "61.02"
+      },
+      {
+        "amount": "2323.92",
+        "description": "Lab Supplies item 982",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "387.32"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0108",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2812.08",
+    "synthetic": true,
+    "tax": "224.97",
+    "total": "3037.05",
+    "vendor_id": "SYN-V-028",
+    "vendor_name": "Harbor Scientific 028 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0109",
+    "invoice_date": "2025-11-03",
+    "invoice_number": "INV-013-1109",
+    "lines": [
+      {
+        "amount": "3115.20",
+        "description": "Lab Supplies item 275",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "311.52"
+      },
+      {
+        "amount": "406.50",
+        "description": "Lab Supplies item 951",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "67.75"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0109",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3521.70",
+    "synthetic": true,
+    "tax": "281.74",
+    "total": "3803.44",
+    "vendor_id": "SYN-V-013",
+    "vendor_name": "Redwood Labs 013 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0110",
+    "invoice_date": "2025-09-09",
+    "invoice_number": "INV-013-1110",
+    "lines": [
+      {
+        "amount": "1162.50",
+        "description": "Travel item 505",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "232.50"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0110",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1162.50",
+    "synthetic": true,
+    "tax": "93.00",
+    "total": "1255.50",
+    "vendor_id": "SYN-V-013",
+    "vendor_name": "Redwood Labs 013 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0111",
+    "invoice_date": "2025-09-03",
+    "invoice_number": "INV-021-1111",
+    "lines": [
+      {
+        "amount": "955.84",
+        "description": "Equipment item 622",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "238.96"
+      },
+      {
+        "amount": "494.52",
+        "description": "Equipment item 459",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "164.84"
+      },
+      {
+        "amount": "533.25",
+        "description": "Equipment item 205",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "177.75"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0111",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1983.61",
+    "synthetic": true,
+    "tax": "158.69",
+    "total": "2142.30",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0112",
+    "invoice_date": "2026-01-24",
+    "invoice_number": "INV-021-1112",
+    "lines": [
+      {
+        "amount": "2512.40",
+        "description": "Equipment item 891",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "314.05"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0112",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2512.40",
+    "synthetic": true,
+    "tax": "200.99",
+    "total": "2713.39",
+    "vendor_id": "SYN-V-021",
+    "vendor_name": "Sierra Services 021 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0113",
+    "invoice_date": "2026-02-03",
+    "invoice_number": "INV-019-1113",
+    "lines": [
+      {
+        "amount": "1303.08",
+        "description": "Books Media item 739",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "217.18"
+      },
+      {
+        "amount": "438.00",
+        "description": "Books Media item 254",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "54.75"
+      },
+      {
+        "amount": "1667.60",
+        "description": "Books Media item 580",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "208.45"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0113",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3408.68",
+    "synthetic": true,
+    "tax": "272.69",
+    "total": "3681.37",
+    "vendor_id": "SYN-V-019",
+    "vendor_name": "Pacific Services 019 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0114",
+    "invoice_date": "2025-12-27",
+    "invoice_number": "INV-003-1114",
+    "lines": [
+      {
+        "amount": "47.28",
+        "description": "Catering item 562",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "47.28"
+      },
+      {
+        "amount": "301.40",
+        "description": "Catering item 477",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "60.28"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0114",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "348.68",
+    "synthetic": true,
+    "tax": "27.89",
+    "total": "376.57",
+    "vendor_id": "SYN-V-003",
+    "vendor_name": "Golden Tech 003 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0115",
+    "invoice_date": "2025-10-05",
+    "invoice_number": "INV-017-1115",
+    "lines": [
+      {
+        "amount": "331.92",
+        "description": "Facilities Maintenance item 694",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "36.88"
+      },
+      {
+        "amount": "1333.60",
+        "description": "Facilities Maintenance item 560",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "133.36"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0115",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1665.52",
+    "synthetic": true,
+    "tax": "133.24",
+    "total": "1798.76",
+    "vendor_id": "SYN-V-017",
+    "vendor_name": "Redwood Systems 017 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0116",
+    "invoice_date": "2025-09-16",
+    "invoice_number": "INV-015-1116",
+    "lines": [
+      {
+        "amount": "681.32",
+        "description": "Equipment item 831",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "340.66"
+      },
+      {
+        "amount": "106.95",
+        "description": "Equipment item 761",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "35.65"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0116",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "788.27",
+    "synthetic": true,
+    "tax": "63.06",
+    "total": "851.33",
+    "vendor_id": "SYN-V-015",
+    "vendor_name": "Sierra Systems 015 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0117",
+    "invoice_date": "2026-02-02",
+    "invoice_number": "INV-020-1117",
+    "lines": [
+      {
+        "amount": "1319.45",
+        "description": "It Services item 481",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "263.89"
+      },
+      {
+        "amount": "265.86",
+        "description": "It Services item 518",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "44.31"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0117",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1585.31",
+    "synthetic": true,
+    "tax": "126.82",
+    "total": "1712.13",
+    "vendor_id": "SYN-V-020",
+    "vendor_name": "Sierra Tech 020 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0118",
+    "invoice_date": "2025-12-31",
+    "invoice_number": "INV-004-1118",
+    "lines": [
+      {
+        "amount": "875.70",
+        "description": "Printing item 495",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "175.14"
+      },
+      {
+        "amount": "1085.40",
+        "description": "Printing item 841",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "108.54"
+      },
+      {
+        "amount": "783.80",
+        "description": "Printing item 441",
+        "line_no": 3,
+        "quantity": 2,
+        "unit_price": "391.90"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0118",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2744.90",
+    "synthetic": true,
+    "tax": "219.59",
+    "total": "2964.49",
+    "vendor_id": "SYN-V-004",
+    "vendor_name": "Redwood Services 004 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0119",
+    "invoice_date": "2025-12-26",
+    "invoice_number": "INV-023-1119",
+    "lines": [
+      {
+        "amount": "655.20",
+        "description": "Books Media item 232",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "65.52"
+      },
+      {
+        "amount": "2311.74",
+        "description": "Books Media item 417",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "256.86"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0119",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2966.94",
+    "synthetic": true,
+    "tax": "237.36",
+    "total": "3204.30",
+    "vendor_id": "SYN-V-023",
+    "vendor_name": "Harbor Tech 023 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0120",
+    "invoice_date": "2025-10-10",
+    "invoice_number": "INV-027-1120",
+    "lines": [
+      {
+        "amount": "2402.68",
+        "description": "Books Media item 195",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "343.24"
+      },
+      {
+        "amount": "247.63",
+        "description": "Books Media item 470",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "247.63"
+      },
+      {
+        "amount": "451.11",
+        "description": "Books Media item 416",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "150.37"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0120",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3101.42",
+    "synthetic": true,
+    "tax": "248.11",
+    "total": "3349.53",
+    "vendor_id": "SYN-V-027",
+    "vendor_name": "Golden Tech 027 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0121",
+    "invoice_date": "2026-01-28",
+    "invoice_number": "INV-005-1121",
+    "lines": [
+      {
+        "amount": "685.42",
+        "description": "It Services item 402",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "342.71"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0121",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "685.42",
+    "synthetic": true,
+    "tax": "54.83",
+    "total": "740.25",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0122",
+    "invoice_date": "2025-08-25",
+    "invoice_number": "INV-025-1122",
+    "lines": [
+      {
+        "amount": "777.63",
+        "description": "Furniture item 711",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "111.09"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0122",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "777.63",
+    "synthetic": true,
+    "tax": "62.21",
+    "total": "839.84",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-INV-H0123",
+    "invoice_date": "2025-09-12",
+    "invoice_number": "INV-002-1123",
+    "lines": [
+      {
+        "amount": "1204.44",
+        "description": "Facilities Maintenance item 792",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "301.11"
+      },
+      {
+        "amount": "1521.00",
+        "description": "Facilities Maintenance item 725",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "304.20"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0123",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2725.44",
+    "synthetic": true,
+    "tax": "218.04",
+    "total": "2943.48",
+    "vendor_id": "SYN-V-002",
+    "vendor_name": "Redwood Systems 002 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0124",
+    "invoice_date": "2025-11-10",
+    "invoice_number": "INV-026-1124",
+    "lines": [
+      {
+        "amount": "2987.40",
+        "description": "Professional Services item 476",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "298.74"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0124",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2987.40",
+    "synthetic": true,
+    "tax": "238.99",
+    "total": "3226.39",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0125",
+    "invoice_date": "2026-02-23",
+    "invoice_number": "INV-014-1125",
+    "lines": [
+      {
+        "amount": "1007.00",
+        "description": "It Services item 920",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "100.70"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0125",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1007.00",
+    "synthetic": true,
+    "tax": "80.56",
+    "total": "1087.56",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0126",
+    "invoice_date": "2025-08-21",
+    "invoice_number": "INV-018-1126",
+    "lines": [
+      {
+        "amount": "825.30",
+        "description": "Lab Supplies item 966",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "91.70"
+      },
+      {
+        "amount": "230.12",
+        "description": "Lab Supplies item 391",
+        "line_no": 2,
+        "quantity": 2,
+        "unit_price": "115.06"
+      },
+      {
+        "amount": "2771.44",
+        "description": "Lab Supplies item 379",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "346.43"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0126",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3826.86",
+    "synthetic": true,
+    "tax": "306.15",
+    "total": "4133.01",
+    "vendor_id": "SYN-V-018",
+    "vendor_name": "Redwood Office 018 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0127",
+    "invoice_date": "2025-09-13",
+    "invoice_number": "INV-008-1127",
+    "lines": [
+      {
+        "amount": "314.30",
+        "description": "Professional Services item 127",
+        "line_no": 1,
+        "quantity": 7,
+        "unit_price": "44.90"
+      },
+      {
+        "amount": "2295.63",
+        "description": "Professional Services item 505",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "255.07"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0127",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2609.93",
+    "synthetic": true,
+    "tax": "208.79",
+    "total": "2818.72",
+    "vendor_id": "SYN-V-008",
+    "vendor_name": "Sierra Supply 008 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0128",
+    "invoice_date": "2026-01-25",
+    "invoice_number": "INV-011-1128",
+    "lines": [
+      {
+        "amount": "634.26",
+        "description": "Equipment item 765",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "105.71"
+      },
+      {
+        "amount": "198.00",
+        "description": "Equipment item 240",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "198.00"
+      },
+      {
+        "amount": "807.60",
+        "description": "Equipment item 949",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "100.95"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0128",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1639.86",
+    "synthetic": true,
+    "tax": "131.19",
+    "total": "1771.05",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0129",
+    "invoice_date": "2025-10-31",
+    "invoice_number": "INV-003-1129",
+    "lines": [
+      {
+        "amount": "1108.98",
+        "description": "Lab Supplies item 320",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "369.66"
+      },
+      {
+        "amount": "3558.80",
+        "description": "Lab Supplies item 844",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "355.88"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0129",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4667.78",
+    "synthetic": true,
+    "tax": "373.42",
+    "total": "5041.20",
+    "vendor_id": "SYN-V-003",
+    "vendor_name": "Golden Tech 003 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0130",
+    "invoice_date": "2025-07-31",
+    "invoice_number": "INV-004-1130",
+    "lines": [
+      {
+        "amount": "3095.70",
+        "description": "Lab Supplies item 529",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "309.57"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0130",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3095.70",
+    "synthetic": true,
+    "tax": "247.66",
+    "total": "3343.36",
+    "vendor_id": "SYN-V-004",
+    "vendor_name": "Redwood Services 004 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0131",
+    "invoice_date": "2025-12-08",
+    "invoice_number": "INV-001-1131",
+    "lines": [
+      {
+        "amount": "416.36",
+        "description": "Books Media item 688",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "104.09"
+      },
+      {
+        "amount": "77.14",
+        "description": "Books Media item 398",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "11.02"
+      },
+      {
+        "amount": "1005.90",
+        "description": "Books Media item 729",
+        "line_no": 3,
+        "quantity": 6,
+        "unit_price": "167.65"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0131",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1499.40",
+    "synthetic": true,
+    "tax": "119.95",
+    "total": "1619.35",
+    "vendor_id": "SYN-V-001",
+    "vendor_name": "Golden Scientific 001 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-INV-H0132",
+    "invoice_date": "2025-12-24",
+    "invoice_number": "INV-012-1132",
+    "lines": [
+      {
+        "amount": "3084.03",
+        "description": "Equipment item 657",
+        "line_no": 1,
+        "quantity": 9,
+        "unit_price": "342.67"
+      },
+      {
+        "amount": "265.88",
+        "description": "Equipment item 667",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "265.88"
+      },
+      {
+        "amount": "308.24",
+        "description": "Equipment item 994",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "38.53"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0132",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3658.15",
+    "synthetic": true,
+    "tax": "292.65",
+    "total": "3950.80",
+    "vendor_id": "SYN-V-012",
+    "vendor_name": "Sierra Services 012 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0133",
+    "invoice_date": "2025-07-26",
+    "invoice_number": "INV-012-1133",
+    "lines": [
+      {
+        "amount": "782.70",
+        "description": "Equipment item 346",
+        "line_no": 1,
+        "quantity": 2,
+        "unit_price": "391.35"
+      },
+      {
+        "amount": "584.58",
+        "description": "Equipment item 852",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "97.43"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0133",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1367.28",
+    "synthetic": true,
+    "tax": "109.38",
+    "total": "1476.66",
+    "vendor_id": "SYN-V-012",
+    "vendor_name": "Sierra Services 012 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0134",
+    "invoice_date": "2026-01-14",
+    "invoice_number": "INV-006-1134",
+    "lines": [
+      {
+        "amount": "1035.60",
+        "description": "Books Media item 812",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "129.45"
+      },
+      {
+        "amount": "154.05",
+        "description": "Books Media item 930",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "51.35"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0134",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1189.65",
+    "synthetic": true,
+    "tax": "95.17",
+    "total": "1284.82",
+    "vendor_id": "SYN-V-006",
+    "vendor_name": "Harbor Scientific 006 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0135",
+    "invoice_date": "2025-10-24",
+    "invoice_number": "INV-002-1135",
+    "lines": [
+      {
+        "amount": "1738.80",
+        "description": "Software item 423",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "347.76"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0135",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1738.80",
+    "synthetic": true,
+    "tax": "139.10",
+    "total": "1877.90",
+    "vendor_id": "SYN-V-002",
+    "vendor_name": "Redwood Systems 002 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0136",
+    "invoice_date": "2026-02-21",
+    "invoice_number": "INV-025-1136",
+    "lines": [
+      {
+        "amount": "247.92",
+        "description": "Books Media item 392",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "41.32"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0136",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "247.92",
+    "synthetic": true,
+    "tax": "19.83",
+    "total": "267.75",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0137",
+    "invoice_date": "2026-01-08",
+    "invoice_number": "INV-012-1137",
+    "lines": [
+      {
+        "amount": "2107.12",
+        "description": "Facilities Maintenance item 861",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "263.39"
+      },
+      {
+        "amount": "1005.57",
+        "description": "Facilities Maintenance item 447",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "335.19"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0137",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3112.69",
+    "synthetic": true,
+    "tax": "249.02",
+    "total": "3361.71",
+    "vendor_id": "SYN-V-012",
+    "vendor_name": "Sierra Services 012 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0138",
+    "invoice_date": "2025-12-01",
+    "invoice_number": "INV-024-1138",
+    "lines": [
+      {
+        "amount": "1282.60",
+        "description": "Facilities Maintenance item 540",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "128.26"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0138",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1282.60",
+    "synthetic": true,
+    "tax": "102.61",
+    "total": "1385.21",
+    "vendor_id": "SYN-V-024",
+    "vendor_name": "Sierra Services 024 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0139",
+    "invoice_date": "2025-11-06",
+    "invoice_number": "INV-022-1139",
+    "lines": [
+      {
+        "amount": "2892.50",
+        "description": "Catering item 556",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "289.25"
+      },
+      {
+        "amount": "1923.04",
+        "description": "Catering item 270",
+        "line_no": 2,
+        "quantity": 8,
+        "unit_price": "240.38"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0139",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4815.54",
+    "synthetic": true,
+    "tax": "385.24",
+    "total": "5200.78",
+    "vendor_id": "SYN-V-022",
+    "vendor_name": "Valley Systems 022 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0140",
+    "invoice_date": "2025-08-20",
+    "invoice_number": "INV-014-1140",
+    "lines": [
+      {
+        "amount": "59.17",
+        "description": "Catering item 910",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "59.17"
+      },
+      {
+        "amount": "1736.63",
+        "description": "Catering item 787",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "248.09"
+      },
+      {
+        "amount": "91.20",
+        "description": "Catering item 625",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "30.40"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0140",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1887.00",
+    "synthetic": true,
+    "tax": "150.96",
+    "total": "2037.96",
+    "vendor_id": "SYN-V-014",
+    "vendor_name": "Golden Tech 014 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0141",
+    "invoice_date": "2025-10-18",
+    "invoice_number": "INV-003-1141",
+    "lines": [
+      {
+        "amount": "1565.40",
+        "description": "Software item 475",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "260.90"
+      },
+      {
+        "amount": "110.55",
+        "description": "Software item 680",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "110.55"
+      },
+      {
+        "amount": "2024.88",
+        "description": "Software item 795",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "253.11"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0141",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3700.83",
+    "synthetic": true,
+    "tax": "296.07",
+    "total": "3996.90",
+    "vendor_id": "SYN-V-003",
+    "vendor_name": "Golden Tech 003 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0142",
+    "invoice_date": "2025-11-19",
+    "invoice_number": "INV-017-1142",
+    "lines": [
+      {
+        "amount": "867.90",
+        "description": "Travel item 421",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "173.58"
+      },
+      {
+        "amount": "131.92",
+        "description": "Travel item 216",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "131.92"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0142",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "999.82",
+    "synthetic": true,
+    "tax": "79.99",
+    "total": "1079.81",
+    "vendor_id": "SYN-V-017",
+    "vendor_name": "Redwood Systems 017 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0143",
+    "invoice_date": "2025-09-04",
+    "invoice_number": "INV-009-1143",
+    "lines": [
+      {
+        "amount": "1659.55",
+        "description": "Professional Services item 726",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "331.91"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0143",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1659.55",
+    "synthetic": true,
+    "tax": "132.76",
+    "total": "1792.31",
+    "vendor_id": "SYN-V-009",
+    "vendor_name": "Sierra Office 009 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-INV-H0144",
+    "invoice_date": "2026-01-12",
+    "invoice_number": "INV-023-1144",
+    "lines": [
+      {
+        "amount": "1426.08",
+        "description": "Equipment item 929",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "237.68"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0144",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1426.08",
+    "synthetic": true,
+    "tax": "114.09",
+    "total": "1540.17",
+    "vendor_id": "SYN-V-023",
+    "vendor_name": "Harbor Tech 023 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-INV-H0145",
+    "invoice_date": "2026-02-02",
+    "invoice_number": "INV-028-1145",
+    "lines": [
+      {
+        "amount": "740.70",
+        "description": "Equipment item 826",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "246.90"
+      },
+      {
+        "amount": "358.12",
+        "description": "Equipment item 620",
+        "line_no": 2,
+        "quantity": 4,
+        "unit_price": "89.53"
+      },
+      {
+        "amount": "495.42",
+        "description": "Equipment item 305",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "165.14"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0145",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1594.24",
+    "synthetic": true,
+    "tax": "127.54",
+    "total": "1721.78",
+    "vendor_id": "SYN-V-028",
+    "vendor_name": "Harbor Scientific 028 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0146",
+    "invoice_date": "2025-10-28",
+    "invoice_number": "INV-012-1146",
+    "lines": [
+      {
+        "amount": "665.00",
+        "description": "Professional Services item 232",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "66.50"
+      },
+      {
+        "amount": "1354.65",
+        "description": "Professional Services item 167",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "270.93"
+      },
+      {
+        "amount": "2836.08",
+        "description": "Professional Services item 834",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "354.51"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0146",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4855.73",
+    "synthetic": true,
+    "tax": "388.46",
+    "total": "5244.19",
+    "vendor_id": "SYN-V-012",
+    "vendor_name": "Sierra Services 012 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0147",
+    "invoice_date": "2025-10-11",
+    "invoice_number": "INV-011-1147",
+    "lines": [
+      {
+        "amount": "2792.40",
+        "description": "Books Media item 560",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "349.05"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0147",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2792.40",
+    "synthetic": true,
+    "tax": "223.39",
+    "total": "3015.79",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0148",
+    "invoice_date": "2026-01-12",
+    "invoice_number": "INV-005-1148",
+    "lines": [
+      {
+        "amount": "91.37",
+        "description": "Facilities Maintenance item 989",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "91.37"
+      },
+      {
+        "amount": "627.93",
+        "description": "Facilities Maintenance item 630",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "209.31"
+      },
+      {
+        "amount": "664.35",
+        "description": "Facilities Maintenance item 268",
+        "line_no": 3,
+        "quantity": 3,
+        "unit_price": "221.45"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0148",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1383.65",
+    "synthetic": true,
+    "tax": "110.69",
+    "total": "1494.34",
+    "vendor_id": "SYN-V-005",
+    "vendor_name": "Redwood Tech 005 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-INV-H0149",
+    "invoice_date": "2025-12-13",
+    "invoice_number": "INV-009-1149",
+    "lines": [
+      {
+        "amount": "460.15",
+        "description": "Books Media item 664",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "92.03"
+      },
+      {
+        "amount": "1798.10",
+        "description": "Books Media item 740",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "359.62"
+      },
+      {
+        "amount": "1084.59",
+        "description": "Books Media item 195",
+        "line_no": 3,
+        "quantity": 9,
+        "unit_price": "120.51"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0149",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3342.84",
+    "synthetic": true,
+    "tax": "267.43",
+    "total": "3610.27",
+    "vendor_id": "SYN-V-009",
+    "vendor_name": "Sierra Office 009 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0150",
+    "invoice_date": "2025-07-26",
+    "invoice_number": "INV-020-1150",
+    "lines": [
+      {
+        "amount": "369.90",
+        "description": "Furniture item 962",
+        "line_no": 1,
+        "quantity": 10,
+        "unit_price": "36.99"
+      },
+      {
+        "amount": "63.23",
+        "description": "Furniture item 945",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "63.23"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0150",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "433.13",
+    "synthetic": true,
+    "tax": "34.65",
+    "total": "467.78",
+    "vendor_id": "SYN-V-020",
+    "vendor_name": "Sierra Tech 020 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-INV-H0151",
+    "invoice_date": "2025-12-26",
+    "invoice_number": "INV-025-1151",
+    "lines": [
+      {
+        "amount": "336.39",
+        "description": "Furniture item 732",
+        "line_no": 1,
+        "quantity": 1,
+        "unit_price": "336.39"
+      },
+      {
+        "amount": "1798.47",
+        "description": "Furniture item 742",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "199.83"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0151",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2134.86",
+    "synthetic": true,
+    "tax": "170.79",
+    "total": "2305.65",
+    "vendor_id": "SYN-V-025",
+    "vendor_name": "Valley Supply 025 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0152",
+    "invoice_date": "2025-11-04",
+    "invoice_number": "INV-026-1152",
+    "lines": [
+      {
+        "amount": "462.56",
+        "description": "Books Media item 404",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "57.82"
+      },
+      {
+        "amount": "113.59",
+        "description": "Books Media item 805",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "113.59"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0152",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "576.15",
+    "synthetic": true,
+    "tax": "46.09",
+    "total": "622.24",
+    "vendor_id": "SYN-V-026",
+    "vendor_name": "Summit Systems 026 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0153",
+    "invoice_date": "2025-11-23",
+    "invoice_number": "INV-020-1153",
+    "lines": [
+      {
+        "amount": "1418.04",
+        "description": "It Services item 982",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "236.34"
+      },
+      {
+        "amount": "758.49",
+        "description": "It Services item 508",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "252.83"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0153",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2176.53",
+    "synthetic": true,
+    "tax": "174.12",
+    "total": "2350.65",
+    "vendor_id": "SYN-V-020",
+    "vendor_name": "Sierra Tech 020 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0154",
+    "invoice_date": "2026-02-21",
+    "invoice_number": "INV-004-1154",
+    "lines": [
+      {
+        "amount": "220.32",
+        "description": "Catering item 353",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "73.44"
+      },
+      {
+        "amount": "1308.75",
+        "description": "Catering item 151",
+        "line_no": 2,
+        "quantity": 5,
+        "unit_price": "261.75"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0154",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1529.07",
+    "synthetic": true,
+    "tax": "122.33",
+    "total": "1651.40",
+    "vendor_id": "SYN-V-004",
+    "vendor_name": "Redwood Services 004 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-INV-H0155",
+    "invoice_date": "2026-02-25",
+    "invoice_number": "INV-006-1155",
+    "lines": [
+      {
+        "amount": "806.40",
+        "description": "Travel item 838",
+        "line_no": 1,
+        "quantity": 6,
+        "unit_price": "134.40"
+      },
+      {
+        "amount": "1009.62",
+        "description": "Travel item 881",
+        "line_no": 2,
+        "quantity": 3,
+        "unit_price": "336.54"
+      },
+      {
+        "amount": "2694.88",
+        "description": "Travel item 627",
+        "line_no": 3,
+        "quantity": 8,
+        "unit_price": "336.86"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0155",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "4510.90",
+    "synthetic": true,
+    "tax": "360.87",
+    "total": "4871.77",
+    "vendor_id": "SYN-V-006",
+    "vendor_name": "Harbor Scientific 006 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0156",
+    "invoice_date": "2025-09-25",
+    "invoice_number": "INV-013-1156",
+    "lines": [
+      {
+        "amount": "1569.20",
+        "description": "Printing item 346",
+        "line_no": 1,
+        "quantity": 4,
+        "unit_price": "392.30"
+      },
+      {
+        "amount": "43.12",
+        "description": "Printing item 461",
+        "line_no": 2,
+        "quantity": 1,
+        "unit_price": "43.12"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0156",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "1612.32",
+    "synthetic": true,
+    "tax": "128.99",
+    "total": "1741.31",
+    "vendor_id": "SYN-V-013",
+    "vendor_name": "Redwood Labs 013 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0157",
+    "invoice_date": "2025-07-26",
+    "invoice_number": "INV-001-1157",
+    "lines": [
+      {
+        "amount": "1248.55",
+        "description": "Equipment item 237",
+        "line_no": 1,
+        "quantity": 5,
+        "unit_price": "249.71"
+      },
+      {
+        "amount": "1748.74",
+        "description": "Equipment item 882",
+        "line_no": 2,
+        "quantity": 7,
+        "unit_price": "249.82"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0157",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2997.29",
+    "synthetic": true,
+    "tax": "239.78",
+    "total": "3237.07",
+    "vendor_id": "SYN-V-001",
+    "vendor_name": "Golden Scientific 001 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-INV-H0158",
+    "invoice_date": "2025-08-16",
+    "invoice_number": "INV-010-1158",
+    "lines": [
+      {
+        "amount": "2962.80",
+        "description": "Equipment item 616",
+        "line_no": 1,
+        "quantity": 8,
+        "unit_price": "370.35"
+      },
+      {
+        "amount": "878.60",
+        "description": "Equipment item 386",
+        "line_no": 2,
+        "quantity": 10,
+        "unit_price": "87.86"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0158",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3841.40",
+    "synthetic": true,
+    "tax": "307.31",
+    "total": "4148.71",
+    "vendor_id": "SYN-V-010",
+    "vendor_name": "Pacific Works 010 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-INV-H0159",
+    "invoice_date": "2025-11-20",
+    "invoice_number": "INV-011-1159",
+    "lines": [
+      {
+        "amount": "421.35",
+        "description": "Printing item 873",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "140.45"
+      },
+      {
+        "amount": "2457.45",
+        "description": "Printing item 716",
+        "line_no": 2,
+        "quantity": 9,
+        "unit_price": "273.05"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0159",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "2878.80",
+    "synthetic": true,
+    "tax": "230.30",
+    "total": "3109.10",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  },
+  {
+    "currency": "USD",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-INV-H0160",
+    "invoice_date": "2025-12-13",
+    "invoice_number": "INV-011-1160",
+    "lines": [
+      {
+        "amount": "1043.52",
+        "description": "Professional Services item 567",
+        "line_no": 1,
+        "quantity": 3,
+        "unit_price": "347.84"
+      },
+      {
+        "amount": "1312.50",
+        "description": "Professional Services item 243",
+        "line_no": 2,
+        "quantity": 6,
+        "unit_price": "218.75"
+      },
+      {
+        "amount": "1442.70",
+        "description": "Professional Services item 266",
+        "line_no": 3,
+        "quantity": 7,
+        "unit_price": "206.10"
+      }
+    ],
+    "notes": null,
+    "pdf_sha256": null,
+    "po_id": "SYN-PO-H0160",
+    "source": "history",
+    "status": "paid",
+    "subtotal": "3798.72",
+    "synthetic": true,
+    "tax": "303.90",
+    "total": "4102.62",
+    "vendor_id": "SYN-V-011",
+    "vendor_name": "Golden Labs 011 (Synthetic)"
+  }
+]

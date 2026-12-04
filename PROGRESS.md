@@ -53,3 +53,47 @@ Annotation: actions/checkout@v4 and setup-uv@v5 target deprecated Node 20 (warni
 
 **Next:** block 1 - SQLAlchemy models + Alembic migration, seeded generator with ~15 labelled
 scenarios and SYNTHETIC PDFs, dataset manifest, `make reproduce` over the full dataset.
+
+## Block 1 - Synthetic data and schema
+
+**Done**
+- `backend/db/models.py`: users, vendors, funds, budgets, ledger_entries, requisitions,
+  purchase_orders, po_lines, grns, grn_lines, invoices, invoice_lines, workflow_runs, approvals,
+  audit_events. Money is `Numeric(14,2)` / `Decimal`. Every operational table has `synthetic`.
+  (grn_lines, ledger_entries, users, workflow_runs added beyond the prompt list: needed for
+  three-way quantity match, WF3 actuals, role checks and the orchestrator.)
+- Alembic (`backend/db/migrations`, revision 0001). `audit_events` is append-only: a statement
+  trigger rejects UPDATE, DELETE and TRUNCATE.
+- `ml/generate_data.py` (seed 42): fictional campus, 30 vendors, 12 funds in UC-style categories,
+  160 paid history invoices on closed POs (posted to the ledger), balancing journal entries so each
+  fund hits its planned actual spend exactly, one open commitment PO per fund.
+- 22 labelled scenarios in `data/synthetic/scenarios.json`:
+  WF1 (15 invoice PDFs): clean, clean_high_value, duplicate, amount_mismatch, missing_grn,
+  missing_po, tax_error, insufficient_budget, restricted_fund, threshold_breach, inactive_vendor,
+  injection_clean, injection_duplicate, missing_field, injection_line_item.
+  WF2 (6 requisitions): clean, bid_required, split_purchase, unapproved_vendor,
+  insufficient_budget, federal_cost_analysis. WF3 (1): ranked at-risk funds F05, F03, F10, F07.
+  Expected outcomes follow from hand-designed facts (BUDGET_PLAN and scenario specs); I checked
+  the ranking and budget gaps with an independent calculation over the generated files.
+- `ml/invoice_pdf.py`: text PDFs with a red SYNTHETIC banner and footer, byte-identical output.
+- `data/synthetic/` is committed (637 KB) with `manifest.json` (per-file SHA-256 and a combined
+  hash). `make reproduce` generates twice and compares both runs and the committed manifest.
+- `backend/db/seed.py` loads the dataset in one transaction; refuses records without
+  synthetic=true. New make targets: data, db-migrate, db-seed, db.
+- Added `invoice.tax_rate_pct: 8.00` to the project-internal (non-UC) section of the config.
+
+**Fixes found on the way**
+- `localhost` connections take ~130 s on this machine (IPv6 first); `127.0.0.1` takes 0.04 s.
+  DATABASE_URL default is now `127.0.0.1` in Makefile, settings, .env.example and ci.yml.
+- Seeder FK ordering: plain FKs without relationships are not ordered by the ORM; added flushes.
+- mypy: `untyped_calls_exclude = ["pymupdf"]` (library functions are unannotated); strict stays on.
+- Coverage omits `backend/db/migrations/*` (exercised by the integration tests, not unit tests).
+
+**Local results**
+- `make check`: ruff pass, format pass (43 files), mypy pass (17 files), 12 unit passed,
+  coverage 86.62%.
+- `make test-integration`: 8 passed (migration vs model check, seed counts and synthetic flag,
+  repeatable seed, audit insert, audit UPDATE/DELETE/TRUNCATE rejected).
+- `make reproduce`: PASS, dataset_sha256 cc6c4aa0...fde3b in both runs and committed.
+- `make security`: bandit clean, pip-audit no known vulnerabilities.
+- `make eval`, `make drift`: still SKIP.

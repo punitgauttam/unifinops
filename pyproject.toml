@@ -70,6 +70,8 @@ indent-style = "space"
 python_version = "3.12"
 strict = true
 warn_unused_ignores = true
+# PyMuPDF ships py.typed but leaves many functions unannotated.
+untyped_calls_exclude = ["pymupdf"]
 exclude = ["^\\.venv/"]
 
 [tool.pytest.ini_options]
@@ -84,7 +86,7 @@ markers = [
 [tool.coverage.run]
 branch = true
 source = ["backend", "agents", "workflows", "rag", "ml"]
-omit = ["*/__init__.py"]
+omit = ["*/__init__.py", "backend/db/migrations/*"]
 
 [tool.coverage.report]
 show_missing = true

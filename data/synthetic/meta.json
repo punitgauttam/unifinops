@@ -1,0 +1,9 @@
+{
+  "as_of": "2026-03-31",
+  "fiscal_year": "2025-26",
+  "generator_version": "1.0.0",
+  "notice": "SYNTHETIC data for a fictional campus. Not University of California records.",
+  "seed": 42,
+  "synthetic": true,
+  "tax_rate": "0.08"
+}

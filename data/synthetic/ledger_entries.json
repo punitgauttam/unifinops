@@ -1,0 +1,2322 @@
+[
+  {
+    "amount": "444.05",
+    "description": "Invoice INV-009-1001 (SYN-V-009)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000001",
+    "posted_on": "2026-02-26",
+    "source_ref": "SYN-INV-H0001",
+    "synthetic": true
+  },
+  {
+    "amount": "2775.98",
+    "description": "Invoice INV-025-1002 (SYN-V-025)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000002",
+    "posted_on": "2026-03-10",
+    "source_ref": "SYN-INV-H0002",
+    "synthetic": true
+  },
+  {
+    "amount": "478.22",
+    "description": "Invoice INV-008-1003 (SYN-V-008)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000003",
+    "posted_on": "2026-02-03",
+    "source_ref": "SYN-INV-H0003",
+    "synthetic": true
+  },
+  {
+    "amount": "2792.56",
+    "description": "Invoice INV-016-1004 (SYN-V-016)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000004",
+    "posted_on": "2025-09-18",
+    "source_ref": "SYN-INV-H0004",
+    "synthetic": true
+  },
+  {
+    "amount": "3889.68",
+    "description": "Invoice INV-013-1005 (SYN-V-013)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000005",
+    "posted_on": "2025-08-01",
+    "source_ref": "SYN-INV-H0005",
+    "synthetic": true
+  },
+  {
+    "amount": "2030.72",
+    "description": "Invoice INV-001-1006 (SYN-V-001)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000006",
+    "posted_on": "2025-10-05",
+    "source_ref": "SYN-INV-H0006",
+    "synthetic": true
+  },
+  {
+    "amount": "3032.94",
+    "description": "Invoice INV-024-1007 (SYN-V-024)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-LE-000007",
+    "posted_on": "2025-11-01",
+    "source_ref": "SYN-INV-H0007",
+    "synthetic": true
+  },
+  {
+    "amount": "528.83",
+    "description": "Invoice INV-002-1008 (SYN-V-002)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000008",
+    "posted_on": "2025-10-05",
+    "source_ref": "SYN-INV-H0008",
+    "synthetic": true
+  },
+  {
+    "amount": "1369.72",
+    "description": "Invoice INV-006-1009 (SYN-V-006)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000009",
+    "posted_on": "2025-08-01",
+    "source_ref": "SYN-INV-H0009",
+    "synthetic": true
+  },
+  {
+    "amount": "2811.97",
+    "description": "Invoice INV-025-1010 (SYN-V-025)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000010",
+    "posted_on": "2025-09-13",
+    "source_ref": "SYN-INV-H0010",
+    "synthetic": true
+  },
+  {
+    "amount": "4898.86",
+    "description": "Invoice INV-001-1011 (SYN-V-001)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000011",
+    "posted_on": "2025-09-03",
+    "source_ref": "SYN-INV-H0011",
+    "synthetic": true
+  },
+  {
+    "amount": "307.54",
+    "description": "Invoice INV-019-1012 (SYN-V-019)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000012",
+    "posted_on": "2025-08-06",
+    "source_ref": "SYN-INV-H0012",
+    "synthetic": true
+  },
+  {
+    "amount": "588.92",
+    "description": "Invoice INV-017-1013 (SYN-V-017)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000013",
+    "posted_on": "2026-01-20",
+    "source_ref": "SYN-INV-H0013",
+    "synthetic": true
+  },
+  {
+    "amount": "5349.52",
+    "description": "Invoice INV-019-1014 (SYN-V-019)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000014",
+    "posted_on": "2025-09-20",
+    "source_ref": "SYN-INV-H0014",
+    "synthetic": true
+  },
+  {
+    "amount": "5799.60",
+    "description": "Invoice INV-013-1015 (SYN-V-013)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000015",
+    "posted_on": "2025-08-20",
+    "source_ref": "SYN-INV-H0015",
+    "synthetic": true
+  },
+  {
+    "amount": "1275.00",
+    "description": "Invoice INV-005-1016 (SYN-V-005)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000016",
+    "posted_on": "2025-09-07",
+    "source_ref": "SYN-INV-H0016",
+    "synthetic": true
+  },
+  {
+    "amount": "2389.05",
+    "description": "Invoice INV-026-1017 (SYN-V-026)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000017",
+    "posted_on": "2026-02-03",
+    "source_ref": "SYN-INV-H0017",
+    "synthetic": true
+  },
+  {
+    "amount": "1842.59",
+    "description": "Invoice INV-007-1018 (SYN-V-007)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000018",
+    "posted_on": "2025-11-23",
+    "source_ref": "SYN-INV-H0018",
+    "synthetic": true
+  },
+  {
+    "amount": "620.33",
+    "description": "Invoice INV-014-1019 (SYN-V-014)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000019",
+    "posted_on": "2026-01-13",
+    "source_ref": "SYN-INV-H0019",
+    "synthetic": true
+  },
+  {
+    "amount": "232.59",
+    "description": "Invoice INV-014-1020 (SYN-V-014)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000020",
+    "posted_on": "2025-12-17",
+    "source_ref": "SYN-INV-H0020",
+    "synthetic": true
+  },
+  {
+    "amount": "1344.44",
+    "description": "Invoice INV-005-1021 (SYN-V-005)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000021",
+    "posted_on": "2026-02-19",
+    "source_ref": "SYN-INV-H0021",
+    "synthetic": true
+  },
+  {
+    "amount": "2685.83",
+    "description": "Invoice INV-008-1022 (SYN-V-008)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000022",
+    "posted_on": "2026-01-01",
+    "source_ref": "SYN-INV-H0022",
+    "synthetic": true
+  },
+  {
+    "amount": "2042.83",
+    "description": "Invoice INV-026-1023 (SYN-V-026)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000023",
+    "posted_on": "2025-09-29",
+    "source_ref": "SYN-INV-H0023",
+    "synthetic": true
+  },
+  {
+    "amount": "2066.26",
+    "description": "Invoice INV-002-1024 (SYN-V-002)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000024",
+    "posted_on": "2025-10-13",
+    "source_ref": "SYN-INV-H0024",
+    "synthetic": true
+  },
+  {
+    "amount": "1596.29",
+    "description": "Invoice INV-022-1025 (SYN-V-022)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000025",
+    "posted_on": "2026-01-10",
+    "source_ref": "SYN-INV-H0025",
+    "synthetic": true
+  },
+  {
+    "amount": "189.38",
+    "description": "Invoice INV-004-1026 (SYN-V-004)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000026",
+    "posted_on": "2025-08-27",
+    "source_ref": "SYN-INV-H0026",
+    "synthetic": true
+  },
+  {
+    "amount": "1415.12",
+    "description": "Invoice INV-011-1027 (SYN-V-011)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000027",
+    "posted_on": "2025-12-06",
+    "source_ref": "SYN-INV-H0027",
+    "synthetic": true
+  },
+  {
+    "amount": "2442.66",
+    "description": "Invoice INV-003-1028 (SYN-V-003)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000028",
+    "posted_on": "2025-10-17",
+    "source_ref": "SYN-INV-H0028",
+    "synthetic": true
+  },
+  {
+    "amount": "1954.03",
+    "description": "Invoice INV-010-1029 (SYN-V-010)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000029",
+    "posted_on": "2026-01-18",
+    "source_ref": "SYN-INV-H0029",
+    "synthetic": true
+  },
+  {
+    "amount": "3649.02",
+    "description": "Invoice INV-027-1030 (SYN-V-027)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000030",
+    "posted_on": "2025-11-22",
+    "source_ref": "SYN-INV-H0030",
+    "synthetic": true
+  },
+  {
+    "amount": "5280.47",
+    "description": "Invoice INV-026-1031 (SYN-V-026)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000031",
+    "posted_on": "2025-09-19",
+    "source_ref": "SYN-INV-H0031",
+    "synthetic": true
+  },
+  {
+    "amount": "4675.37",
+    "description": "Invoice INV-008-1032 (SYN-V-008)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000032",
+    "posted_on": "2025-10-30",
+    "source_ref": "SYN-INV-H0032",
+    "synthetic": true
+  },
+  {
+    "amount": "1537.51",
+    "description": "Invoice INV-028-1033 (SYN-V-028)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000033",
+    "posted_on": "2025-09-24",
+    "source_ref": "SYN-INV-H0033",
+    "synthetic": true
+  },
+  {
+    "amount": "8000.65",
+    "description": "Invoice INV-026-1034 (SYN-V-026)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000034",
+    "posted_on": "2025-09-13",
+    "source_ref": "SYN-INV-H0034",
+    "synthetic": true
+  },
+  {
+    "amount": "4430.76",
+    "description": "Invoice INV-025-1035 (SYN-V-025)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000035",
+    "posted_on": "2025-09-28",
+    "source_ref": "SYN-INV-H0035",
+    "synthetic": true
+  },
+  {
+    "amount": "832.66",
+    "description": "Invoice INV-003-1036 (SYN-V-003)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000036",
+    "posted_on": "2026-01-29",
+    "source_ref": "SYN-INV-H0036",
+    "synthetic": true
+  },
+  {
+    "amount": "1478.91",
+    "description": "Invoice INV-018-1037 (SYN-V-018)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000037",
+    "posted_on": "2026-03-08",
+    "source_ref": "SYN-INV-H0037",
+    "synthetic": true
+  },
+  {
+    "amount": "4244.19",
+    "description": "Invoice INV-012-1038 (SYN-V-012)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000038",
+    "posted_on": "2025-12-04",
+    "source_ref": "SYN-INV-H0038",
+    "synthetic": true
+  },
+  {
+    "amount": "1971.29",
+    "description": "Invoice INV-013-1039 (SYN-V-013)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000039",
+    "posted_on": "2025-10-28",
+    "source_ref": "SYN-INV-H0039",
+    "synthetic": true
+  },
+  {
+    "amount": "1158.57",
+    "description": "Invoice INV-014-1040 (SYN-V-014)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000040",
+    "posted_on": "2025-11-25",
+    "source_ref": "SYN-INV-H0040",
+    "synthetic": true
+  },
+  {
+    "amount": "1116.30",
+    "description": "Invoice INV-027-1041 (SYN-V-027)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000041",
+    "posted_on": "2025-10-19",
+    "source_ref": "SYN-INV-H0041",
+    "synthetic": true
+  },
+  {
+    "amount": "100.87",
+    "description": "Invoice INV-021-1042 (SYN-V-021)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000042",
+    "posted_on": "2025-12-30",
+    "source_ref": "SYN-INV-H0042",
+    "synthetic": true
+  },
+  {
+    "amount": "1359.45",
+    "description": "Invoice INV-004-1043 (SYN-V-004)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000043",
+    "posted_on": "2025-09-03",
+    "source_ref": "SYN-INV-H0043",
+    "synthetic": true
+  },
+  {
+    "amount": "231.60",
+    "description": "Invoice INV-006-1044 (SYN-V-006)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000044",
+    "posted_on": "2025-12-26",
+    "source_ref": "SYN-INV-H0044",
+    "synthetic": true
+  },
+  {
+    "amount": "1212.70",
+    "description": "Invoice INV-007-1045 (SYN-V-007)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000045",
+    "posted_on": "2025-10-27",
+    "source_ref": "SYN-INV-H0045",
+    "synthetic": true
+  },
+  {
+    "amount": "2504.25",
+    "description": "Invoice INV-021-1046 (SYN-V-021)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000046",
+    "posted_on": "2025-08-30",
+    "source_ref": "SYN-INV-H0046",
+    "synthetic": true
+  },
+  {
+    "amount": "6684.71",
+    "description": "Invoice INV-014-1047 (SYN-V-014)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000047",
+    "posted_on": "2025-10-12",
+    "source_ref": "SYN-INV-H0047",
+    "synthetic": true
+  },
+  {
+    "amount": "3151.05",
+    "description": "Invoice INV-015-1048 (SYN-V-015)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000048",
+    "posted_on": "2026-03-09",
+    "source_ref": "SYN-INV-H0048",
+    "synthetic": true
+  },
+  {
+    "amount": "2439.80",
+    "description": "Invoice INV-026-1049 (SYN-V-026)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000049",
+    "posted_on": "2025-09-19",
+    "source_ref": "SYN-INV-H0049",
+    "synthetic": true
+  },
+  {
+    "amount": "3888.80",
+    "description": "Invoice INV-025-1050 (SYN-V-025)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000050",
+    "posted_on": "2026-01-24",
+    "source_ref": "SYN-INV-H0050",
+    "synthetic": true
+  },
+  {
+    "amount": "3824.65",
+    "description": "Invoice INV-017-1051 (SYN-V-017)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000051",
+    "posted_on": "2025-10-09",
+    "source_ref": "SYN-INV-H0051",
+    "synthetic": true
+  },
+  {
+    "amount": "5912.31",
+    "description": "Invoice INV-011-1052 (SYN-V-011)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000052",
+    "posted_on": "2025-12-25",
+    "source_ref": "SYN-INV-H0052",
+    "synthetic": true
+  },
+  {
+    "amount": "952.86",
+    "description": "Invoice INV-012-1053 (SYN-V-012)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000053",
+    "posted_on": "2025-12-12",
+    "source_ref": "SYN-INV-H0053",
+    "synthetic": true
+  },
+  {
+    "amount": "417.11",
+    "description": "Invoice INV-025-1054 (SYN-V-025)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000054",
+    "posted_on": "2025-10-14",
+    "source_ref": "SYN-INV-H0054",
+    "synthetic": true
+  },
+  {
+    "amount": "1427.22",
+    "description": "Invoice INV-002-1055 (SYN-V-002)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000055",
+    "posted_on": "2026-01-01",
+    "source_ref": "SYN-INV-H0055",
+    "synthetic": true
+  },
+  {
+    "amount": "811.58",
+    "description": "Invoice INV-019-1056 (SYN-V-019)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000056",
+    "posted_on": "2026-02-07",
+    "source_ref": "SYN-INV-H0056",
+    "synthetic": true
+  },
+  {
+    "amount": "3677.40",
+    "description": "Invoice INV-013-1057 (SYN-V-013)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000057",
+    "posted_on": "2025-12-26",
+    "source_ref": "SYN-INV-H0057",
+    "synthetic": true
+  },
+  {
+    "amount": "243.91",
+    "description": "Invoice INV-007-1058 (SYN-V-007)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000058",
+    "posted_on": "2025-09-21",
+    "source_ref": "SYN-INV-H0058",
+    "synthetic": true
+  },
+  {
+    "amount": "4255.15",
+    "description": "Invoice INV-014-1059 (SYN-V-014)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000059",
+    "posted_on": "2025-08-15",
+    "source_ref": "SYN-INV-H0059",
+    "synthetic": true
+  },
+  {
+    "amount": "3372.46",
+    "description": "Invoice INV-021-1060 (SYN-V-021)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000060",
+    "posted_on": "2026-02-17",
+    "source_ref": "SYN-INV-H0060",
+    "synthetic": true
+  },
+  {
+    "amount": "4314.19",
+    "description": "Invoice INV-010-1061 (SYN-V-010)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000061",
+    "posted_on": "2025-10-12",
+    "source_ref": "SYN-INV-H0061",
+    "synthetic": true
+  },
+  {
+    "amount": "1473.68",
+    "description": "Invoice INV-020-1062 (SYN-V-020)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000062",
+    "posted_on": "2026-01-08",
+    "source_ref": "SYN-INV-H0062",
+    "synthetic": true
+  },
+  {
+    "amount": "5885.94",
+    "description": "Invoice INV-022-1063 (SYN-V-022)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000063",
+    "posted_on": "2025-12-31",
+    "source_ref": "SYN-INV-H0063",
+    "synthetic": true
+  },
+  {
+    "amount": "2779.65",
+    "description": "Invoice INV-014-1064 (SYN-V-014)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000064",
+    "posted_on": "2025-10-02",
+    "source_ref": "SYN-INV-H0064",
+    "synthetic": true
+  },
+  {
+    "amount": "3019.97",
+    "description": "Invoice INV-011-1065 (SYN-V-011)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000065",
+    "posted_on": "2025-11-21",
+    "source_ref": "SYN-INV-H0065",
+    "synthetic": true
+  },
+  {
+    "amount": "3917.61",
+    "description": "Invoice INV-020-1066 (SYN-V-020)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000066",
+    "posted_on": "2025-08-27",
+    "source_ref": "SYN-INV-H0066",
+    "synthetic": true
+  },
+  {
+    "amount": "537.36",
+    "description": "Invoice INV-010-1067 (SYN-V-010)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000067",
+    "posted_on": "2025-09-29",
+    "source_ref": "SYN-INV-H0067",
+    "synthetic": true
+  },
+  {
+    "amount": "3379.21",
+    "description": "Invoice INV-021-1068 (SYN-V-021)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000068",
+    "posted_on": "2026-02-25",
+    "source_ref": "SYN-INV-H0068",
+    "synthetic": true
+  },
+  {
+    "amount": "966.75",
+    "description": "Invoice INV-005-1069 (SYN-V-005)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000069",
+    "posted_on": "2026-03-11",
+    "source_ref": "SYN-INV-H0069",
+    "synthetic": true
+  },
+  {
+    "amount": "2342.10",
+    "description": "Invoice INV-026-1070 (SYN-V-026)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000070",
+    "posted_on": "2025-12-19",
+    "source_ref": "SYN-INV-H0070",
+    "synthetic": true
+  },
+  {
+    "amount": "3365.91",
+    "description": "Invoice INV-016-1071 (SYN-V-016)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000071",
+    "posted_on": "2026-01-26",
+    "source_ref": "SYN-INV-H0071",
+    "synthetic": true
+  },
+  {
+    "amount": "2245.02",
+    "description": "Invoice INV-025-1072 (SYN-V-025)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000072",
+    "posted_on": "2025-10-30",
+    "source_ref": "SYN-INV-H0072",
+    "synthetic": true
+  },
+  {
+    "amount": "1315.16",
+    "description": "Invoice INV-002-1073 (SYN-V-002)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000073",
+    "posted_on": "2026-01-24",
+    "source_ref": "SYN-INV-H0073",
+    "synthetic": true
+  },
+  {
+    "amount": "2804.40",
+    "description": "Invoice INV-026-1074 (SYN-V-026)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000074",
+    "posted_on": "2025-11-09",
+    "source_ref": "SYN-INV-H0074",
+    "synthetic": true
+  },
+  {
+    "amount": "859.03",
+    "description": "Invoice INV-002-1075 (SYN-V-002)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000075",
+    "posted_on": "2026-01-30",
+    "source_ref": "SYN-INV-H0075",
+    "synthetic": true
+  },
+  {
+    "amount": "459.51",
+    "description": "Invoice INV-023-1076 (SYN-V-023)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000076",
+    "posted_on": "2025-10-16",
+    "source_ref": "SYN-INV-H0076",
+    "synthetic": true
+  },
+  {
+    "amount": "2408.62",
+    "description": "Invoice INV-017-1077 (SYN-V-017)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000077",
+    "posted_on": "2025-12-30",
+    "source_ref": "SYN-INV-H0077",
+    "synthetic": true
+  },
+  {
+    "amount": "4861.57",
+    "description": "Invoice INV-015-1078 (SYN-V-015)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000078",
+    "posted_on": "2025-12-30",
+    "source_ref": "SYN-INV-H0078",
+    "synthetic": true
+  },
+  {
+    "amount": "690.25",
+    "description": "Invoice INV-015-1079 (SYN-V-015)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000079",
+    "posted_on": "2025-09-29",
+    "source_ref": "SYN-INV-H0079",
+    "synthetic": true
+  },
+  {
+    "amount": "1435.49",
+    "description": "Invoice INV-023-1080 (SYN-V-023)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000080",
+    "posted_on": "2025-07-23",
+    "source_ref": "SYN-INV-H0080",
+    "synthetic": true
+  },
+  {
+    "amount": "1793.40",
+    "description": "Invoice INV-024-1081 (SYN-V-024)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000081",
+    "posted_on": "2026-01-13",
+    "source_ref": "SYN-INV-H0081",
+    "synthetic": true
+  },
+  {
+    "amount": "275.27",
+    "description": "Invoice INV-021-1082 (SYN-V-021)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000082",
+    "posted_on": "2025-12-19",
+    "source_ref": "SYN-INV-H0082",
+    "synthetic": true
+  },
+  {
+    "amount": "4719.61",
+    "description": "Invoice INV-010-1083 (SYN-V-010)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000083",
+    "posted_on": "2026-03-04",
+    "source_ref": "SYN-INV-H0083",
+    "synthetic": true
+  },
+  {
+    "amount": "220.84",
+    "description": "Invoice INV-010-1084 (SYN-V-010)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000084",
+    "posted_on": "2026-02-10",
+    "source_ref": "SYN-INV-H0084",
+    "synthetic": true
+  },
+  {
+    "amount": "1028.97",
+    "description": "Invoice INV-026-1085 (SYN-V-026)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000085",
+    "posted_on": "2025-11-21",
+    "source_ref": "SYN-INV-H0085",
+    "synthetic": true
+  },
+  {
+    "amount": "5459.53",
+    "description": "Invoice INV-027-1086 (SYN-V-027)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000086",
+    "posted_on": "2025-10-18",
+    "source_ref": "SYN-INV-H0086",
+    "synthetic": true
+  },
+  {
+    "amount": "1434.67",
+    "description": "Invoice INV-021-1087 (SYN-V-021)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000087",
+    "posted_on": "2025-08-17",
+    "source_ref": "SYN-INV-H0087",
+    "synthetic": true
+  },
+  {
+    "amount": "4394.61",
+    "description": "Invoice INV-012-1088 (SYN-V-012)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000088",
+    "posted_on": "2025-12-25",
+    "source_ref": "SYN-INV-H0088",
+    "synthetic": true
+  },
+  {
+    "amount": "2863.71",
+    "description": "Invoice INV-007-1089 (SYN-V-007)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000089",
+    "posted_on": "2026-01-13",
+    "source_ref": "SYN-INV-H0089",
+    "synthetic": true
+  },
+  {
+    "amount": "103.64",
+    "description": "Invoice INV-004-1090 (SYN-V-004)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000090",
+    "posted_on": "2025-08-08",
+    "source_ref": "SYN-INV-H0090",
+    "synthetic": true
+  },
+  {
+    "amount": "1416.79",
+    "description": "Invoice INV-026-1091 (SYN-V-026)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000091",
+    "posted_on": "2025-12-24",
+    "source_ref": "SYN-INV-H0091",
+    "synthetic": true
+  },
+  {
+    "amount": "308.42",
+    "description": "Invoice INV-005-1092 (SYN-V-005)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000092",
+    "posted_on": "2025-12-10",
+    "source_ref": "SYN-INV-H0092",
+    "synthetic": true
+  },
+  {
+    "amount": "1075.23",
+    "description": "Invoice INV-028-1093 (SYN-V-028)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000093",
+    "posted_on": "2025-12-22",
+    "source_ref": "SYN-INV-H0093",
+    "synthetic": true
+  },
+  {
+    "amount": "3601.54",
+    "description": "Invoice INV-005-1094 (SYN-V-005)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000094",
+    "posted_on": "2025-11-26",
+    "source_ref": "SYN-INV-H0094",
+    "synthetic": true
+  },
+  {
+    "amount": "3338.80",
+    "description": "Invoice INV-028-1095 (SYN-V-028)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000095",
+    "posted_on": "2026-01-20",
+    "source_ref": "SYN-INV-H0095",
+    "synthetic": true
+  },
+  {
+    "amount": "616.35",
+    "description": "Invoice INV-011-1096 (SYN-V-011)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000096",
+    "posted_on": "2026-01-05",
+    "source_ref": "SYN-INV-H0096",
+    "synthetic": true
+  },
+  {
+    "amount": "3639.61",
+    "description": "Invoice INV-020-1097 (SYN-V-020)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000097",
+    "posted_on": "2026-02-02",
+    "source_ref": "SYN-INV-H0097",
+    "synthetic": true
+  },
+  {
+    "amount": "2808.15",
+    "description": "Invoice INV-008-1098 (SYN-V-008)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000098",
+    "posted_on": "2025-11-14",
+    "source_ref": "SYN-INV-H0098",
+    "synthetic": true
+  },
+  {
+    "amount": "696.43",
+    "description": "Invoice INV-005-1099 (SYN-V-005)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000099",
+    "posted_on": "2026-01-30",
+    "source_ref": "SYN-INV-H0099",
+    "synthetic": true
+  },
+  {
+    "amount": "3252.97",
+    "description": "Invoice INV-019-1100 (SYN-V-019)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000100",
+    "posted_on": "2025-10-24",
+    "source_ref": "SYN-INV-H0100",
+    "synthetic": true
+  },
+  {
+    "amount": "2438.55",
+    "description": "Invoice INV-016-1101 (SYN-V-016)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000101",
+    "posted_on": "2025-08-25",
+    "source_ref": "SYN-INV-H0101",
+    "synthetic": true
+  },
+  {
+    "amount": "1568.27",
+    "description": "Invoice INV-028-1102 (SYN-V-028)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000102",
+    "posted_on": "2025-10-19",
+    "source_ref": "SYN-INV-H0102",
+    "synthetic": true
+  },
+  {
+    "amount": "75.74",
+    "description": "Invoice INV-019-1103 (SYN-V-019)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000103",
+    "posted_on": "2026-02-08",
+    "source_ref": "SYN-INV-H0103",
+    "synthetic": true
+  },
+  {
+    "amount": "2571.22",
+    "description": "Invoice INV-011-1104 (SYN-V-011)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000104",
+    "posted_on": "2025-08-29",
+    "source_ref": "SYN-INV-H0104",
+    "synthetic": true
+  },
+  {
+    "amount": "4228.39",
+    "description": "Invoice INV-009-1105 (SYN-V-009)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000105",
+    "posted_on": "2025-10-25",
+    "source_ref": "SYN-INV-H0105",
+    "synthetic": true
+  },
+  {
+    "amount": "1458.24",
+    "description": "Invoice INV-019-1106 (SYN-V-019)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000106",
+    "posted_on": "2025-09-20",
+    "source_ref": "SYN-INV-H0106",
+    "synthetic": true
+  },
+  {
+    "amount": "3660.33",
+    "description": "Invoice INV-004-1107 (SYN-V-004)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000107",
+    "posted_on": "2026-01-27",
+    "source_ref": "SYN-INV-H0107",
+    "synthetic": true
+  },
+  {
+    "amount": "3037.05",
+    "description": "Invoice INV-028-1108 (SYN-V-028)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000108",
+    "posted_on": "2025-11-19",
+    "source_ref": "SYN-INV-H0108",
+    "synthetic": true
+  },
+  {
+    "amount": "3803.44",
+    "description": "Invoice INV-013-1109 (SYN-V-013)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000109",
+    "posted_on": "2025-11-15",
+    "source_ref": "SYN-INV-H0109",
+    "synthetic": true
+  },
+  {
+    "amount": "1255.50",
+    "description": "Invoice INV-013-1110 (SYN-V-013)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000110",
+    "posted_on": "2025-09-19",
+    "source_ref": "SYN-INV-H0110",
+    "synthetic": true
+  },
+  {
+    "amount": "2142.30",
+    "description": "Invoice INV-021-1111 (SYN-V-021)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000111",
+    "posted_on": "2025-09-12",
+    "source_ref": "SYN-INV-H0111",
+    "synthetic": true
+  },
+  {
+    "amount": "2713.39",
+    "description": "Invoice INV-021-1112 (SYN-V-021)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000112",
+    "posted_on": "2026-02-12",
+    "source_ref": "SYN-INV-H0112",
+    "synthetic": true
+  },
+  {
+    "amount": "3681.37",
+    "description": "Invoice INV-019-1113 (SYN-V-019)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000113",
+    "posted_on": "2026-02-09",
+    "source_ref": "SYN-INV-H0113",
+    "synthetic": true
+  },
+  {
+    "amount": "376.57",
+    "description": "Invoice INV-003-1114 (SYN-V-003)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000114",
+    "posted_on": "2026-01-03",
+    "source_ref": "SYN-INV-H0114",
+    "synthetic": true
+  },
+  {
+    "amount": "1798.76",
+    "description": "Invoice INV-017-1115 (SYN-V-017)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000115",
+    "posted_on": "2025-10-14",
+    "source_ref": "SYN-INV-H0115",
+    "synthetic": true
+  },
+  {
+    "amount": "851.33",
+    "description": "Invoice INV-015-1116 (SYN-V-015)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000116",
+    "posted_on": "2025-10-05",
+    "source_ref": "SYN-INV-H0116",
+    "synthetic": true
+  },
+  {
+    "amount": "1712.13",
+    "description": "Invoice INV-020-1117 (SYN-V-020)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000117",
+    "posted_on": "2026-02-17",
+    "source_ref": "SYN-INV-H0117",
+    "synthetic": true
+  },
+  {
+    "amount": "2964.49",
+    "description": "Invoice INV-004-1118 (SYN-V-004)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000118",
+    "posted_on": "2026-01-14",
+    "source_ref": "SYN-INV-H0118",
+    "synthetic": true
+  },
+  {
+    "amount": "3204.30",
+    "description": "Invoice INV-023-1119 (SYN-V-023)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000119",
+    "posted_on": "2026-01-04",
+    "source_ref": "SYN-INV-H0119",
+    "synthetic": true
+  },
+  {
+    "amount": "3349.53",
+    "description": "Invoice INV-027-1120 (SYN-V-027)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000120",
+    "posted_on": "2025-10-30",
+    "source_ref": "SYN-INV-H0120",
+    "synthetic": true
+  },
+  {
+    "amount": "740.25",
+    "description": "Invoice INV-005-1121 (SYN-V-005)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000121",
+    "posted_on": "2026-02-03",
+    "source_ref": "SYN-INV-H0121",
+    "synthetic": true
+  },
+  {
+    "amount": "839.84",
+    "description": "Invoice INV-025-1122 (SYN-V-025)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000122",
+    "posted_on": "2025-09-04",
+    "source_ref": "SYN-INV-H0122",
+    "synthetic": true
+  },
+  {
+    "amount": "2943.48",
+    "description": "Invoice INV-002-1123 (SYN-V-002)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000123",
+    "posted_on": "2025-09-26",
+    "source_ref": "SYN-INV-H0123",
+    "synthetic": true
+  },
+  {
+    "amount": "3226.39",
+    "description": "Invoice INV-026-1124 (SYN-V-026)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000124",
+    "posted_on": "2025-11-27",
+    "source_ref": "SYN-INV-H0124",
+    "synthetic": true
+  },
+  {
+    "amount": "1087.56",
+    "description": "Invoice INV-014-1125 (SYN-V-014)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000125",
+    "posted_on": "2026-03-15",
+    "source_ref": "SYN-INV-H0125",
+    "synthetic": true
+  },
+  {
+    "amount": "4133.01",
+    "description": "Invoice INV-018-1126 (SYN-V-018)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000126",
+    "posted_on": "2025-08-28",
+    "source_ref": "SYN-INV-H0126",
+    "synthetic": true
+  },
+  {
+    "amount": "2818.72",
+    "description": "Invoice INV-008-1127 (SYN-V-008)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000127",
+    "posted_on": "2025-09-29",
+    "source_ref": "SYN-INV-H0127",
+    "synthetic": true
+  },
+  {
+    "amount": "1771.05",
+    "description": "Invoice INV-011-1128 (SYN-V-011)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000128",
+    "posted_on": "2026-02-13",
+    "source_ref": "SYN-INV-H0128",
+    "synthetic": true
+  },
+  {
+    "amount": "5041.20",
+    "description": "Invoice INV-003-1129 (SYN-V-003)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000129",
+    "posted_on": "2025-11-14",
+    "source_ref": "SYN-INV-H0129",
+    "synthetic": true
+  },
+  {
+    "amount": "3343.36",
+    "description": "Invoice INV-004-1130 (SYN-V-004)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000130",
+    "posted_on": "2025-08-20",
+    "source_ref": "SYN-INV-H0130",
+    "synthetic": true
+  },
+  {
+    "amount": "1619.35",
+    "description": "Invoice INV-001-1131 (SYN-V-001)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000131",
+    "posted_on": "2025-12-15",
+    "source_ref": "SYN-INV-H0131",
+    "synthetic": true
+  },
+  {
+    "amount": "3950.80",
+    "description": "Invoice INV-012-1132 (SYN-V-012)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000132",
+    "posted_on": "2026-01-06",
+    "source_ref": "SYN-INV-H0132",
+    "synthetic": true
+  },
+  {
+    "amount": "1476.66",
+    "description": "Invoice INV-012-1133 (SYN-V-012)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000133",
+    "posted_on": "2025-08-10",
+    "source_ref": "SYN-INV-H0133",
+    "synthetic": true
+  },
+  {
+    "amount": "1284.82",
+    "description": "Invoice INV-006-1134 (SYN-V-006)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000134",
+    "posted_on": "2026-01-20",
+    "source_ref": "SYN-INV-H0134",
+    "synthetic": true
+  },
+  {
+    "amount": "1877.90",
+    "description": "Invoice INV-002-1135 (SYN-V-002)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000135",
+    "posted_on": "2025-11-13",
+    "source_ref": "SYN-INV-H0135",
+    "synthetic": true
+  },
+  {
+    "amount": "267.75",
+    "description": "Invoice INV-025-1136 (SYN-V-025)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000136",
+    "posted_on": "2026-03-06",
+    "source_ref": "SYN-INV-H0136",
+    "synthetic": true
+  },
+  {
+    "amount": "3361.71",
+    "description": "Invoice INV-012-1137 (SYN-V-012)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000137",
+    "posted_on": "2026-01-21",
+    "source_ref": "SYN-INV-H0137",
+    "synthetic": true
+  },
+  {
+    "amount": "1385.21",
+    "description": "Invoice INV-024-1138 (SYN-V-024)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000138",
+    "posted_on": "2025-12-09",
+    "source_ref": "SYN-INV-H0138",
+    "synthetic": true
+  },
+  {
+    "amount": "5200.78",
+    "description": "Invoice INV-022-1139 (SYN-V-022)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000139",
+    "posted_on": "2025-11-22",
+    "source_ref": "SYN-INV-H0139",
+    "synthetic": true
+  },
+  {
+    "amount": "2037.96",
+    "description": "Invoice INV-014-1140 (SYN-V-014)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000140",
+    "posted_on": "2025-09-08",
+    "source_ref": "SYN-INV-H0140",
+    "synthetic": true
+  },
+  {
+    "amount": "3996.90",
+    "description": "Invoice INV-003-1141 (SYN-V-003)",
+    "expense_category": "software",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000141",
+    "posted_on": "2025-10-25",
+    "source_ref": "SYN-INV-H0141",
+    "synthetic": true
+  },
+  {
+    "amount": "1079.81",
+    "description": "Invoice INV-017-1142 (SYN-V-017)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000142",
+    "posted_on": "2025-11-27",
+    "source_ref": "SYN-INV-H0142",
+    "synthetic": true
+  },
+  {
+    "amount": "1792.31",
+    "description": "Invoice INV-009-1143 (SYN-V-009)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000143",
+    "posted_on": "2025-09-11",
+    "source_ref": "SYN-INV-H0143",
+    "synthetic": true
+  },
+  {
+    "amount": "1540.17",
+    "description": "Invoice INV-023-1144 (SYN-V-023)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000144",
+    "posted_on": "2026-01-26",
+    "source_ref": "SYN-INV-H0144",
+    "synthetic": true
+  },
+  {
+    "amount": "1721.78",
+    "description": "Invoice INV-028-1145 (SYN-V-028)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000145",
+    "posted_on": "2026-02-18",
+    "source_ref": "SYN-INV-H0145",
+    "synthetic": true
+  },
+  {
+    "amount": "5244.19",
+    "description": "Invoice INV-012-1146 (SYN-V-012)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000146",
+    "posted_on": "2025-11-04",
+    "source_ref": "SYN-INV-H0146",
+    "synthetic": true
+  },
+  {
+    "amount": "3015.79",
+    "description": "Invoice INV-011-1147 (SYN-V-011)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000147",
+    "posted_on": "2025-10-21",
+    "source_ref": "SYN-INV-H0147",
+    "synthetic": true
+  },
+  {
+    "amount": "1494.34",
+    "description": "Invoice INV-005-1148 (SYN-V-005)",
+    "expense_category": "facilities_maintenance",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000148",
+    "posted_on": "2026-01-26",
+    "source_ref": "SYN-INV-H0148",
+    "synthetic": true
+  },
+  {
+    "amount": "3610.27",
+    "description": "Invoice INV-009-1149 (SYN-V-009)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-LE-000149",
+    "posted_on": "2025-12-22",
+    "source_ref": "SYN-INV-H0149",
+    "synthetic": true
+  },
+  {
+    "amount": "467.78",
+    "description": "Invoice INV-020-1150 (SYN-V-020)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000150",
+    "posted_on": "2025-08-08",
+    "source_ref": "SYN-INV-H0150",
+    "synthetic": true
+  },
+  {
+    "amount": "2305.65",
+    "description": "Invoice INV-025-1151 (SYN-V-025)",
+    "expense_category": "furniture",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000151",
+    "posted_on": "2026-01-15",
+    "source_ref": "SYN-INV-H0151",
+    "synthetic": true
+  },
+  {
+    "amount": "622.24",
+    "description": "Invoice INV-026-1152 (SYN-V-026)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000152",
+    "posted_on": "2025-11-23",
+    "source_ref": "SYN-INV-H0152",
+    "synthetic": true
+  },
+  {
+    "amount": "2350.65",
+    "description": "Invoice INV-020-1153 (SYN-V-020)",
+    "expense_category": "it_services",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000153",
+    "posted_on": "2025-12-08",
+    "source_ref": "SYN-INV-H0153",
+    "synthetic": true
+  },
+  {
+    "amount": "1651.40",
+    "description": "Invoice INV-004-1154 (SYN-V-004)",
+    "expense_category": "catering",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000154",
+    "posted_on": "2026-03-05",
+    "source_ref": "SYN-INV-H0154",
+    "synthetic": true
+  },
+  {
+    "amount": "4871.77",
+    "description": "Invoice INV-006-1155 (SYN-V-006)",
+    "expense_category": "travel",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000155",
+    "posted_on": "2026-03-02",
+    "source_ref": "SYN-INV-H0155",
+    "synthetic": true
+  },
+  {
+    "amount": "1741.31",
+    "description": "Invoice INV-013-1156 (SYN-V-013)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000156",
+    "posted_on": "2025-10-15",
+    "source_ref": "SYN-INV-H0156",
+    "synthetic": true
+  },
+  {
+    "amount": "3237.07",
+    "description": "Invoice INV-001-1157 (SYN-V-001)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000157",
+    "posted_on": "2025-08-06",
+    "source_ref": "SYN-INV-H0157",
+    "synthetic": true
+  },
+  {
+    "amount": "4148.71",
+    "description": "Invoice INV-010-1158 (SYN-V-010)",
+    "expense_category": "equipment",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000158",
+    "posted_on": "2025-09-01",
+    "source_ref": "SYN-INV-H0158",
+    "synthetic": true
+  },
+  {
+    "amount": "3109.10",
+    "description": "Invoice INV-011-1159 (SYN-V-011)",
+    "expense_category": "printing",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000159",
+    "posted_on": "2025-11-26",
+    "source_ref": "SYN-INV-H0159",
+    "synthetic": true
+  },
+  {
+    "amount": "4102.62",
+    "description": "Invoice INV-011-1160 (SYN-V-011)",
+    "expense_category": "professional_services",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000160",
+    "posted_on": "2026-01-02",
+    "source_ref": "SYN-INV-H0160",
+    "synthetic": true
+  },
+  {
+    "amount": "163913.53",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000161",
+    "posted_on": "2025-08-26",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "81956.76",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000162",
+    "posted_on": "2026-01-30",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "131130.82",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000163",
+    "posted_on": "2025-12-05",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "16391.35",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000164",
+    "posted_on": "2025-07-14",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "98348.12",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000165",
+    "posted_on": "2026-02-28",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "98348.11",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-01",
+    "id": "SYN-LE-000166",
+    "posted_on": "2025-11-13",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "211091.37",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000167",
+    "posted_on": "2025-09-26",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "211091.37",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000168",
+    "posted_on": "2026-03-26",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "84436.55",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000169",
+    "posted_on": "2026-01-11",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "21109.14",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000170",
+    "posted_on": "2025-09-14",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "211091.37",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000171",
+    "posted_on": "2025-11-02",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "168873.11",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-02",
+    "id": "SYN-LE-000172",
+    "posted_on": "2025-07-17",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "67857.68",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000173",
+    "posted_on": "2026-01-31",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "13571.54",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000174",
+    "posted_on": "2025-09-16",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "27143.07",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000175",
+    "posted_on": "2026-01-28",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "6785.77",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000176",
+    "posted_on": "2025-10-13",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "54286.14",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000177",
+    "posted_on": "2026-01-27",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "40714.61",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-03",
+    "id": "SYN-LE-000178",
+    "posted_on": "2026-03-14",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "48192.25",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000179",
+    "posted_on": "2025-12-14",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "38553.80",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000180",
+    "posted_on": "2026-03-02",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "4819.23",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000181",
+    "posted_on": "2026-03-27",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "14457.68",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000182",
+    "posted_on": "2026-01-09",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "43373.03",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000183",
+    "posted_on": "2025-12-08",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "19276.90",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-04",
+    "id": "SYN-LE-000184",
+    "posted_on": "2025-09-27",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "9854.34",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-LE-000185",
+    "posted_on": "2026-03-05",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "11086.13",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-LE-000186",
+    "posted_on": "2025-10-07",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "7390.75",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-LE-000187",
+    "posted_on": "2025-11-04",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "11086.13",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-LE-000188",
+    "posted_on": "2025-11-20",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "7390.75",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-LE-000189",
+    "posted_on": "2025-11-30",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "6158.96",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-05",
+    "id": "SYN-LE-000190",
+    "posted_on": "2025-10-24",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "56513.87",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000191",
+    "posted_on": "2025-12-26",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "56513.87",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000192",
+    "posted_on": "2025-11-18",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "45211.09",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000193",
+    "posted_on": "2025-11-25",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "90422.18",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000194",
+    "posted_on": "2025-09-01",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "67816.64",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000195",
+    "posted_on": "2026-01-11",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "90422.18",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-06",
+    "id": "SYN-LE-000196",
+    "posted_on": "2026-01-19",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "84274.65",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000197",
+    "posted_on": "2025-12-25",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "42137.33",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000198",
+    "posted_on": "2026-02-12",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "70228.88",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000199",
+    "posted_on": "2025-11-09",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "14045.78",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000200",
+    "posted_on": "2026-03-03",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "70228.88",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000201",
+    "posted_on": "2025-10-18",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "28091.53",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-07",
+    "id": "SYN-LE-000202",
+    "posted_on": "2025-10-12",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "9818.18",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-08",
+    "id": "SYN-LE-000203",
+    "posted_on": "2025-10-31",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "5454.55",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-08",
+    "id": "SYN-LE-000204",
+    "posted_on": "2025-11-02",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "9818.18",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-08",
+    "id": "SYN-LE-000205",
+    "posted_on": "2025-07-26",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "5454.55",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-08",
+    "id": "SYN-LE-000206",
+    "posted_on": "2026-03-29",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "3272.73",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-08",
+    "id": "SYN-LE-000207",
+    "posted_on": "2025-10-24",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "2181.81",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-08",
+    "id": "SYN-LE-000208",
+    "posted_on": "2025-10-28",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "15927.94",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000209",
+    "posted_on": "2025-09-09",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "31855.87",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000210",
+    "posted_on": "2025-07-03",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "111495.56",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000211",
+    "posted_on": "2025-09-19",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "95567.62",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000212",
+    "posted_on": "2026-01-25",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "127423.50",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000213",
+    "posted_on": "2026-03-01",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "31855.88",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-09",
+    "id": "SYN-LE-000214",
+    "posted_on": "2026-03-02",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "19719.95",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-LE-000215",
+    "posted_on": "2025-10-27",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "24649.94",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-LE-000216",
+    "posted_on": "2026-03-31",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "29579.93",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-LE-000217",
+    "posted_on": "2025-07-20",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "24649.94",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-LE-000218",
+    "posted_on": "2025-09-28",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "4929.99",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-LE-000219",
+    "posted_on": "2026-01-30",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "9859.98",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "books_media",
+    "fund_id": "SYN-F-10",
+    "id": "SYN-LE-000220",
+    "posted_on": "2025-09-29",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "7416.59",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000221",
+    "posted_on": "2025-07-05",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "51916.15",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000222",
+    "posted_on": "2025-11-30",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "59332.74",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000223",
+    "posted_on": "2025-08-24",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "22249.78",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000224",
+    "posted_on": "2025-12-19",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "37082.96",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000225",
+    "posted_on": "2025-11-23",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "7416.59",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-11",
+    "id": "SYN-LE-000226",
+    "posted_on": "2026-02-18",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "59934.18",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000227",
+    "posted_on": "2025-11-17",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "59934.18",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000228",
+    "posted_on": "2025-10-07",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "53274.82",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000229",
+    "posted_on": "2025-08-27",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "19978.06",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000230",
+    "posted_on": "2025-12-17",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "59934.18",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000231",
+    "posted_on": "2025-09-22",
+    "source_ref": null,
+    "synthetic": true
+  },
+  {
+    "amount": "53274.82",
+    "description": "Departmental recharge (synthetic journal)",
+    "expense_category": "lab_supplies",
+    "fund_id": "SYN-F-12",
+    "id": "SYN-LE-000232",
+    "posted_on": "2026-02-20",
+    "source_ref": null,
+    "synthetic": true
+  }
+]

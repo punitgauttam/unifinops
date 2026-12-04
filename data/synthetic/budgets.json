@@ -1,0 +1,98 @@
+[
+  {
+    "budget_amount": "1200000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-01",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "2000000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-02",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "300000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-03",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "450000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-04",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "80000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-05",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "900000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-06",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "500000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-07",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "60000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-08",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "750000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-09",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "150000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-10",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "400000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-11",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  },
+  {
+    "budget_amount": "650000.00",
+    "fiscal_year": "2025-26",
+    "fund_id": "SYN-F-12",
+    "fy_end": "2026-06-30",
+    "fy_start": "2025-07-01",
+    "synthetic": true
+  }
+]

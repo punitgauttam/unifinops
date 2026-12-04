@@ -1,0 +1,256 @@
+[
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "state",
+    "department": "Chemistry",
+    "federal": false,
+    "id": "SYN-F-01",
+    "name": "Chemistry Instruction (synthetic)",
+    "owner_user_id": "SYN-U-FO1",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "uc_general",
+    "department": "Information Technology",
+    "federal": false,
+    "id": "SYN-F-02",
+    "name": "Campus IT Infrastructure (synthetic)",
+    "owner_user_id": "SYN-U-FO2",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "travel"
+    ],
+    "category": "contracts_grants",
+    "department": "Physics",
+    "federal": true,
+    "id": "SYN-F-03",
+    "name": "Federal Physics Research Award (synthetic)",
+    "owner_user_id": "SYN-U-FO1",
+    "restricted": true,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "tuition",
+    "department": "Biology",
+    "federal": false,
+    "id": "SYN-F-04",
+    "name": "Biology Teaching Labs (synthetic)",
+    "owner_user_id": "SYN-U-FO2",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "tuition",
+    "department": "History",
+    "federal": false,
+    "id": "SYN-F-05",
+    "name": "History Department Operations (synthetic)",
+    "owner_user_id": "SYN-U-FO1",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "uc_general",
+    "department": "Engineering",
+    "federal": false,
+    "id": "SYN-F-06",
+    "name": "Engineering Capital Projects (synthetic)",
+    "owner_user_id": "SYN-U-FO2",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "auxiliary",
+    "department": "Athletics",
+    "federal": false,
+    "id": "SYN-F-07",
+    "name": "Athletics Operations (synthetic)",
+    "owner_user_id": "SYN-U-FO1",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "state",
+    "department": "Student Affairs",
+    "federal": false,
+    "id": "SYN-F-08",
+    "name": "Student Services Programs (synthetic)",
+    "owner_user_id": "SYN-U-FO2",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "auxiliary",
+    "department": "Housing",
+    "federal": false,
+    "id": "SYN-F-09",
+    "name": "Housing and Dining (synthetic)",
+    "owner_user_id": "SYN-U-FO1",
+    "restricted": false,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "books_media",
+      "software",
+      "furniture"
+    ],
+    "category": "gifts",
+    "department": "Library",
+    "federal": false,
+    "id": "SYN-F-10",
+    "name": "Library Endowment Gift (synthetic)",
+    "owner_user_id": "SYN-U-FO2",
+    "restricted": true,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "software",
+      "professional_services",
+      "travel"
+    ],
+    "category": "contracts_grants",
+    "department": "Neuroscience",
+    "federal": true,
+    "id": "SYN-F-11",
+    "name": "Federal Neuroscience Award (synthetic)",
+    "owner_user_id": "SYN-U-FO1",
+    "restricted": true,
+    "synthetic": true
+  },
+  {
+    "allowed_expense_categories": [
+      "lab_supplies",
+      "equipment",
+      "it_services",
+      "software",
+      "catering",
+      "travel",
+      "facilities_maintenance",
+      "professional_services",
+      "printing",
+      "furniture",
+      "books_media"
+    ],
+    "category": "state",
+    "department": "Facilities",
+    "federal": false,
+    "id": "SYN-F-12",
+    "name": "Facilities Maintenance (synthetic)",
+    "owner_user_id": "SYN-U-FO2",
+    "restricted": false,
+    "synthetic": true
+  }
+]

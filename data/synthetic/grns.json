@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "SYN-GRN-H0001",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0001",
+    "received_on": "2026-02-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0002",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0002",
+    "received_on": "2026-02-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0003",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0003",
+    "received_on": "2026-01-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0004",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0004",
+    "received_on": "2025-09-02",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0005",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0005",
+    "received_on": "2025-07-15",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0006",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0006",
+    "received_on": "2025-09-20",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0007",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0007",
+    "received_on": "2025-10-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0008",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0008",
+    "received_on": "2025-09-14",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0009",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0009",
+    "received_on": "2025-07-22",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0010",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0010",
+    "received_on": "2025-09-03",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0011",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0011",
+    "received_on": "2025-08-20",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0012",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0012",
+    "received_on": "2025-07-23",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0013",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0013",
+    "received_on": "2026-01-01",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0014",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0014",
+    "received_on": "2025-08-30",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0015",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0015",
+    "received_on": "2025-08-04",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0016",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0016",
+    "received_on": "2025-08-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0017",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0017",
+    "received_on": "2026-01-19",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0018",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0018",
+    "received_on": "2025-11-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0019",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0019",
+    "received_on": "2025-12-23",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0020",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0020",
+    "received_on": "2025-11-24",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0021",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0021",
+    "received_on": "2026-02-02",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0022",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0022",
+    "received_on": "2025-12-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0023",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0023",
+    "received_on": "2025-09-14",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0024",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0024",
+    "received_on": "2025-09-24",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0025",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0025",
+    "received_on": "2025-12-22",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0026",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0026",
+    "received_on": "2025-08-07",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0027",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0027",
+    "received_on": "2025-11-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0028",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0028",
+    "received_on": "2025-09-28",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0029",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0029",
+    "received_on": "2026-01-02",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0030",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0030",
+    "received_on": "2025-11-07",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0031",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 4
+      }
+    ],
+    "po_id": "SYN-PO-H0031",
+    "received_on": "2025-09-08",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0032",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0032",
+    "received_on": "2025-10-23",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0033",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0033",
+    "received_on": "2025-09-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0034",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0034",
+    "received_on": "2025-08-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0035",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0035",
+    "received_on": "2025-09-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0036",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0036",
+    "received_on": "2026-01-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0037",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0037",
+    "received_on": "2026-02-12",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0038",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0038",
+    "received_on": "2025-11-13",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0039",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0039",
+    "received_on": "2025-10-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0040",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0040",
+    "received_on": "2025-11-05",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0041",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0041",
+    "received_on": "2025-10-06",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0042",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      }
+    ],
+    "po_id": "SYN-PO-H0042",
+    "received_on": "2025-12-19",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0043",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0043",
+    "received_on": "2025-08-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0044",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0044",
+    "received_on": "2025-12-05",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0045",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0045",
+    "received_on": "2025-10-07",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0046",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0046",
+    "received_on": "2025-08-08",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0047",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0047",
+    "received_on": "2025-10-03",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0048",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0048",
+    "received_on": "2026-02-15",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0049",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0049",
+    "received_on": "2025-08-30",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0050",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 4
+      }
+    ],
+    "po_id": "SYN-PO-H0050",
+    "received_on": "2026-01-05",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0051",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0051",
+    "received_on": "2025-09-29",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0052",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0052",
+    "received_on": "2025-12-13",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0053",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0053",
+    "received_on": "2025-11-27",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0054",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0054",
+    "received_on": "2025-09-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0055",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0055",
+    "received_on": "2025-12-22",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0056",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0056",
+    "received_on": "2026-01-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0057",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0057",
+    "received_on": "2025-12-12",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0058",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0058",
+    "received_on": "2025-09-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0059",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0059",
+    "received_on": "2025-07-31",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0060",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0060",
+    "received_on": "2026-02-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0061",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0061",
+    "received_on": "2025-09-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0062",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0062",
+    "received_on": "2025-12-27",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0063",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0063",
+    "received_on": "2025-12-20",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0064",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0064",
+    "received_on": "2025-09-22",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0065",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0065",
+    "received_on": "2025-11-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0066",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0066",
+    "received_on": "2025-08-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0067",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0067",
+    "received_on": "2025-09-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0068",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0068",
+    "received_on": "2026-02-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0069",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0069",
+    "received_on": "2026-02-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0070",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0070",
+    "received_on": "2025-12-06",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0071",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0071",
+    "received_on": "2026-01-04",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0072",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0072",
+    "received_on": "2025-10-14",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0073",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0073",
+    "received_on": "2026-01-11",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0074",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0074",
+    "received_on": "2025-10-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0075",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0075",
+    "received_on": "2026-01-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0076",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0076",
+    "received_on": "2025-09-25",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0077",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 4
+      }
+    ],
+    "po_id": "SYN-PO-H0077",
+    "received_on": "2025-12-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0078",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0078",
+    "received_on": "2025-12-06",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0079",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0079",
+    "received_on": "2025-09-08",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0080",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0080",
+    "received_on": "2025-07-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0081",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 4
+      }
+    ],
+    "po_id": "SYN-PO-H0081",
+    "received_on": "2025-12-29",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0082",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0082",
+    "received_on": "2025-12-04",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0083",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0083",
+    "received_on": "2026-02-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0084",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0084",
+    "received_on": "2026-01-22",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0085",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0085",
+    "received_on": "2025-11-02",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0086",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0086",
+    "received_on": "2025-10-01",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0087",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0087",
+    "received_on": "2025-08-03",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0088",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0088",
+    "received_on": "2025-12-16",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0089",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0089",
+    "received_on": "2025-12-26",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0090",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      }
+    ],
+    "po_id": "SYN-PO-H0090",
+    "received_on": "2025-07-24",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0091",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0091",
+    "received_on": "2025-12-05",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0092",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0092",
+    "received_on": "2025-11-23",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0093",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0093",
+    "received_on": "2025-12-11",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0094",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0094",
+    "received_on": "2025-11-15",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0095",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0095",
+    "received_on": "2026-01-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0096",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0096",
+    "received_on": "2025-12-16",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0097",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0097",
+    "received_on": "2026-01-13",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0098",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0098",
+    "received_on": "2025-10-26",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0099",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0099",
+    "received_on": "2026-01-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0100",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0100",
+    "received_on": "2025-10-08",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0101",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0101",
+    "received_on": "2025-08-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0102",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0102",
+    "received_on": "2025-10-08",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0103",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0103",
+    "received_on": "2026-01-20",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0104",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0104",
+    "received_on": "2025-08-16",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0105",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0105",
+    "received_on": "2025-10-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0106",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 4
+      }
+    ],
+    "po_id": "SYN-PO-H0106",
+    "received_on": "2025-09-05",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0107",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0107",
+    "received_on": "2026-01-06",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0108",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0108",
+    "received_on": "2025-10-28",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0109",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0109",
+    "received_on": "2025-11-02",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0110",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0110",
+    "received_on": "2025-09-02",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0111",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0111",
+    "received_on": "2025-08-29",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0112",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0112",
+    "received_on": "2026-01-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0113",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0113",
+    "received_on": "2026-01-29",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0114",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0114",
+    "received_on": "2025-12-20",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0115",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0115",
+    "received_on": "2025-10-01",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0116",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0116",
+    "received_on": "2025-09-12",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0117",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0117",
+    "received_on": "2026-01-27",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0118",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0118",
+    "received_on": "2025-12-28",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0119",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0119",
+    "received_on": "2025-12-23",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0120",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0120",
+    "received_on": "2025-10-03",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0121",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      }
+    ],
+    "po_id": "SYN-PO-H0121",
+    "received_on": "2026-01-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0122",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0122",
+    "received_on": "2025-08-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0123",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0123",
+    "received_on": "2025-09-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0124",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0124",
+    "received_on": "2025-11-07",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0125",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0125",
+    "received_on": "2026-02-22",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0126",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0126",
+    "received_on": "2025-08-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0127",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0127",
+    "received_on": "2025-09-12",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0128",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0128",
+    "received_on": "2026-01-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0129",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0129",
+    "received_on": "2025-10-24",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0130",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0130",
+    "received_on": "2025-07-24",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0131",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0131",
+    "received_on": "2025-12-06",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0132",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 9
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0132",
+    "received_on": "2025-12-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0133",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0133",
+    "received_on": "2025-07-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0134",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0134",
+    "received_on": "2026-01-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0135",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0135",
+    "received_on": "2025-10-19",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0136",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0136",
+    "received_on": "2026-02-18",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0137",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0137",
+    "received_on": "2026-01-05",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0138",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0138",
+    "received_on": "2025-11-28",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0139",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0139",
+    "received_on": "2025-10-31",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0140",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0140",
+    "received_on": "2025-08-15",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0141",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0141",
+    "received_on": "2025-10-11",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0142",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0142",
+    "received_on": "2025-11-15",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0143",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0143",
+    "received_on": "2025-09-02",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0144",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      }
+    ],
+    "po_id": "SYN-PO-H0144",
+    "received_on": "2026-01-07",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0145",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0145",
+    "received_on": "2026-02-01",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0146",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0146",
+    "received_on": "2025-10-24",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0147",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0147",
+    "received_on": "2025-10-04",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0148",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0148",
+    "received_on": "2026-01-09",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0149",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0149",
+    "received_on": "2025-12-08",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0150",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 10
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0150",
+    "received_on": "2025-07-20",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0151",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0151",
+    "received_on": "2025-12-23",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0152",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0152",
+    "received_on": "2025-10-31",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0153",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      }
+    ],
+    "po_id": "SYN-PO-H0153",
+    "received_on": "2025-11-22",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0154",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 5
+      }
+    ],
+    "po_id": "SYN-PO-H0154",
+    "received_on": "2026-02-17",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0155",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 8
+      }
+    ],
+    "po_id": "SYN-PO-H0155",
+    "received_on": "2026-02-21",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0156",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 4
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-H0156",
+    "received_on": "2025-09-20",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0157",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0157",
+    "received_on": "2025-07-25",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0158",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 8
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-H0158",
+    "received_on": "2025-08-12",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0159",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 9
+      }
+    ],
+    "po_id": "SYN-PO-H0159",
+    "received_on": "2025-11-19",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-H0160",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 3
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 6
+      },
+      {
+        "po_line_no": 3,
+        "quantity_received": 7
+      }
+    ],
+    "po_id": "SYN-PO-H0160",
+    "received_on": "2025-12-08",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S01",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 40
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 10
+      }
+    ],
+    "po_id": "SYN-PO-S01",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S02",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 12
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 40
+      }
+    ],
+    "po_id": "SYN-PO-S02",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S04",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 30
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 20
+      }
+    ],
+    "po_id": "SYN-PO-S04",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S07",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 150
+      }
+    ],
+    "po_id": "SYN-PO-S07",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S08",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 120
+      },
+      {
+        "po_line_no": 2,
+        "quantity_received": 56
+      }
+    ],
+    "po_id": "SYN-PO-S08",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S09",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-S09",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S10",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-S10",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S11",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 24
+      }
+    ],
+    "po_id": "SYN-PO-S11",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S12",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 25
+      }
+    ],
+    "po_id": "SYN-PO-S12",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S14",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 30
+      }
+    ],
+    "po_id": "SYN-PO-S14",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  },
+  {
+    "id": "SYN-GRN-S15",
+    "lines": [
+      {
+        "po_line_no": 1,
+        "quantity_received": 1
+      }
+    ],
+    "po_id": "SYN-PO-S15",
+    "received_on": "2026-03-10",
+    "synthetic": true
+  }
+]
