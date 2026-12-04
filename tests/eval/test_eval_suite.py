@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import pytest
 
-from workflows.eval_runner import evaluate
+from workflows.eval_runner import BASELINE, evaluate, gate
 
 pytestmark = pytest.mark.eval
 
@@ -50,3 +51,7 @@ def test_every_labelled_scenario_is_correct(report: dict[str, Any]) -> None:
 
 def test_permission_probes(report: dict[str, Any]) -> None:
     assert all(p["passed"] for p in report["permissions"]), report["permissions"]
+
+
+def test_full_evaluation_passes_the_committed_baseline_gate(report: dict[str, Any]) -> None:
+    assert gate(report["metrics"], json.loads(BASELINE.read_text("utf-8"))) == []
