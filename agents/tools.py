@@ -5,14 +5,19 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from pydantic import BaseModel
 
 from backend.audit import AuditSink
+from backend.documents import DocumentStore
+from backend.domain.findings import Finding, Outcome
+from backend.domain.models import InvoiceData
 from backend.repository.base import FinanceRepository
 from backend.services.policy_config import PolicyConfig
+from backend.store import WorkflowStore
+from rag.retriever import Retriever
 
 # No tool that could approve, pay, transfer money, or change bank details may ever be registered.
 FORBIDDEN_NAME = re.compile(
@@ -27,14 +32,26 @@ class ForbiddenToolError(ValueError):
 
 @dataclass
 class ToolContext:
+    """What tools may touch. Facts that decide outcomes (the validated invoice, the deterministic
+    outcome) come from here, never from model-supplied arguments."""
+
     correlation_id: str
     repo: FinanceRepository
     cfg: PolicyConfig
     audit: AuditSink
     subject_type: str | None = None
     subject_id: str | None = None
+    workflow: str | None = None
     workflow_run_id: str | None = None
-    extras: dict[str, Any] | None = None
+    retriever: Retriever | None = None
+    store: WorkflowStore | None = None
+    documents: DocumentStore | None = None
+    invoice: InvoiceData | None = None
+    deterministic_outcome: Outcome | None = None
+    findings: list[Finding] = field(default_factory=list)
+    required_role: str | None = None
+    packet_base: dict[str, Any] = field(default_factory=dict)
+    extras: dict[str, Any] = field(default_factory=dict)
 
 
 ToolFunc = Callable[[ToolContext, Any], BaseModel | dict[str, Any] | list[Any]]

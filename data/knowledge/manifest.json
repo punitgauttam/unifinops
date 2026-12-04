@@ -1,0 +1,55 @@
+{
+  "notice": "Public UC documents used as a reference/knowledge layer only. UniFinOps is not affiliated with or endorsed by the University of California.",
+  "sources": [
+    {
+      "doc_id": "bfb-bus-43",
+      "title": "BFB-BUS-43 Purchases of Goods and Services; Supply Chain Management",
+      "url": "https://policy.ucop.edu/doc/3220485/BFB-BUS-43",
+      "kind": "pdf",
+      "retrieved_on": "2026-12-05",
+      "page_count": 49,
+      "pages_chunked": 49,
+      "status": "ok",
+      "sha256": "2ef396ba53f531ce94b90b81b72b3d439dcc3f7fa81deebb9a2c0df8e1206229",
+      "bytes": 611023,
+      "chunk_count": 215
+    },
+    {
+      "doc_id": "ucop-bus-43-news",
+      "title": "UCOP Procurement news: BUS-43 is live, here's what changed",
+      "url": "https://procurement.ucop.edu/news/bus-43-live-heres-what-changed",
+      "kind": "html",
+      "retrieved_on": "2026-12-05",
+      "status": "ok",
+      "sha256": "0876c970ba44ca6367f0b16f45aee13e69337d4dc024571f41cc6b12d3b6cbc1",
+      "bytes": 74327,
+      "chunk_count": 9
+    },
+    {
+      "doc_id": "ucop-procurement-home",
+      "title": "UCOP Procurement Services home page",
+      "url": "https://procurement.ucop.edu",
+      "kind": "html",
+      "retrieved_on": "2026-12-05",
+      "status": "ok",
+      "sha256": "e34eed8cd3a80b2a80c468c38fbf580c58b7a125cebc140c90fbeb90c771f4ba",
+      "bytes": 96583,
+      "chunk_count": 9
+    },
+    {
+      "doc_id": "uc-afr-2024-25",
+      "title": "University of California Annual Financial Report 2024-25",
+      "url": "https://www.ucop.edu/uc-controller/financial-reports/systemwide-reports/annual-financial-reports/24-25/annual-financial-report-2025.pdf",
+      "kind": "pdf",
+      "retrieved_on": "2026-12-05",
+      "page_count": 132,
+      "pages_chunked": 40,
+      "status": "ok",
+      "sha256": "3ac32552a6deb7941ee5dd38278a8a2838f60d6557894e49baf13e886d619043",
+      "bytes": 3449867,
+      "chunk_count": 159
+    }
+  ],
+  "total_chunks": 392,
+  "fixture_chunks": 42
+}

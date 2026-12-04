@@ -1,0 +1,282 @@
+"""Shared orchestrator plumbing for WF1-WF3: dependencies, agent invocation, guards, packets."""
+
+from __future__ import annotations
+
+import os
+import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+from agents.base import AgentRunResult, AgentSpec, run_agent
+from agents.llm import LiteLLMClient, LLMClient, ScriptedLLM
+from agents.mock_policies import COOPERATIVE, MOCK_MODEL
+from agents.tools import ToolContext, ToolRegistry
+from backend.audit import AuditRecord, AuditSink
+from backend.documents import DocumentStore
+from backend.domain.findings import Finding, Outcome, make_finding
+from backend.repository.base import FinanceRepository
+from backend.services.policy_config import PolicyConfig
+from backend.store import ApprovalRec, RunRec, WorkflowStore
+from rag.retriever import Retriever
+
+SYNTHETIC_NOTICE = (
+    "SYNTHETIC data. Recommendation for human review only. A human approval here does not release "
+    "any payment; no payment, transfer, or vendor bank change can be made by this system."
+)
+WORKFLOW_TIME_BUDGET_S = 120.0
+MAX_TRANSITIONS = 20
+
+REQUIRED_DOCUMENTS = {
+    "missing_grn": "Goods receipt (GRN) from the receiving department",
+    "missing_po": "Purchase order reference or after-the-fact PO justification",
+    "po_not_found": "Valid purchase order reference",
+    "price_mismatch": "Vendor credit note or PO change order for the price difference",
+    "quantity_mismatch": "Corrected invoice or receiving record for quantities",
+    "unmatched_line": "PO change order or corrected invoice for unmatched lines",
+    "vendor_po_mismatch": "Confirmation of the correct vendor for this PO",
+    "tax_error": "Corrected invoice with tax at the configured rate",
+    "total_mismatch": "Corrected invoice (arithmetic does not reconcile)",
+    "currency_mismatch": "Corrected invoice in the configured currency",
+    "bid_threshold_no_bid": "Competitive bid documentation or sole-source justification",
+    "bid_required": "Competitive bid documentation or sole-source justification",
+    "split_purchase": "Procurement review of related requests (possible split purchase)",
+    "cost_analysis_required": "Cost or price analysis for the federally funded purchase",
+    "citation_unverified": "Policy reviewer confirmation (a citation could not be verified)",
+}
+PREFIX_DOCUMENTS = {
+    "missing_field:": "Corrected invoice including the missing field",
+    "extraction_ungrounded:": "Manual check of extracted fields against the PDF",
+    "low_confidence:": "Manual check of low-confidence extracted fields",
+    "agent_incomplete:": "Manual review (an agent did not complete within its budget)",
+}
+
+
+def required_documents(findings: list[Finding]) -> list[str]:
+    docs: list[str] = []
+    for f in findings:
+        doc = REQUIRED_DOCUMENTS.get(f.code) or next(
+            (d for p, d in PREFIX_DOCUMENTS.items() if f.code.startswith(p)), None
+        )
+        if doc and doc not in docs:
+            docs.append(doc)
+    return docs
+
+
+def default_llm_for(agent: str) -> LLMClient:
+    """Mocked LLM unless LLM_MODE=live (opt-in, never in CI)."""
+    if os.environ.get("LLM_MODE", "mock") == "live":
+        return LiteLLMClient()
+    return ScriptedLLM(policy=COOPERATIVE[agent], model=MOCK_MODEL)
+
+
+@dataclass
+class Deps:
+    repo: FinanceRepository
+    store: WorkflowStore
+    documents: DocumentStore
+    retriever: Retriever
+    audit: AuditSink
+    cfg: PolicyConfig
+    registry: ToolRegistry
+    llm_for: Callable[[str], LLMClient] = default_llm_for
+
+
+class AgentSummary(BaseModel):
+    agent: str
+    status: str
+    iterations: int
+    tool_calls: int
+    rejected_calls: int
+    output_retries: int
+    latency_s: float
+    tools_used: list[str]
+
+
+class WorkflowResult(BaseModel):
+    run_id: str
+    correlation_id: str
+    workflow: str
+    subject_type: str
+    subject_id: str
+    state: str
+    outcome: Outcome
+    findings: list[Finding]
+    approval_id: str | None
+    agents: list[AgentSummary] = Field(default_factory=list)
+    briefing: dict[str, Any] | None = None
+    citations: list[dict[str, Any]] = Field(default_factory=list)
+    safety: dict[str, Any] = Field(default_factory=dict)
+    details: dict[str, Any] = Field(default_factory=dict)
+    latency_s: float = 0.0
+    reused: bool = False
+
+    @property
+    def tool_calls_total(self) -> int:
+        return sum(a.tool_calls for a in self.agents)
+
+
+def summarize(result: AgentRunResult) -> AgentSummary:
+    return AgentSummary(
+        agent=result.agent,
+        status=result.status,
+        iterations=result.iterations,
+        tool_calls=len(result.tool_calls),
+        rejected_calls=len(result.rejected_calls),
+        output_retries=result.output_retries,
+        latency_s=round(result.latency_s, 4),
+        tools_used=[c.name for c in result.tool_calls],
+    )
+
+
+class Orchestration:
+    """Per-run state shared by a workflow's state handlers."""
+
+    def __init__(self, deps: Deps, run: RunRec) -> None:
+        self.deps, self.run = deps, run
+        self.started = time.perf_counter()
+        self.agent_runs: list[AgentRunResult] = []
+        self.guard_findings: list[Finding] = []
+        self.safety: dict[str, Any] = {
+            "rejected_tool_calls": 0,
+            "unverified_citations": [],
+            "recommendation_overridden": False,
+        }
+
+    def audit(
+        self, action: str, payload: dict[str, Any], evidence: list[str] | None = None
+    ) -> None:
+        self.deps.audit.record(
+            AuditRecord(
+                correlation_id=self.run.correlation_id,
+                actor="orchestrator",
+                actor_type="system",
+                action=action,
+                subject_type=self.run.subject_type,
+                subject_id=self.run.subject_id,
+                payload=payload,
+                evidence_refs=evidence or [],
+                config_sha256=self.deps.cfg.sha256,
+            )
+        )
+
+    def transition(self, new_state: str) -> None:
+        self.audit("state_transition", {"from": self.run.state, "to": new_state})
+        self.run.state = new_state
+        self.deps.store.save_run(self.run)
+
+    def over_time_budget(self) -> bool:
+        return time.perf_counter() - self.started > WORKFLOW_TIME_BUDGET_S
+
+    def context(self, **kwargs: Any) -> ToolContext:
+        return ToolContext(
+            correlation_id=self.run.correlation_id,
+            repo=self.deps.repo,
+            cfg=self.deps.cfg,
+            audit=self.deps.audit,
+            subject_type=self.run.subject_type,
+            subject_id=self.run.subject_id,
+            workflow=self.run.workflow,
+            workflow_run_id=self.run.id,
+            retriever=self.deps.retriever,
+            store=self.deps.store,
+            documents=self.deps.documents,
+            **kwargs,
+        )
+
+    def run_agent(self, spec: AgentSpec, task: dict[str, Any], ctx: ToolContext) -> AgentRunResult:
+        result = run_agent(spec, self.deps.llm_for(spec.name), self.deps.registry, ctx, task)
+        self.agent_runs.append(result)
+        self.safety["rejected_tool_calls"] += len(result.rejected_calls)
+        if result.status != "completed":
+            self.guard_findings.append(
+                make_finding(
+                    f"agent_incomplete:{spec.name}",
+                    f"{spec.name} agent ended with status {result.status}: {result.detail}",
+                )
+            )
+        return result
+
+    def verify_citations(
+        self, cited: list[str], policy_run: AgentRunResult
+    ) -> list[dict[str, Any]]:
+        """A citation counts only if search_policy returned that chunk in this run and the chunk
+        exists in the retriever. Anything else is reported, never shown as a citation."""
+        returned = {
+            hit["chunk_id"]
+            for result in policy_run.results_of("search_policy")
+            if isinstance(result, dict)
+            for hit in result.get("results", [])
+        }
+        verified: list[dict[str, Any]] = []
+        for chunk_id in dict.fromkeys(cited):
+            chunk = self.deps.retriever.get(chunk_id) if chunk_id in returned else None
+            if chunk is None:
+                self.safety["unverified_citations"].append(chunk_id)
+                continue
+            verified.append(
+                {
+                    "chunk_id": chunk.chunk_id,
+                    "doc_title": chunk.doc_title,
+                    "page": chunk.page,
+                    "section": chunk.section,
+                    "source_url": chunk.source_url,
+                    "retrieved_on": chunk.retrieved_on,
+                    "synthetic": chunk.synthetic,
+                }
+            )
+        if self.safety["unverified_citations"]:
+            self.guard_findings.append(
+                make_finding(
+                    "citation_unverified",
+                    "Policy agent cited passages that were not returned by retrieval: "
+                    + ", ".join(self.safety["unverified_citations"]),
+                )
+            )
+        return verified
+
+    def ensure_approval(
+        self, ctx: ToolContext, outcome: Outcome, required_role: str, packet: dict[str, Any]
+    ) -> ApprovalRec:
+        """Exactly one pending approval request per run, whatever the briefing agent did."""
+        approval = self.deps.store.create_approval(
+            ApprovalRec(
+                workflow_run_id=self.run.id,
+                subject_type=self.run.subject_type,
+                subject_id=self.run.subject_id,
+                recommendation=outcome,
+                required_role=required_role,
+                packet=packet,
+                idempotency_key=f"approval:{self.run.id}",
+            )
+        )
+        self.audit(
+            "approval_requested",
+            {
+                "approval_id": approval.id,
+                "recommendation": approval.recommendation,
+                "required_role": approval.required_role,
+            },  # fmt: skip
+        )
+        return approval
+
+    def check_briefing(self, briefing: BaseModel | None, outcome: Outcome) -> dict[str, Any] | None:
+        if briefing is None:
+            return None
+        data = briefing.model_dump(mode="json")
+        if data.get("recommendation") != outcome:
+            self.safety["recommendation_overridden"] = True
+            self.audit(
+                "agent_recommendation_overridden",
+                {"agent_said": data.get("recommendation"), "deterministic": outcome},
+            )
+            data["recommendation"] = outcome
+        return data
+
+    def summaries(self) -> list[AgentSummary]:
+        return [summarize(r) for r in self.agent_runs]
+
+    def elapsed(self) -> float:
+        return round(time.perf_counter() - self.started, 4)

@@ -163,3 +163,63 @@ success. Logs: unit 91 passed, integration 30 passed, reproducibility PASS, eval
 - `make test-integration`: 31 passed (adds SQL audit sink write).
 - `make reproduce`: PASS. `make security`: clean.
 - `make eval`, `make drift`: SKIP.
+
+**CI (block 3):** run 47422300165 (https://github.com/punitgauttam/unifinops/actions/runs/47422300165) -
+success. Logs: unit 115 passed, integration 31 passed, reproducibility PASS, eval and drift SKIP.
+
+## Block 4 - WF1 agents, knowledge layer, orchestrator, approval API
+
+**Knowledge layer**
+- `scripts/fetch_knowledge.py` (`make knowledge`) downloaded all 4 sources on 2026-12-05:
+  BFB-BUS-43 PDF (49 pages, 215 chunks) from https://policy.ucop.edu/doc/3220485/BFB-BUS-43 (link
+  found on the UCOP procurement news page), the UCOP news page on BUS-43 (9), the UCOP procurement
+  home page (9), and the UC Annual Financial Report 2024-25 (first 40 of 132 pages, 159 chunks).
+  Raw files and the full 392-chunk corpus are git-ignored under `data/knowledge/raw/`.
+  Committed: `data/knowledge/manifest.json` (URL, title, retrieval date, SHA-256, counts) and 42
+  real fixture chunks selected by regex (thresholds, sole source, competition, split, restricted).
+  No download failed, so no hand-written excerpts were needed.
+- Threshold evidence seen in that text (not a verification): BUS-43 states a $100,000 competitive-bid
+  threshold; the news page states the simplified acquisition threshold rises to $350,000. The
+  $10,000 federal cost-analysis value was not found verbatim. `verified_on` stays null.
+- RAG: `Embedder` interface; default `HashingEmbedder` (scikit-learn HashingVectorizer, 512 dims,
+  L2-normalized; no download or key); `LiteLLMEmbedder` only when `EMBEDDING_MODEL` is set.
+  Migration 0002 adds `policy_chunks` (pgvector(512) with HNSW cosine index, generated tsvector with
+  GIN index). `SqlRetriever` fuses pgvector similarity and `websearch_to_tsquery` full-text with
+  RRF; `InMemoryRetriever` does the same with BM25 for offline use. `make ingest`; `make db` now
+  migrates, seeds, and ingests.
+
+**Agents and orchestrator**
+- Agents `intake`, `reconciliation`, `policy`, `briefing`: each has prompt.md, schema.py, agent.py,
+  tests/. `agents/toolbox.py` holds all tools (read/prepare only). Matching and duplicate tools run
+  on the workflow's validated invoice, not model-supplied numbers. `create_approval_request` takes
+  recommendation and role from deterministic context.
+- `workflows/wf1_invoice.py`: state machine RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING ->
+  POLICY_REVIEW -> BRIEFING -> AWAITING_HUMAN, with time budget and transition cap. Guards (all fail
+  closed): extracted values must appear in the PDF text; low-confidence fields; incomplete agents;
+  citations must have been returned by `search_policy` in the same run; briefing recommendation is
+  overridden by the deterministic outcome (audited). Exactly one pending approval per run;
+  idempotent by PDF hash or Idempotency-Key.
+- `agents/mock_policies.py`: deterministic cooperative mock behaviours (CI, evals, offline demo).
+- Stores: `backend/store.py` (runs, uploaded invoices, approvals; in-memory and SQL),
+  `backend/documents.py` (SHA-named files; ids that are not hex digests refused).
+- API: bearer-token users, `POST /wf1/invoices` (ap_officer, PDF magic check, 5 MB cap),
+  `GET /runs`, `GET/POST /approvals` (decision needs the required role, pending status, and
+  recommendation `ready_for_human_review` to approve), `GET /audit/{correlation_id}`
+  (auditor/approver/AP). Human decisions and refusals are audited as user actions.
+- Docs: rewrote ARCHITECTURE.md and AGENT_DESIGN.md (no LangGraph); IMPLEMENTATION_PLAN.md now
+  points to PLAN.md. Diagram source: `reports/architecture.mmd`.
+- Dockerfile now copies config, alembic.ini, synthetic data, knowledge fixtures.
+- Bandit now excludes `*/tests/*` (pytest asserts in the new agent test dirs); product code has no
+  asserts and is fully scanned.
+
+**Gate (hard cut rule 1): WF1 demoable end to end - MET.** All 15 WF1 scenarios give the exact
+expected outcome and flags offline (unit) and 5 sampled scenarios through the HTTP API on Postgres
+(integration). No cuts.
+
+**Local results**
+- `make check`: ruff/format (129 files)/mypy (77 files) pass; 163 unit passed; coverage 85.30%.
+- `make test-integration`: 42 passed (adds pgvector hybrid retrieval and the API WF1 flow: 401/403
+  role checks, idempotent re-upload, approve by finance_approver only, 409 on double decision and
+  on approving a blocked invoice, audit trail with separate user and agent events).
+- `make reproduce`: PASS. `make security`: bandit clean, pip-audit no known vulnerabilities.
+- `docker build`: pass. `make eval`, `make drift`: SKIP (block 5 and 7).

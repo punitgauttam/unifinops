@@ -9,9 +9,11 @@ import datetime as dt
 from decimal import Decimal
 from typing import Any
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger,
     Boolean,
+    Computed,
     Date,
     DateTime,
     ForeignKey,
@@ -23,7 +25,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 MONEY = Numeric(14, 2)
@@ -278,3 +280,37 @@ class AuditEvent(Base):
     prompt_sha256: Mapped[str | None] = mapped_column(String(64))
     config_sha256: Mapped[str | None] = mapped_column(String(64))
     synthetic: Mapped[bool] = _synthetic()
+
+
+EMBEDDING_DIM = 512
+
+
+class PolicyChunkRow(Base):
+    """Public reference text (or a labelled synthetic test fixture) with provenance."""
+
+    __tablename__ = "policy_chunks"
+    __table_args__ = (
+        Index("ix_policy_chunks_tsv", "tsv", postgresql_using="gin"),
+        Index(
+            "ix_policy_chunks_embedding",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
+
+    chunk_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    doc_id: Mapped[str] = mapped_column(String(60), index=True)
+    doc_title: Mapped[str] = mapped_column(String(200))
+    source_url: Mapped[str] = mapped_column(String(300))
+    page: Mapped[int | None] = mapped_column(Integer)
+    section: Mapped[str | None] = mapped_column(String(200))
+    retrieved_on: Mapped[dt.date] = mapped_column(Date)
+    text: Mapped[str] = mapped_column(Text)
+    content_sha256: Mapped[str] = mapped_column(String(64))
+    embedder: Mapped[str] = mapped_column(String(80))
+    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIM))
+    tsv: Mapped[str] = mapped_column(
+        TSVECTOR, Computed("to_tsvector('english', text)", persisted=True)
+    )
+    synthetic: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)

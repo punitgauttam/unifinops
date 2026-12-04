@@ -1,0 +1,25 @@
+%% UniFinOps architecture (Mermaid source). Render with any Mermaid viewer for the poster.
+flowchart LR
+  user([Authenticated user<br/>role-checked at API]) --> api[FastAPI<br/>thin routes]
+  api --> orch{{Deterministic orchestrator<br/>hand-written state machine}}
+  subgraph Agents[Six hand-written runtime agents]
+    intake[Intake/Extraction]
+    recon[Reconciliation]
+    policy[Policy/Compliance]
+    budget[Budget Analyst]
+    risk[Risk Review]
+    brief[Approval Briefing]
+  end
+  orch --> intake & recon & policy & budget & risk & brief
+  Agents --> loop[agents/base.py loop<br/>allowlist + budgets + schema validation]
+  loop --> registry[(Tool registry<br/>read/prepare only<br/>no approve/pay/bank tools)]
+  registry --> services[Deterministic finance services<br/>Decimal, validation, matching,<br/>budget, thresholds, split purchase]
+  registry --> rag[Hybrid RAG<br/>pgvector + full-text<br/>public UC documents]
+  registry --> ml[Anomaly model<br/>review signal only]
+  services --> db[(PostgreSQL<br/>source of truth<br/>SYNTHETIC records)]
+  rag --> db
+  orch --> outcome[Fail-closed outcome<br/>ready / needs info / blocked]
+  outcome --> approval[Pending approval request]
+  approval --> human([Human decision<br/>role + eligibility checked])
+  orch -. every event .-> audit[(Append-only audit_events<br/>model version, prompt and config hashes)]
+  human -. audited separately .-> audit

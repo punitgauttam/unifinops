@@ -75,7 +75,7 @@ untyped_calls_exclude = ["pymupdf"]
 exclude = ["^\\.venv/"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "agents"]
 addopts = "-ra --strict-markers"
 markers = [
   "integration: tests requiring external services such as PostgreSQL",
@@ -92,3 +92,7 @@ omit = ["*/__init__.py", "backend/db/migrations/*"]
 show_missing = true
 skip_covered = false
 fail_under = 60
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "mlflow.*", "pgvector.*", "scipy.*", "matplotlib.*", "streamlit.*"]
+ignore_missing_imports = true

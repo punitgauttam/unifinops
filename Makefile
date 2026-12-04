@@ -9,7 +9,7 @@ endif
 DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval drift reproduce security check up down api ui data db-migrate db-seed db
+.PHONY: install lint format typecheck test test-integration eval drift reproduce security check up down api ui data db-migrate db-seed db knowledge ingest
 
 install:
 	uv sync --all-groups
@@ -55,10 +55,16 @@ db-migrate:
 db-seed:
 	uv run python -m backend.db.seed
 
-db: db-migrate db-seed
+ingest:
+	uv run python -m rag.ingest
+
+knowledge:
+	uv run python scripts/fetch_knowledge.py
+
+db: db-migrate db-seed ingest
 
 security:
-	uv run bandit -q -r backend agents workflows rag ml
+	uv run bandit -q -r backend agents workflows rag ml -x '*/tests/*'
 	uv run pip-audit
 
 check: lint typecheck test
