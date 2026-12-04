@@ -97,3 +97,38 @@ scenarios and SYNTHETIC PDFs, dataset manifest, `make reproduce` over the full d
 - `make reproduce`: PASS, dataset_sha256 cc6c4aa0...fde3b in both runs and committed.
 - `make security`: bandit clean, pip-audit no known vulnerabilities.
 - `make eval`, `make drift`: still SKIP.
+
+**CI (block 1):** run 47419440500 (https://github.com/punitgauttam/unifinops/actions/runs/47419440500) -
+success. Logs: unit 12 passed, integration 8 passed, reproducibility PASS (Linux hash equals the
+hash committed from Windows), eval and drift SKIP.
+Note: `users.json` contains `synthetic-demo-token-*` values for the simulated users. These are
+deliberately public demo credentials for the local synthetic prototype, not secrets.
+
+## Block 2 - Finance services
+
+**Done (tests written first, then implementation)**
+- `backend/domain/`: frozen Pydantic records (vendor, fund, PO, GRN, invoice data, budget position,
+  requisition) and `Finding` with severity. Outcome rule fails closed: any blocking finding ->
+  `blocked`; any needs-information finding -> `needs_more_information`; unknown codes count as
+  needs-information; only `high_value` is informational.
+- `backend/services/`: policy_config (typed view of the YAML plus its SHA-256 for audit),
+  validation (required fields, currency, line/subtotal/total arithmetic, tax at configured rate),
+  duplicates (vendor plus normalized number), matching (three-way, price tolerance, quantity vs
+  ordered and received, unmatched lines, vendor mismatch), budget (available = budget - actual -
+  commitments, releasing the invoice's own open PO), fund restriction, thresholds (bid, federal
+  cost analysis, simplified acquisition for federal, high value), split purchase (same vendor,
+  30-day inclusive window), vendor status, and `checks.evaluate_invoice/evaluate_requisition`.
+- `backend/repository/`: `FinanceRepository` protocol, `JsonRepository` (committed dataset; used by
+  unit tests and evals), `SqlRepository` (PostgreSQL, runtime source of truth).
+- Config: added project-internal `bidding.min_competitive_quotes: 3`.
+- Corrected one of my own test expectations before implementation (release capped at recorded
+  commitments gives 400, not 370). Bandit B101 found `assert` used for narrowing in validation;
+  rewritten without asserts.
+
+**Local results**
+- `make check`: ruff pass, format pass (73 files), mypy pass (35 files), 91 unit passed (includes
+  one test per labelled scenario: 15 WF1 + 6 WF2, exact outcome and exact flags), coverage 87.59%.
+- `make test-integration`: 30 passed (adds SQL vs JSON parity for all 12 budget positions and all
+  21 WF1/WF2 scenario results).
+- `make reproduce`: PASS. `make security`: bandit clean, pip-audit no known vulnerabilities.
+- `make eval`, `make drift`: SKIP.

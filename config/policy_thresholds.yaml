@@ -30,6 +30,8 @@ matching:
   price_tolerance_pct: 2.0
   quantity_tolerance_units: 0
   tax_rounding_tolerance_usd: 0.01
+bidding:
+  min_competitive_quotes: 3
 split_purchase:
   window_days: 30
   same_vendor_required: true
