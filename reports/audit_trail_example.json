@@ -1,0 +1,437 @@
+{
+  "synthetic": true,
+  "notice": "SYNTHETIC data and mocked LLM. Captured through the API against the local PostgreSQL database. Approval here does not release any payment.",
+  "scenario": "S12",
+  "outcome": "ready_for_human_review",
+  "reused_existing_run": false,
+  "human_decision_http_status": 200,
+  "agents": [
+    {
+      "agent": "intake",
+      "status": "completed",
+      "tool_calls": 2,
+      "rejected_calls": 0
+    },
+    {
+      "agent": "reconciliation",
+      "status": "completed",
+      "tool_calls": 5,
+      "rejected_calls": 0
+    },
+    {
+      "agent": "policy",
+      "status": "completed",
+      "tool_calls": 3,
+      "rejected_calls": 0
+    },
+    {
+      "agent": "briefing",
+      "status": "completed",
+      "tool_calls": 1,
+      "rejected_calls": 0
+    }
+  ],
+  "event_count": 30,
+  "events": [
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "workflow_started",
+      "payload": {
+        "requested_by": "SYN-U-AP1",
+        "document_sha256": "3848afb8d3772a8b43087fc0938dfc5f90cd7d21a6eadd7a111c5299e801858b"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "EXTRACTING",
+        "from": "received"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "agent:intake",
+      "actor_type": "agent",
+      "action": "agent_started",
+      "payload": {
+        "max_iterations": 5,
+        "max_tool_calls": 4
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:intake",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "parse_pdf_text",
+        "arguments": {
+          "document_id": "3848afb8d3772a8b43087fc0938dfc5f90cd7d21a6eadd7a111c5299e801858b"
+        },
+        "result_sha256": "a4ea29c9239066b9089622791d2463d075fd3eb5d87e69cd0c021f48ccaa1fdf"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:intake",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "validate_invoice_schema",
+        "arguments": {
+          "tax": "22.40",
+          "lines": [
+            {
+              "amount": "280.00",
+              "line_no": 1,
+              "quantity": 25,
+              "unit_price": "11.20",
+              "description": "Glass microscope slides, box of 72"
+            }
+          ],
+          "po_id": "SYN-PO-S12",
+          "total": "302.40",
+          "currency": "USD",
+          "subtotal": "280.00",
+          "vendor_id": "SYN-V-011",
+          "invoice_date": "2026-03-26",
+          "invoice_number": "SSY-9014"
+        },
+        "result_sha256": "6e96a492bc9fa40d22212c5be0396a203f3dbd4916cf97ebe2f66b6d54fa4a9a"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:intake",
+      "actor_type": "agent",
+      "action": "agent_finished",
+      "payload": {
+        "status": "completed",
+        "iterations": 3,
+        "tool_calls": 2,
+        "output_retries": 0,
+        "rejected_calls": 0
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "CHECKING",
+        "from": "EXTRACTING"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "deterministic_checks",
+      "payload": {
+        "codes": [],
+        "outcome": "ready_for_human_review"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "RECONCILING",
+        "from": "CHECKING"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "agent:reconciliation",
+      "actor_type": "agent",
+      "action": "agent_started",
+      "payload": {
+        "max_iterations": 6,
+        "max_tool_calls": 8
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:reconciliation",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "get_vendor",
+        "arguments": {
+          "vendor_id": "SYN-V-011"
+        },
+        "result_sha256": "04e4b56217b93391e390dca9f7b26cada69fd39ee3b7a8ba88a3ebb2baeb2a61"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:reconciliation",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "get_po",
+        "arguments": {
+          "po_id": "SYN-PO-S12"
+        },
+        "result_sha256": "18fbf284aadc76883bb005c36748fbbdb615ce304ce7a59c5e2d21ffffdd5383"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:reconciliation",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "get_grn",
+        "arguments": {
+          "po_id": "SYN-PO-S12"
+        },
+        "result_sha256": "c9963828b7f7e871036d997931e4b0da32b56083f5feba49705a0634e00861ff"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:reconciliation",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "find_duplicates",
+        "arguments": {},
+        "result_sha256": "6e96a492bc9fa40d22212c5be0396a203f3dbd4916cf97ebe2f66b6d54fa4a9a"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:reconciliation",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "run_three_way_match",
+        "arguments": {},
+        "result_sha256": "6e96a492bc9fa40d22212c5be0396a203f3dbd4916cf97ebe2f66b6d54fa4a9a"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:reconciliation",
+      "actor_type": "agent",
+      "action": "agent_finished",
+      "payload": {
+        "status": "completed",
+        "iterations": 6,
+        "tool_calls": 5,
+        "output_retries": 0,
+        "rejected_calls": 0
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "POLICY_REVIEW",
+        "from": "RECONCILING"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "agent:policy",
+      "actor_type": "agent",
+      "action": "agent_started",
+      "payload": {
+        "max_iterations": 6,
+        "max_tool_calls": 8
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:policy",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "check_bid_threshold",
+        "arguments": {
+          "po_id": "SYN-PO-S12"
+        },
+        "result_sha256": "6e96a492bc9fa40d22212c5be0396a203f3dbd4916cf97ebe2f66b6d54fa4a9a"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:policy",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "check_fund_restriction",
+        "arguments": {
+          "po_id": "SYN-PO-S12"
+        },
+        "result_sha256": "6e96a492bc9fa40d22212c5be0396a203f3dbd4916cf97ebe2f66b6d54fa4a9a"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:policy",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "search_policy",
+        "arguments": {
+          "k": 3,
+          "query": "purchases of goods and services general policy"
+        },
+        "result_sha256": "5ac47fd64040f48475b8bdcd4ee8f81157d2477dccb0683e1b30f5bde8976eb3"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:policy",
+      "actor_type": "agent",
+      "action": "agent_finished",
+      "payload": {
+        "status": "completed",
+        "iterations": 4,
+        "tool_calls": 3,
+        "output_retries": 0,
+        "rejected_calls": 0
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "BRIEFING",
+        "from": "POLICY_REVIEW"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "agent:briefing",
+      "actor_type": "agent",
+      "action": "agent_started",
+      "payload": {
+        "max_iterations": 3,
+        "max_tool_calls": 2
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:briefing",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "create_approval_request",
+        "arguments": {
+          "summary": "Invoice matches its PO and goods receipt. Policy context gathered for 1 topic(s).",
+          "headline": "WF1 SYN-INV-U-3848afb8d3772a8b: ready for human review",
+          "key_points": [],
+          "next_steps": [
+            "Review the evidence and decide."
+          ],
+          "evidence_refs": []
+        },
+        "result_sha256": "0baf157fe8f6fb0e5525eee88de33c90d323e7cdb248ece47c10e4b8286222a3"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:briefing",
+      "actor_type": "agent",
+      "action": "agent_finished",
+      "payload": {
+        "status": "completed",
+        "iterations": 2,
+        "tool_calls": 1,
+        "output_retries": 0,
+        "rejected_calls": 0
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "approval_requested",
+      "payload": {
+        "approval_id": "56f00331-3d6e-4f9f-aa00-00c7fc1cfc17",
+        "required_role": "finance_approver",
+        "recommendation": "ready_for_human_review"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "AWAITING_HUMAN",
+        "from": "BRIEFING"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "workflow_completed",
+      "payload": {
+        "outcome": "ready_for_human_review",
+        "approval_id": "56f00331-3d6e-4f9f-aa00-00c7fc1cfc17"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "user:SYN-U-FA1",
+      "actor_type": "user",
+      "action": "human_decision",
+      "payload": {
+        "note": "Evidence reviewed (synthetic demo).",
+        "role": "finance_approver",
+        "decision": "approve",
+        "approval_id": "56f00331-3d6e-4f9f-aa00-00c7fc1cfc17",
+        "agent_recommendation": "ready_for_human_review"
+      },
+      "evidence_refs": [
+        "approval:56f00331-3d6e-4f9f-aa00-00c7fc1cfc17"
+      ],
+      "model_version": null
+    }
+  ]
+}

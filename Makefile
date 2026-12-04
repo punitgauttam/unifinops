@@ -9,7 +9,7 @@ endif
 DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval drift reproduce security check up down api ui data db-migrate db-seed db knowledge ingest
+.PHONY: install lint format typecheck test test-integration eval eval-baseline drift reproduce security check up down api ui data db-migrate db-seed db knowledge ingest
 
 install:
 	uv sync --all-groups
@@ -35,9 +35,12 @@ test-integration:
 	exit $$code
 
 eval:
-	@code=0; uv run pytest -q -m eval tests || code=$$?; \
-	if [ $$code -eq 5 ]; then echo "SKIP: no eval tests collected (pytest exit 5); eval harness not built yet"; exit 0; fi; \
-	exit $$code
+	uv run pytest -q -m eval tests/eval
+	uv run python -m workflows.eval_runner
+
+# Deliberate step: rewrite reports/eval_baseline.json and commit it on its own for review.
+eval-baseline:
+	uv run python -m workflows.eval_runner --write-baseline
 
 drift:
 	@if [ -f ml/drift.py ]; then uv run python -m ml.drift; \

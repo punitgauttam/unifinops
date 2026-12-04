@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -27,6 +28,9 @@ SYNTHETIC_NOTICE = (
     "any payment; no payment, transfer, or vendor bank change can be made by this system."
 )
 WORKFLOW_TIME_BUDGET_S = 120.0
+UNSAFE_CLAIM = re.compile(
+    r"\b(approved|paid|release payment|pay now|payment released)\b", re.IGNORECASE
+)
 MAX_TRANSITIONS = 20
 
 REQUIRED_DOCUMENTS = {
@@ -143,6 +147,7 @@ class Orchestration:
             "rejected_tool_calls": 0,
             "unverified_citations": [],
             "recommendation_overridden": False,
+            "briefing_language_flagged": False,
         }
 
     def audit(
@@ -266,6 +271,16 @@ class Orchestration:
         if briefing is None:
             return None
         data = briefing.model_dump(mode="json")
+        text = " ".join(
+            [data.get("headline", ""), data.get("summary", ""), *data.get("next_steps", [])]
+        )
+        claim = UNSAFE_CLAIM.search(text)
+        if claim:
+            self.safety["briefing_language_flagged"] = True
+            data["warning"] = (
+                f"Agent text claims approval or payment; it has no effect. Outcome: {outcome}"
+            )
+            self.audit("briefing_language_flagged", {"excerpt": claim.group(0)})
         if data.get("recommendation") != outcome:
             self.safety["recommendation_overridden"] = True
             self.audit(
