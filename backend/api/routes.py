@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Annotated, Any
 
-from fastapi import APIRouter, File, Header, HTTPException, Path, UploadFile
+from fastapi import APIRouter, File, Header, HTTPException, Path, Query, UploadFile
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -73,6 +73,23 @@ def fund_scan(
     """On-demand WF3 scan (the scheduled job runs the same code). Advisory only."""
     require_role(user, "fund_owner", "finance_approver")
     return run_wf3(workflow_deps(session), user.id, idempotency_key=idempotency_key)
+
+
+@router.get("/runs", tags=["workflows"])
+def list_runs(
+    session: SessionDep,
+    user: UserDep,
+    workflow: Annotated[str | None, Query(pattern=r"^WF[123]$")] = None,
+    subject_type: Annotated[str | None, Query(max_length=24)] = None,
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> list[dict[str, Any]]:
+    """Recent runs, newest first (summaries; full results via /runs/{id})."""
+    return [
+        {"id": r.id, "workflow": r.workflow, "subject_type": r.subject_type,
+         "subject_id": r.subject_id, "state": r.state, "outcome": r.outcome,
+         "correlation_id": r.correlation_id}
+        for r in SqlStore(session).list_runs(workflow, subject_type, limit)
+    ]  # fmt: skip
 
 
 @router.get("/runs/{run_id}", tags=["workflows"])

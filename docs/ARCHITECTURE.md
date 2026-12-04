@@ -80,6 +80,17 @@ Outcome rule: any blocking finding gives `blocked`; else any needs-information f
 - `make drift` (`ml/drift.py`): PSI per feature on a control batch (must not alert) and a shifted
   batch with new vendors and inflated amounts (must alert); `reports/drift.md`.
 
+## Dashboard and deployment
+
+- `frontend/streamlit_app.py` (Streamlit only): work queue with evidence (findings, checklist,
+  verified citations, budget, anomaly review signal, fund briefs), role-gated approve/reject that
+  calls the API (buttons are disabled for non-deciders; the API enforces regardless), workflow
+  launchers, the latest fund-risk scan, and the audit trail. Every screen carries the SYNTHETIC
+  banner. `frontend/api_client.py` is a thin HTTP client; the UI holds no finance logic.
+- `make stack`: PostgreSQL plus the API container (`scripts/docker_entrypoint.sh` migrates and, with
+  `SEED_ON_START=true`, loads the SYNTHETIC dataset and fixture chunks; runs as a non-root user).
+  `make ui` runs the dashboard locally against it.
+
 ## Human decision
 
 `POST /approvals/{id}/decision` requires the request's role, a pending status, and for "approve" a

@@ -50,6 +50,8 @@ class ApprovalRec(BaseModel):
 class WorkflowStore(Protocol):
     def get_run_by_key(self, idempotency_key: str) -> RunRec | None: ...
     def get_run(self, run_id: str) -> RunRec | None: ...
+    def list_runs(self, workflow: str | None = None, subject_type: str | None = None,
+                  limit: int = 20) -> list[RunRec]: ...  # fmt: skip
     def save_run(self, run: RunRec) -> None: ...
     def save_uploaded_invoice(
         self, invoice_id: str, invoice: InvoiceData, pdf_sha256: str
@@ -74,6 +76,14 @@ class InMemoryStore:
 
     def get_run(self, run_id: str) -> RunRec | None:
         return self.runs.get(run_id)
+
+    def list_runs(
+        self, workflow: str | None = None, subject_type: str | None = None, limit: int = 20
+    ) -> list[RunRec]:
+        rows = [r for r in reversed(list(self.runs.values()))
+                if (workflow is None or r.workflow == workflow)
+                and (subject_type is None or r.subject_type == subject_type)]  # fmt: skip
+        return rows[:limit]
 
     def save_run(self, run: RunRec) -> None:
         self.runs[run.id] = run.model_copy(deep=True)
@@ -158,6 +168,16 @@ class SqlStore:
     def get_run(self, run_id: str) -> RunRec | None:
         row = self._s.get(m.WorkflowRun, run_id)
         return _run(row) if row else None
+
+    def list_runs(
+        self, workflow: str | None = None, subject_type: str | None = None, limit: int = 20
+    ) -> list[RunRec]:
+        query = select(m.WorkflowRun).order_by(m.WorkflowRun.created_at.desc()).limit(limit)
+        if workflow:
+            query = query.where(m.WorkflowRun.workflow == workflow)
+        if subject_type:
+            query = query.where(m.WorkflowRun.subject_type == subject_type)
+        return [_run(r) for r in self._s.scalars(query)]
 
     def save_run(self, run: RunRec) -> None:
         row = self._s.get(m.WorkflowRun, run.id)

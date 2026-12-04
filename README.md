@@ -56,11 +56,18 @@ Prerequisites: Git, Python 3.12, [uv](https://docs.astral.sh/uv/), Docker with C
 
 ```bash
 cp .env.example .env                      # no real credentials
-uv sync --all-groups                      # creates/updates uv.lock; commit uv.lock
-docker compose up -d postgres             # PostgreSQL + pgvector
-uv run --all-groups uvicorn backend.main:app --reload
-uv run --all-groups streamlit run frontend/streamlit_app.py   # second terminal
+uv sync --all-groups                      # installs from the committed uv.lock
+make up                                   # PostgreSQL + pgvector (Docker)
+make db                                   # migrate, load SYNTHETIC data, ingest policy chunks
+make api                                  # API on http://127.0.0.1:8000 (mocked LLM)
+make ui                                   # Streamlit dashboard, second terminal
 ```
+
+Or run PostgreSQL and the API in containers (`make stack`; the API container migrates and seeds
+the SYNTHETIC dataset on start) and then `make ui` locally. In the dashboard, pick a SYNTHETIC
+demo user in the sidebar: an `ap_officer` can upload a scenario invoice (WF1), a `dept_admin` can
+check a requisition (WF2), and a `fund_owner` can run the fund scan (WF3); decisions are made by
+the role the request names, and the API enforces that regardless of the UI.
 
 API docs at `http://127.0.0.1:8000/docs`. Development uses a mocked LLM; set a provider key in
 `.env` only for the opt-in live evaluation.
@@ -76,6 +83,11 @@ API docs at `http://127.0.0.1:8000/docs`. Development uses a mocked LLM; set a p
 | `make reproduce` | Generate the dataset twice and compare hashes |
 | `make security` | Bandit and pip-audit |
 | `make up` / `make down` | Start or stop local services |
+| `make db` | Migrate, seed the SYNTHETIC dataset, ingest policy chunks |
+| `make api` / `make ui` | Run the API / the Streamlit dashboard locally |
+| `make stack` | PostgreSQL + seeded API in containers |
+| `make wf3` | Scheduled fund scan (WF3) against the database |
+| `make train VERSION=...` | Train a new anomaly model version |
 
 ## Data policy
 

@@ -17,8 +17,12 @@ COPY alembic.ini ./
 COPY data/synthetic ./data/synthetic
 COPY data/knowledge/fixtures ./data/knowledge/fixtures
 COPY data/knowledge/manifest.json ./data/knowledge/manifest.json
+COPY scripts/docker_entrypoint.sh ./scripts/docker_entrypoint.sh
 
 RUN uv sync --frozen --no-dev --group ai --group ml
 
+RUN useradd --create-home --uid 10001 app && mkdir -p data/uploads && chown -R app /app
+USER app
+
 EXPOSE 8000
-CMD ["uv", "run", "--no-sync", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "scripts/docker_entrypoint.sh"]

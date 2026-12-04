@@ -453,3 +453,51 @@ success (all six jobs; the Linux runner reproduced the Windows-trained model met
 - The committed eval baseline still holds the block 5 numbers (WF1 only, 9 probes); the gate
   compares only what the baseline lists, and the eval test separately requires every labelled
   scenario of every workflow to be exact and every probe to pass.
+
+**CI**: run 47436710575 (block 8 commit), success (lint, typecheck, unit, integration, eval,
+drift, reproduce, security, docker build).
+
+**Next**: block 9, dashboard.
+
+## Block 9 - Streamlit dashboard and containerised API
+
+**Done**
+- `frontend/streamlit_app.py` (Streamlit only), backed by a thin HTTP client
+  (`frontend/api_client.py`, httpx); the UI holds no finance logic. Every screen shows the
+  SYNTHETIC banner at the top and bottom.
+  - Work queue: pending requests with the deterministic recommendation, findings, the
+    missing-documents checklist, verified citations, the anomaly review signal (labelled "not a
+    finding of fraud"), and fund briefs. Approve and Reject are disabled unless the selected demo
+    user has the required role (and is the assigned owner for WF3 briefs); the API enforces
+    this independently, and refusals (403/409) are shown verbatim.
+  - Start a workflow: WF1 upload of a scenario PDF, WF2 requisition check, WF3 fund scan.
+  - Fund risk: the latest WF3 scan, ranked, with owner briefs.
+  - Audit trail by correlation id.
+- API: `GET /runs` (workflow `^WF[123]$`, optional subject type, limit 1-50), backed by
+  `list_runs` on both stores.
+- Compose `api` service and `make stack`: `scripts/docker_entrypoint.sh` runs migrations and,
+  with `SEED_ON_START=true`, loads the SYNTHETIC dataset and fixture chunks. The image runs as a
+  non-root user (uid 10001), and the port binds to 127.0.0.1 only. `LLM_MODE=mock`.
+- README quick start fixed: it was missing the migrate/seed step (`make db`). Commands table
+  extended.
+
+**Commands and results**
+- `make check`: ruff, format, mypy (now including `frontend`) pass; 238 unit passed; coverage
+  83.26%.
+- `make test-integration`: 52 passed. Adds the dashboard against a live uvicorn server on
+  PostgreSQL via Streamlit AppTest: the queue shows the S04 request with its findings table; an
+  ap_officer sees the decision buttons disabled.
+- `make eval`: 6 passed, gate PASS (probes 11/11). `make drift`, `make reproduce`: PASS.
+  `make security`: no issues, no known vulnerabilities.
+- Manual container check: `make stack` returned health 200; the WF3 scan ranked F05, F03, F10,
+  F07 (10 agent runs); the WF1 S04 upload returned needs_more_information / price_mismatch, with
+  6 agents and 2 verified citations.
+
+**Limitations**
+- Demo identities are SYNTHETIC seed users with static bearer tokens selected in the sidebar.
+  This is not real authentication.
+- Dashboard screenshots for the poster are a manual step: there is no headless-browser
+  dependency in the project, and AppTest checks the rendered elements rather than the pixels.
+- The dashboard runs locally (`make ui`); only PostgreSQL and the API are containerised.
+
+**Next**: block 10, quality gates, freeze, and fresh-clone verification.

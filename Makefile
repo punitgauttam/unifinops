@@ -9,7 +9,7 @@ endif
 DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up down api ui wf3 data db-migrate db-seed db knowledge ingest
+.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up stack down api ui wf3 data db-migrate db-seed db knowledge ingest
 
 install:
 	uv sync --all-groups
@@ -23,7 +23,7 @@ format:
 	uv run ruff format .
 
 typecheck:
-	uv run mypy backend agents workflows rag ml
+	uv run mypy backend agents workflows rag ml frontend
 
 test:
 	uv run pytest -q -m "not integration and not live_llm and not eval" --cov --cov-report=term-missing --cov-report=xml
@@ -82,6 +82,10 @@ check: lint typecheck test
 
 up:
 	docker compose up -d postgres
+
+# Full stack in containers: PostgreSQL + API (seeded with SYNTHETIC data). The UI runs locally.
+stack:
+	docker compose up -d --build postgres api
 
 down:
 	docker compose down
