@@ -45,3 +45,11 @@ not used).
 - `docs/ARCHITECTURE.md`, `docs/AGENT_DESIGN.md`, `docs/IMPLEMENTATION_PLAN.md` still describe a
   LangGraph design. They will be rewritten in block 4 to match CLAUDE.md (hand-written state machine).
 - eval and drift are placeholders that report SKIP; they are not passing checks yet.
+
+**CI:** run 47414574479 (https://github.com/punitgauttam/unifinops/actions/runs/47414574479) - success.
+Jobs green: quality, integration, agent-evals, reproducibility, security, docker. The agent-evals job
+logged `SKIP` for both eval and drift (verified in the log), so it is not yet a real gate.
+Annotation: actions/checkout@v4 and setup-uv@v5 target deprecated Node 20 (warning only).
+
+**Next:** block 1 - SQLAlchemy models + Alembic migration, seeded generator with ~15 labelled
+scenarios and SYNTHETIC PDFs, dataset manifest, `make reproduce` over the full dataset.
