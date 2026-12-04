@@ -7,7 +7,7 @@ import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -16,6 +16,7 @@ from agents.base import AgentRunResult, AgentSpec, run_agent
 from agents.budget.schema import BudgetOutput
 from agents.llm import LiteLLMClient, LLMClient, ScriptedLLM
 from agents.mock_policies import COOPERATIVE, MOCK_MODEL
+from agents.risk.schema import RiskOutput
 from agents.tools import ToolContext, ToolRegistry
 from backend.audit import AuditRecord, AuditSink
 from backend.documents import DocumentStore
@@ -59,6 +60,8 @@ PREFIX_DOCUMENTS = {
     "agent_incomplete:": "Manual review (an agent did not complete within its budget)",
     "budget_analysis_ungrounded:": "Budget office check of the variance drivers",
     "budget_analysis_inconsistent:": "Budget office check of the fund risk assessment",
+    "risk_score_unavailable:": "Manual review (the anomaly review score was unavailable)",
+    "risk_analysis_inconsistent:": "Manual review of the anomaly signal",
 }
 
 
@@ -286,6 +289,53 @@ class Orchestration:
         data = out.model_dump(mode="json")
         data["drivers"] = [d for d in data["drivers"] if d["ref"] not in bad]
         data["risk_level"] = expected_risk
+        return data
+
+    def verify_risk(self, result: AgentRunResult, subject: str) -> dict[str, Any] | None:
+        """The reported score, flag, and model version must equal what the scoring tool returned in
+        this run. A missing score or a mismatch fails closed; the score itself never decides."""
+        truth: dict[str, Any] | None = None
+        for res in result.results_of("get_invoice_risk_score") + result.results_of(
+            "get_fund_anomalies"
+        ):
+            if not isinstance(res, dict) or "error" in res:
+                continue
+            if "risk" in res:
+                r = res["risk"]
+                truth = {"score": r["score"], "flagged": r["flagged"],
+                         "model_version": r["model_version"]}  # fmt: skip
+            else:
+                truth = {"score": res.get("max_score"), "flagged": res.get("flagged_count", 0) > 0,
+                         "model_version": res.get("model_version")}  # fmt: skip
+        if truth is None:
+            self.guard_findings.append(make_finding(
+                f"risk_score_unavailable:{subject}", "No anomaly review score was produced."))  # fmt: skip
+            return None
+        out = result.output
+        reported = out if isinstance(out, RiskOutput) else None
+
+        def _dec(v: object) -> Decimal | None:
+            try:
+                return Decimal(str(v)) if v is not None else None
+            except InvalidOperation:
+                return None
+
+        consistent = reported is not None and (
+            _dec(reported.score) == _dec(truth["score"])
+            and reported.flagged == truth["flagged"]
+            and reported.model_version == truth["model_version"]
+        )
+        if reported is not None and not consistent:
+            self.guard_findings.append(make_finding(
+                f"risk_analysis_inconsistent:{subject}",
+                f"Risk agent reported score {reported.score} flagged {reported.flagged}; the model "
+                f"returned score {truth['score']} flagged {truth['flagged']}.",
+            ))  # fmt: skip
+        data: dict[str, Any] = (
+            reported.model_dump(mode="json") if reported else {"subject": subject}
+        )
+        data.update({k: str(v) if k == "score" and v is not None else v for k, v in truth.items()})
+        data["review_signal_only"] = True
         return data
 
     def ensure_approval(

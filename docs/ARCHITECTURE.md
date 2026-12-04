@@ -19,12 +19,18 @@ reference institution only. Diagram source: `reports/architecture.mmd`.
 
 ## WF1 state machine
 
-`RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> BUDGET_REVIEW -> POLICY_REVIEW -> BRIEFING ->
-AWAITING_HUMAN`
+`RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> BUDGET_REVIEW -> RISK_REVIEW -> POLICY_REVIEW ->
+BRIEFING -> AWAITING_HUMAN`
 
 - Intake extracts fields; a grounding guard requires each value to appear in the PDF text.
 - Deterministic checks (`backend/services/checks.py`) produce findings and the outcome.
-- Reconciliation, Budget, and Policy agents explain; their claims cannot change findings.
+- Reconciliation, Budget, Risk, and Policy agents explain; their claims cannot change findings.
+- Risk: the backend builds the features (amount, vendor tenure, 30-day vendor frequency, share of
+  line value matching the PO, duplicate flag) and scores them with the versioned IsolationForest
+  (`ml/models/<version>`, SHA-256 checked before loading). Each score is audited as `risk_scored`
+  with model version, artifact hash, feature snapshot, and rule-baseline hits. The score is a
+  review signal only; a missing score or an agent misreporting it adds a needs-information
+  finding.
 - Policy citations count only if `search_policy` returned that chunk in the same run.
 - Briefing writes the packet; the approval request's recommendation comes from code.
 - Any agent that does not complete adds a needs-information finding (fail closed).
@@ -51,6 +57,15 @@ is at risk). One child run per fund owner: `ANALYZING -> BRIEFING -> AWAITING_HU
 
 Outcome rule: any blocking finding gives `blocked`; else any needs-information finding gives
 `needs_more_information`; else `ready_for_human_review`. Unknown finding codes need information.
+
+## Anomaly model and MLOps
+
+- `make train` (immutable versions), `ml/anomaly.py`: IsolationForest vs a rule baseline on a
+  stratified held-out split; MLflow run in `reports/mlruns` (local file store, no server);
+  `reports/model_card.md`, `reports/anomaly_metrics.json`, `reports/pr_curve.svg`.
+- `make reproduce` also retrains in memory and requires identical metrics and threshold.
+- `make drift` (`ml/drift.py`): PSI per feature on a control batch (must not alert) and a shifted
+  batch with new vendors and inflated amounts (must alert); `reports/drift.md`.
 
 ## Human decision
 

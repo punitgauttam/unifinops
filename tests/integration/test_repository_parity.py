@@ -83,3 +83,16 @@ def test_fund_scan_matches(seeded: Engine) -> None:
         assert scan_funds(sql_repo, cfg, sql_repo.as_of()) == scan_funds(
             json_repo, cfg, json_repo.as_of()
         )
+
+
+def test_invoice_data_and_vendor_tenure_match(seeded: Engine) -> None:
+    json_repo = JsonRepository(DATA)
+    invoices = json.loads((DATA / "invoices.json").read_text("utf-8"))
+    vendors = json.loads((DATA / "vendors.json").read_text("utf-8"))
+    with Session(seeded) as session:
+        sql_repo = SqlRepository(session)
+        for inv in invoices:
+            assert sql_repo.get_invoice_data(inv["id"]) == json_repo.get_invoice_data(inv["id"])
+        for v in vendors:
+            got = sql_repo.get_vendor(v["id"])
+            assert got == json_repo.get_vendor(v["id"]) and got and got.onboarded_on

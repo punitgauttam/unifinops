@@ -33,3 +33,6 @@ if [[ "$FIRST" != "$COMMITTED" ]]; then
   exit 1
 fi
 echo "PASS: identical dataset hashes across runs and with the committed manifest."
+
+# The anomaly model: retraining from the committed data must reproduce its stored metrics.
+uv run python -m ml.anomaly verify

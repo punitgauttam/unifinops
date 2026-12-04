@@ -33,6 +33,8 @@ class PolicyConfig(BaseModel):
     split_same_vendor_required: bool
     high_value_human_review_usd: Decimal
     at_risk_projected_overrun_pct: Decimal
+    anomaly_min_po_match_ratio: Decimal
+    anomaly_max_invoices_last_30d: int
     watch_projected_utilization_pct: Decimal
     max_iterations_default: int
     max_tool_calls_default: int
@@ -68,6 +70,8 @@ def _load(path: Path) -> PolicyConfig:
         watch_projected_utilization_pct=_dec(
             raw["fund_monitoring"]["watch_projected_utilization_pct"]
         ),
+        anomaly_min_po_match_ratio=_dec(raw["anomaly_rules"]["min_po_match_ratio"]),
+        anomaly_max_invoices_last_30d=raw["anomaly_rules"]["max_invoices_last_30d"],
         max_iterations_default=raw["agents"]["max_iterations_default"],
         max_tool_calls_default=raw["agents"]["max_tool_calls_default"],
         thresholds_source={

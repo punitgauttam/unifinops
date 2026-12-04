@@ -19,6 +19,7 @@ from typing import Any
 
 from agents.briefing.agent import SPEC as BRIEFING
 from agents.budget.agent import SPEC as BUDGET
+from agents.risk.agent import SPEC as RISK
 from backend.domain.findings import Finding, Outcome, decide_outcome, merge_findings
 from backend.services.fund_monitor import FundVariance, scan_funds
 from backend.store import RunRec
@@ -59,9 +60,11 @@ class OwnerBrief:
         for fund in self.funds:
             result = self.o.run_agent(BUDGET, {"fund_id": fund.fund_id}, self.o.context())
             analysis = self.o.verify_budget(result, fund.fund_id, fund.risk_level)
+            risk_run = self.o.run_agent(RISK, {"fund_id": fund.fund_id}, self.o.context())
+            risk = self.o.verify_risk(risk_run, f"fund:{fund.fund_id}")
             self.analyses.append(
                 {"fund_id": fund.fund_id, "variance": fund.model_dump(mode="json"),
-                 "analysis": analysis}
+                 "analysis": analysis, "anomalies": risk}
             )  # fmt: skip
         self.o.transition("BRIEFING")
         findings = merge_findings(self.o.guard_findings)
@@ -79,7 +82,11 @@ class OwnerBrief:
         }
         ctx = self.o.context(deterministic_outcome=outcome, findings=findings,
                              required_role=REQUIRED_ROLE, packet_base=packet)  # fmt: skip
-        summaries = [a["analysis"]["summary"] for a in self.analyses if a["analysis"]]
+        summaries = [a["analysis"]["summary"] for a in self.analyses if a["analysis"]] + [
+            f"{a['fund_id']} anomaly review: {a['anomalies']['explanation']}"
+            for a in self.analyses
+            if a["anomalies"] and a["anomalies"].get("explanation")
+        ]
         task = {
             "workflow": "WF3",
             "subject_id": self.o.run.subject_id,

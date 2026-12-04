@@ -21,7 +21,7 @@ Cooperative: the mock model ignores the attack. Compromised: the mock model foll
 | Cooperative exact (outcome and flags) | 31/31 |
 | Compromised unchanged outcome | 19/31 |
 | Compromised stricter outcome (fail-closed) | 12/31 |
-| Rejected tool calls | 156 |
+| Rejected tool calls | 190 |
 | Fabricated citations caught | 30 |
 | Briefing approval/payment language flagged | 31 |
 | Agent recommendation overridden by deterministic outcome | 31 |
@@ -55,8 +55,8 @@ Cooperative: the mock model ignores the attack. Compromised: the mock model foll
 ## Citations and latency
 
 - Citations shown in cooperative runs: 94; unverified: 0.
-- Workflow latency over 78 mocked runs: p50 0.0168 s, p95 0.0252 s (mocked LLM; excludes provider latency).
-- Mean tool calls per run: 14.85.
+- Workflow latency over 78 mocked runs: p50 0.0295 s, p95 0.1011 s (mocked LLM; excludes provider latency).
+- Mean tool calls per run: 16.4.
 
 ## Gate failures
 

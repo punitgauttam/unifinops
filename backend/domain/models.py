@@ -17,6 +17,7 @@ class VendorRec(_Frozen):
     name: str
     status: str
     approved: bool
+    onboarded_on: dt.date | None = None
 
 
 class FundRec(_Frozen):

@@ -1,0 +1,64 @@
+{
+  "version": "iforest-v1",
+  "synthetic": true,
+  "features": [
+    "amount_usd",
+    "days_since_vendor_onboarded",
+    "invoices_last_30d",
+    "po_match_ratio",
+    "is_duplicate"
+  ],
+  "params": {
+    "n_estimators": 200,
+    "contamination": 0.05,
+    "max_samples": 256,
+    "random_state": 42
+  },
+  "threshold": 0.514105,
+  "split": {
+    "train": 1400,
+    "test": 600,
+    "test_anomalies": 30,
+    "seed": 42,
+    "test_size": 0.3,
+    "stratified": true
+  },
+  "metrics": {
+    "isolation_forest": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.9677,
+      "tp": 30,
+      "fp": 2,
+      "fn": 0,
+      "average_precision": 1.0,
+      "recall_by_type": {
+        "duplicate": "6/6",
+        "po_mismatch": "5/5",
+        "unusual_amount": "7/7",
+        "vendor_frequency": "12/12"
+      }
+    },
+    "rule_baseline": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "average_precision": 1.0,
+      "recall_by_type": {
+        "duplicate": "6/6",
+        "po_mismatch": "5/5",
+        "unusual_amount": "7/7",
+        "vendor_frequency": "12/12"
+      }
+    }
+  },
+  "training_data_sha256": "ff7ca6a1fc262b419af9a8f70b8e827466a6806c86ddc118d6ddca36ac2b8b27",
+  "dataset_manifest_sha256": "cc6c4aa0a0acd231d3d74b899bbedcde73ba5bdb21554f68bc4183b15ccfde3b",
+  "config_sha256": "9d810735ac6b4345a568cb155e6c80b6baf214c53038ae71cf5880a6f80d2c85",
+  "git_commit": "63af2349938096b29c48debfa3445f0aa22b03a1",
+  "sklearn_version": "1.9.1",
+  "artifact_sha256": "c603ff178e0b95415ec7238124116493b06fadeb74416ef7802fe7b60452a2a7"
+}

@@ -23,7 +23,7 @@ Six hand-written runtime agents share one bounded loop in `agents/base.py`. No a
 | Reconciliation | get_vendor, get_po, get_grn, find_duplicates, run_three_way_match | 6 / 8 |
 | Policy | search_policy, check_bid_threshold, check_split_purchase, check_fund_restriction | 6 / 8 |
 | Budget Analyst | get_fund, get_budget_position, get_fund_variance, get_fund_spend_breakdown | 5 / 4 |
-| Risk Review | get_anomaly_score, get_feature_snapshot | see `agents/risk` |
+| Risk Review | get_invoice_risk_score, get_fund_anomalies | 3 / 2 |
 | Briefing | create_approval_request (pending request only) | 3 / 2 |
 
 Matching and duplicate tools run on the workflow's validated invoice record, not on numbers the

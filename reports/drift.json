@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "method": "PSI, 10 training-decile bins, alert above 0.2",
+  "shift": {
+    "new_vendor_share": 0.6,
+    "amount_factor": "1.8"
+  },
+  "results": [
+    {
+      "batch": "control",
+      "rows": 600,
+      "psi": {
+        "amount_usd": 0.015,
+        "days_since_vendor_onboarded": 0.0169,
+        "invoices_last_30d": 0.0136,
+        "po_match_ratio": 0.0049,
+        "is_duplicate": 0.001
+      },
+      "alert": false,
+      "drifted_features": []
+    },
+    {
+      "batch": "shifted",
+      "rows": 600,
+      "psi": {
+        "amount_usd": 0.8155,
+        "days_since_vendor_onboarded": 1.4999,
+        "invoices_last_30d": 0.0076,
+        "po_match_ratio": 0.0454,
+        "is_duplicate": 0.0003
+      },
+      "alert": true,
+      "drifted_features": [
+        "amount_usd",
+        "days_since_vendor_onboarded"
+      ]
+    }
+  ],
+  "detector_ok": true
+}

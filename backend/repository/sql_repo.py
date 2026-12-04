@@ -15,6 +15,8 @@ from backend.domain.models import (
     BudgetPosition,
     FundRec,
     GrnRec,
+    InvoiceData,
+    InvoiceLineData,
     InvoiceRec,
     LedgerEntryRec,
     PoLineRec,
@@ -70,7 +72,8 @@ class SqlRepository:
         v = self._s.get(m.Vendor, vendor_id)
         if v is None:
             return None
-        return VendorRec(id=v.id, name=v.name, status=v.status, approved=v.approved)
+        return VendorRec(id=v.id, name=v.name, status=v.status, approved=v.approved,
+                         onboarded_on=v.onboarded_on)  # fmt: skip
 
     def get_fund(self, fund_id: str) -> FundRec | None:
         f = self._s.get(m.Fund, fund_id)
@@ -133,6 +136,26 @@ class SqlRepository:
             )
             for i in rows
         ]
+
+    def get_invoice_data(self, invoice_id: str) -> InvoiceData | None:
+        i = self._s.get(m.Invoice, invoice_id)
+        if i is None:
+            return None
+        return InvoiceData(
+            vendor_id=i.vendor_id,
+            invoice_number=i.invoice_number,
+            invoice_date=i.invoice_date,
+            po_id=i.po_id,
+            currency=i.currency,
+            subtotal=i.subtotal,
+            tax=i.tax,
+            total=i.total,
+            lines=[
+                InvoiceLineData(line_no=ln.line_no, description=ln.description,
+                                quantity=ln.quantity, unit_price=ln.unit_price, amount=ln.amount)
+                for ln in i.lines
+            ],
+        )  # fmt: skip
 
     def get_budget_position(self, fund_id: str) -> BudgetPosition | None:
         b = self._s.scalar(select(m.Budget).where(m.Budget.fund_id == fund_id))

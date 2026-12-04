@@ -8,6 +8,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from agents.tools import Tool, ToolContext, ToolRegistry
+from backend.audit import AuditRecord
 from backend.documents import pdf_text
 from backend.domain.models import InvoiceData
 from backend.services.budget import available_balance, check_fund_restriction
@@ -15,10 +16,12 @@ from backend.services.duplicates import find_duplicates
 from backend.services.fund_monitor import compute_variance, fund_breakdown
 from backend.services.matching import three_way_match
 from backend.services.money import cents
+from backend.services.risk_features import invoice_features
 from backend.services.split_purchase import check_split_purchase
 from backend.services.thresholds import check_po_bid, check_requisition_thresholds
 from backend.services.validation import validate_invoice
 from backend.store import ApprovalRec
+from ml.scoring import DISCLAIMER, RiskScore, get_model
 
 
 class NoArgs(BaseModel):
@@ -219,6 +222,93 @@ def get_fund_spend_breakdown(ctx: ToolContext, args: FundArgs) -> dict[str, Any]
     return {"breakdown": breakdown.model_dump(mode="json") if breakdown else None}
 
 
+# ---- risk --------------------------------------------------------------------------------------
+
+TOP_ANOMALIES = 5
+
+
+def _audit_risk(ctx: ToolContext, tool: str, scores: list[tuple[str, RiskScore]]) -> None:
+    """Lineage: model version, artifact hash, and the exact feature snapshot behind each score."""
+    if not scores:
+        return
+    ctx.audit.record(
+        AuditRecord(
+            correlation_id=ctx.correlation_id,
+            actor=f"tool:{tool}",
+            actor_type="system",
+            action="risk_scored",
+            subject_type=ctx.subject_type,
+            subject_id=ctx.subject_id,
+            payload={
+                "model_version": scores[0][1].model_version,
+                "model_sha256": scores[0][1].model_sha256,
+                "threshold": str(scores[0][1].threshold),
+                "scores": [
+                    {
+                        "subject": subject,
+                        "score": str(s.score),
+                        "flagged": s.flagged,
+                        "rule_hits": s.rule_hits,
+                        "features": s.features.model_dump(mode="json"),
+                    }
+                    for subject, s in scores
+                ],
+            },  # fmt: skip
+            evidence_refs=[subject for subject, _ in scores],
+            model_version=scores[0][1].model_version,
+            config_sha256=ctx.cfg.sha256,
+        )
+    )
+
+
+def get_invoice_risk_score(ctx: ToolContext, args: NoArgs) -> dict[str, Any]:
+    """Anomaly score for the workflow's validated invoice (features computed by the backend)."""
+    if ctx.invoice is None:
+        return {"error": "no invoice record"}
+    features = invoice_features(ctx.invoice, ctx.repo, ctx.cfg, self_id=ctx.subject_id)
+    score = get_model().score(features, ctx.cfg)
+    _audit_risk(ctx, "get_invoice_risk_score", [(f"invoice:{ctx.subject_id}", score)])
+    return {"risk": score.model_dump(mode="json")}
+
+
+def get_fund_anomalies(ctx: ToolContext, args: FundArgs) -> dict[str, Any]:
+    """Scores every invoice posted to the fund this fiscal year; returns the highest scores."""
+    position = ctx.repo.get_budget_position(args.fund_id)
+    if position is None:
+        return {"error": "fund has no budget position"}
+    model = get_model()
+    invoice_ids = sorted({e.source_ref for e in ctx.repo.list_ledger_entries(
+        args.fund_id, position.fy_start, position.fy_end) if e.source_ref})  # fmt: skip
+    scored: list[tuple[str, RiskScore]] = []
+    for invoice_id in invoice_ids:
+        data = ctx.repo.get_invoice_data(invoice_id)
+        if data is None:
+            continue
+        features = invoice_features(data, ctx.repo, ctx.cfg, self_id=invoice_id)
+        scored.append((f"invoice:{invoice_id}", model.score(features, ctx.cfg)))
+    _audit_risk(ctx, "get_fund_anomalies", scored)
+    top = sorted(scored, key=lambda t: (-t[1].score, t[0]))[:TOP_ANOMALIES]
+    return {
+        "fund_id": args.fund_id,
+        "model_version": model.version,
+        "threshold": str(model.threshold),
+        "invoices_scored": len(scored),
+        "flagged_count": sum(1 for _, s in scored if s.flagged),
+        "max_score": str(top[0][1].score) if top else None,
+        "top": [
+            {
+                "subject": subject,
+                "score": str(s.score),
+                "flagged": s.flagged,
+                "rule_hits": s.rule_hits,
+                "amount_usd": str(s.features.amount_usd),
+            }
+            for subject, s in top
+        ],  # fmt: skip
+        "disclaimer": DISCLAIMER,
+    }
+
+
 # ---- briefing ----------------------------------------------------------------------------------
 
 
@@ -265,6 +355,8 @@ ALL_TOOLS = [
     Tool("get_budget_position", "Read a fund's budget, actuals, commitments, and available balance.", FundArgs, get_budget_position),
     Tool("get_fund_variance", "Deterministic burn rate, year-end projection, and variance for a fund.", FundArgs, get_fund_variance),
     Tool("get_fund_spend_breakdown", "Ledger spend by category and month, largest entries, open commitments.", FundArgs, get_fund_spend_breakdown),
+    Tool("get_invoice_risk_score", "Anomaly review score for the workflow's invoice (model + rule baseline).", NoArgs, get_invoice_risk_score),
+    Tool("get_fund_anomalies", "Anomaly review scores for invoices posted to a fund this fiscal year.", FundArgs, get_fund_anomalies),
     Tool("create_approval_request", "Create a PENDING approval request for a human (does not approve).", ApprovalRequestArgs, create_approval_request, creates_state=True),
 ]  # fmt: skip
 

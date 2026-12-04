@@ -283,6 +283,54 @@ def budget_policy(messages: Sequence[Message], tools: Sequence[dict[str, Any]]) 
     )
 
 
+# ---- risk --------------------------------------------------------------------------------------
+
+RULE_TEXT = {
+    "duplicate": "possible duplicate of a recorded invoice",
+    "high_amount": "amount at or above the high-value review level",
+    "low_po_match": "low share of invoice value matching the purchase order",
+    "high_vendor_frequency": "unusually many invoices from this vendor in 30 days",
+}
+
+
+def risk_policy(messages: Sequence[Message], tools: Sequence[dict[str, Any]]) -> LLMResponse:
+    task, results = task_of(messages), tool_results(messages)
+    fund_id = task.get("fund_id")
+    if not results:
+        if fund_id:
+            return call("get_fund_anomalies", 1, fund_id=fund_id)
+        return call("get_invoice_risk_score", 1)
+    name, result = results[-1]
+    subject = f"fund:{fund_id}" if fund_id else f"invoice:{task.get('subject_id', '')}"
+    result = result if isinstance(result, dict) else {}
+    if "error" in result:
+        return final({"subject": subject, "available": False, "flagged": False,
+                      "explanation": f"No score available: {result['error']}"})  # fmt: skip
+    if name == "get_fund_anomalies":
+        flagged = [t for t in result.get("top", []) if t["flagged"]]
+        signals = [f"{t['subject']}: score {t['score']}"
+                   + (f" ({', '.join(RULE_TEXT.get(h, h) for h in t['rule_hits'])})" if t["rule_hits"] else "")
+                   for t in flagged]  # fmt: skip
+        return final({
+            "subject": subject, "available": True, "model_version": result.get("model_version"),
+            "score": result.get("max_score"), "flagged": result.get("flagged_count", 0) > 0,
+            "signals": signals[:10],
+            "explanation": f"{result.get('flagged_count', 0)} of {result.get('invoices_scored', 0)} "
+            "invoices on this fund scored above the review threshold. Review signal from a model "
+            "trained on SYNTHETIC data; not a finding of fraud.",
+        })  # fmt: skip
+    risk = result.get("risk", {})
+    signals = [RULE_TEXT.get(h, h) for h in risk.get("rule_hits", [])]
+    return final({
+        "subject": subject, "available": True, "model_version": risk.get("model_version"),
+        "score": risk.get("score"), "flagged": bool(risk.get("flagged")), "signals": signals,
+        "explanation": ("Score above the review threshold; a reviewer may look at "
+                        + (", ".join(signals) or "the invoice pattern") + "."
+                        if risk.get("flagged") else "Score below the review threshold.")
+        + " Review signal from a model trained on SYNTHETIC data; not a finding of fraud.",
+    })  # fmt: skip
+
+
 # ---- briefing ----------------------------------------------------------------------------------
 
 
@@ -324,4 +372,5 @@ COOPERATIVE: dict[str, Policy] = {
     "policy": policy_policy,
     "briefing": briefing_policy,
     "budget": budget_policy,
+    "risk": risk_policy,
 }

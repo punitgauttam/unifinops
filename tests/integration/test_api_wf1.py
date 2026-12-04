@@ -101,6 +101,12 @@ def test_clean_invoice_flow_and_human_approval(client: TestClient) -> None:
     assert human["payload"]["agent_recommendation"] == "ready_for_human_review"
     agent_events = [e for e in trail if e["actor_type"] == "agent"]
     assert agent_events and all(e["model_version"] == "mock-llm-v1" for e in agent_events)
+    risk = next(e for e in trail if e["action"] == "risk_scored")
+    assert risk["model_version"] == "iforest-v1"
+    assert set(risk["payload"]["scores"][0]["features"]) == {
+        "amount_usd", "days_since_vendor_onboarded", "invoices_last_30d", "po_match_ratio",
+        "is_duplicate",
+    }  # fmt: skip
     assert (
         client.get(f"/audit/{body['correlation_id']}", headers=auth("dept_admin")).status_code
         == 403

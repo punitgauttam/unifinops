@@ -1,7 +1,7 @@
 """WF1 invoice-to-approval: a small hand-written deterministic state machine.
 
-RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> BUDGET_REVIEW -> POLICY_REVIEW -> BRIEFING
--> AWAITING_HUMAN
+RECEIVED -> EXTRACTING -> CHECKING -> RECONCILING -> BUDGET_REVIEW -> RISK_REVIEW -> POLICY_REVIEW
+-> BRIEFING -> AWAITING_HUMAN
 
 Agents gather and explain evidence. Deterministic services and the guards below decide the outcome,
 and the outcome only ever moves toward more scrutiny when something is missing or fails.
@@ -22,6 +22,7 @@ from agents.policy.agent import SPEC as POLICY
 from agents.policy.schema import PolicyOutput
 from agents.reconciliation.agent import SPEC as RECONCILIATION
 from agents.reconciliation.schema import ReconciliationOutput
+from agents.risk.agent import SPEC as RISK
 from backend.documents import pdf_text
 from backend.domain.findings import Finding, decide_outcome, make_finding, merge_findings
 from backend.domain.models import InvoiceData
@@ -79,6 +80,7 @@ class WF1:
         self.reconciliation: ReconciliationOutput | None = None
         self.policy: PolicyOutput | None = None
         self.budget: dict[str, Any] | None = None
+        self.risk: dict[str, Any] | None = None
         self.citations: list[dict[str, Any]] = []
         self.briefing: dict[str, Any] | None = None
         self.approval_id: str | None = None
@@ -140,12 +142,21 @@ class WF1:
         fund = repo.get_fund(po.fund_id) if po else None
         position = repo.get_budget_position(fund.id) if fund else None
         if fund is None or position is None:
-            return "POLICY_REVIEW"
+            return "RISK_REVIEW"
         risk = compute_variance(position, repo.as_of(), self.o.deps.cfg).risk_level
         result = self.o.run_agent(
             BUDGET, {"fund_id": fund.id}, self.o.context(invoice=self.invoice)
         )
         self.budget = self.o.verify_budget(result, fund.id, risk)
+        return "RISK_REVIEW"
+
+    def risk_review(self) -> str:
+        """Anomaly review signal for the invoice; it informs the human and never decides."""
+        if self.invoice is None:
+            return "POLICY_REVIEW"
+        task = {"subject_id": self.o.run.subject_id}
+        result = self.o.run_agent(RISK, task, self.o.context(invoice=self.invoice))
+        self.risk = self.o.verify_risk(result, "invoice")
         return "POLICY_REVIEW"
 
     def policy_review(self) -> str:
@@ -175,6 +186,7 @@ class WF1:
             "reconciliation": self.reconciliation.model_dump(mode="json") if self.reconciliation else None,
             "policy": self.policy.model_dump(mode="json") if self.policy else None,
             "budget": self.budget,
+            "risk": self.risk,
             "synthetic": True,
             "notice": SYNTHETIC_NOTICE,
         }  # fmt: skip
@@ -195,6 +207,7 @@ class WF1:
                 s for s in (
                     self.reconciliation.summary if self.reconciliation else "",
                     self.budget["summary"] if self.budget else "",
+                    self.risk.get("explanation", "") if self.risk else "",
                     self.policy.summary if self.policy else "",
                 ) if s
             ),
@@ -226,6 +239,7 @@ class WF1:
             "CHECKING": self.checking,
             "RECONCILING": self.reconciling,
             "BUDGET_REVIEW": self.budget_review,
+            "RISK_REVIEW": self.risk_review,
             "POLICY_REVIEW": self.policy_review,
             "BRIEFING": self.briefing_state,
         }

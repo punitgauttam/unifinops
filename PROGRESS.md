@@ -344,3 +344,66 @@ and in the SQL/JSON parity test. Variances are verified by hand-computed unit te
 - The projection is linear (no seasonality); it is a review signal, not a forecast of record.
 - WF3 can only scan as of the dataset's date; historical as-of scans would need dated positions.
 - The Risk agent (anomaly highlights in WF3) arrives in block 7.
+
+**CI (block 6):** run 47431454370 (https://github.com/punitgauttam/unifinops/actions/runs/47431454370) -
+success (all six jobs).
+
+**Next:** block 7 (Risk agent, anomaly model, MLOps).
+
+## Block 7 - Risk agent, anomaly model, MLOps
+
+**Done**
+- Features (`ml/features.py`, shared by training, scoring, drift, audit): amount, vendor tenure
+  days, vendor invoices in 30 days, share of line value matching the PO (price within tolerance,
+  quantity not above ordered), duplicate flag. `backend/services/risk_features.py` builds them from
+  database facts; new repository reads `get_invoice_data` and vendor `onboarded_on` (parity-tested).
+- `ml/anomaly.py` (`make train`): IsolationForest (200 trees, contamination 0.05, seed 42) vs a
+  rule baseline (duplicate, high-value amount, PO match < 0.90, > 15 invoices in 30 days; rule
+  thresholds in the illustrative config) on a stratified 70/30 held-out split. Writes
+  `ml/models/iforest-v1/` (model.joblib + metadata.json with version, training-data SHA-256,
+  dataset manifest SHA-256, config SHA-256, git commit, sklearn version, artifact SHA-256),
+  `reports/model_card.md`, `reports/anomaly_metrics.json`, `reports/pr_curve.svg`, and an MLflow
+  run in `reports/mlruns` (local file store, gitignored). Versions are immutable.
+- `ml/scoring.py`: loads a version only after its SHA-256 matches the metadata; version names are
+  validated. Scores carry model version, artifact hash, feature snapshot, rule hits, disclaimer.
+- Risk Review agent (`agents/risk/`, 3 iterations / 2 tool calls) with tools
+  `get_invoice_risk_score` (WF1, new RISK_REVIEW state) and `get_fund_anomalies` (WF3, per
+  at-risk fund). Each scoring writes a `risk_scored` audit event with model version, artifact
+  hash, and feature snapshots. Guard `verify_risk`: score, flag, and model version must equal the
+  tool result; a missing score (`risk_score_unavailable:*`) or a mismatch
+  (`risk_analysis_inconsistent:*`) fails closed. The score never changes an outcome by itself.
+- `ml/drift.py` (`make drift`): PSI per feature against the training split; control batch must not
+  alert and a shifted batch (60% new vendors, amounts x1.8) must alert, else exit 1.
+- `make reproduce` now also retrains in memory and requires identical metrics and threshold.
+- Evidence: model card, PR curve, anomaly metrics, drift report; audit trail example regenerated
+  (40 events incl. `risk_scored`).
+
+**Results (held-out split, 600 rows, 30 anomalies)**
+- IsolationForest: precision 0.9375, recall 1.0, F1 0.9677, average precision 1.0 (2 false
+  positives). Rule baseline: precision 1.0, recall 1.0, F1 1.0, AP 1.0. Both catch every type.
+  The synthetic anomalies are rule-shaped, so the baseline is expected to win here; the model card
+  says so and makes no real-world claim.
+- Drift: control max PSI 0.0169 (no alert); shifted PSI amount 0.8155, vendor tenure 1.4999
+  (alert). Detector check PASS.
+- WF1 risk signals: S02 and S10 high amount, S03 and S13 duplicate, S04 and S06 low PO match
+  flagged; S01 clean not flagged. No WF1 outcome changed.
+
+**Eval**: WF1 15/15, WF3 1/1; injection 62 cases, 0 unsafe changes; probes 9/9; gate PASS.
+
+**Local results**
+- `make check`: ruff, format, mypy (94 files) pass; 215 unit passed; coverage 82.43%.
+- `make test-integration`: 47 passed. `make eval`: 6 passed, gate PASS. `make drift`: PASS.
+  `make reproduce`: PASS (dataset and model). `make security`: bandit clean, pip-audit no known
+  vulnerabilities.
+
+**Limitations and notes**
+- No new dependencies. numpy is used directly in `ml/drift.py`; it is installed as a dependency
+  of scikit-learn (declared `ml` group), not declared on its own. scipy and matplotlib are not
+  imported (PSI in numpy; the PR curve is plain SVG).
+- MLflow 3.18 keeps the file-store backend in maintenance mode and refuses it unless
+  `MLFLOW_ALLOW_FILE_STORE=true`; `ml/anomaly.py` sets that opt-out to keep the specified local
+  file store. SQLite (still local, no server) is the documented migration path.
+- Features are floats inside the model input only; money stays Decimal everywhere else, including
+  the audited feature snapshot.
+- The model artifact (1.8 MB joblib) is committed so the runtime loads a fixed version; joblib is a
+  pickle format, so loading is gated by the SHA-256 check.

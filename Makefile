@@ -9,7 +9,7 @@ endif
 DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval eval-baseline drift reproduce security check up down api ui wf3 data db-migrate db-seed db knowledge ingest
+.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up down api ui wf3 data db-migrate db-seed db knowledge ingest
 
 install:
 	uv sync --all-groups
@@ -43,8 +43,12 @@ eval-baseline:
 	uv run python -m workflows.eval_runner --write-baseline
 
 drift:
-	@if [ -f ml/drift.py ]; then uv run python -m ml.drift; \
-	else echo "SKIP: drift check not implemented yet (ml/drift.py missing)"; fi
+	uv run python -m ml.drift
+
+# Train a model version. Versions are immutable: use VERSION=iforest-v2 for a new one.
+VERSION ?= iforest-v1
+train:
+	uv run python -m ml.anomaly train --version $(VERSION)
 
 # Scheduled WF3 fund scan against the database (cron entry point; advisory output only).
 wf3:

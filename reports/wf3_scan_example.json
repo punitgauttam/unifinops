@@ -155,12 +155,12 @@
       "briefing": {
         "headline": "WF3 SYN-U-FO1:2026-03-31: ready for human review",
         "recommendation": "ready_for_human_review",
-        "summary": "SYN-F-05: spent 56000.00 of 80000.00 with 274 of 365 days elapsed; burn rate 204.38 per day projects 74598.54 plus 28960.00 open commitments, 29.45% against budget. Risk level: at_risk. SYN-F-03: spent 240000.00 of 300000.00 with 274 of 365 days elapsed; burn rate 875.91 per day projects 319708.03 plus 47400.00 open commitments, 22.37% against budget. Risk level: at_risk. SYN-F-07: spent 350000.00 of 500000.00 with 274 of 365 days elapsed; burn rate 1277.37 per day projects 466240.88 plus 50000.00 open commitments, 3.25% against budget. Risk level: at_risk.",
+        "summary": "SYN-F-05: spent 56000.00 of 80000.00 with 274 of 365 days elapsed; burn rate 204.38 per day projects 74598.54 plus 28960.00 open commitments, 29.45% against budget. Risk level: at_risk. SYN-F-03: spent 240000.00 of 300000.00 with 274 of 365 days elapsed; burn rate 875.91 per day projects 319708.03 plus 47400.00 open commitments, 22.37% against budget. Risk level: at_risk. SYN-F-07: spent 350000.00 of 500000.00 with 274 of 365 days elapsed; burn rate 1277.37 per day projects 466240.88 plus 50000.00 open commitments, 3.25% against budget. Risk level: at_risk. SYN-F-05 anomaly review: 0 of 1 invoices on this fund scored above the review threshold. Review signal from a model trained on SYNTHETIC data; not a finding of fraud. SYN-F-03 anomaly review: 0 of 10 invoices on this fund scored above the review threshold. Review signal from a model trained on SYNTHETIC data; not a finding of fraud. SYN-F-07 anomaly review: 0 of 13 invoices on this fund scored above the review threshold. Review signal from a model trained on SYNTHETIC data; not a finding of fraud.",
         "key_points": [],
         "next_steps": [
           "Review the evidence and decide."
         ],
-        "approval_request_id": "0370f8c1-c33b-443e-9db9-461c95ea8ec2",
+        "approval_request_id": "abf6d913-5c26-4905-8bb4-97d8cd331a0d",
         "evidence_refs": []
       }
     },
@@ -173,12 +173,12 @@
       "briefing": {
         "headline": "WF3 SYN-U-FO2:2026-03-31: ready for human review",
         "recommendation": "ready_for_human_review",
-        "summary": "SYN-F-10: spent 117000.00 of 150000.00 with 274 of 365 days elapsed; burn rate 427.01 per day projects 155857.66 plus 0.00 open commitments, 3.91% against budget. Risk level: at_risk.",
+        "summary": "SYN-F-10: spent 117000.00 of 150000.00 with 274 of 365 days elapsed; burn rate 427.01 per day projects 155857.66 plus 0.00 open commitments, 3.91% against budget. Risk level: at_risk. SYN-F-10 anomaly review: 0 of 1 invoices on this fund scored above the review threshold. Review signal from a model trained on SYNTHETIC data; not a finding of fraud.",
         "key_points": [],
         "next_steps": [
           "Review the evidence and decide."
         ],
-        "approval_request_id": "f8cff297-68a1-4395-9817-9f65b4f334bc",
+        "approval_request_id": "3d3595fb-15a3-4c4f-a37e-a1a1478299d9",
         "evidence_refs": []
       }
     }

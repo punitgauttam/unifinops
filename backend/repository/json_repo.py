@@ -13,6 +13,7 @@ from backend.domain.models import (
     BudgetPosition,
     FundRec,
     GrnRec,
+    InvoiceData,
     InvoiceRec,
     LedgerEntryRec,
     PoLineRec,
@@ -100,6 +101,10 @@ class JsonRepository:
             for i in sorted(self._invoices, key=lambda i: i["id"])
             if i["vendor_id"] == vendor_id
         ]
+
+    def get_invoice_data(self, invoice_id: str) -> InvoiceData | None:
+        found = next((i for i in self._invoices if i["id"] == invoice_id), None)
+        return InvoiceData.model_validate(found) if found else None
 
     def get_budget_position(self, fund_id: str) -> BudgetPosition | None:
         b = self._budgets.get(fund_id)

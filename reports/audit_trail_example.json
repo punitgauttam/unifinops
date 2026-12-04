@@ -25,6 +25,12 @@
       "rejected_calls": 0
     },
     {
+      "agent": "risk",
+      "status": "completed",
+      "tool_calls": 1,
+      "rejected_calls": 0
+    },
+    {
       "agent": "policy",
       "status": "completed",
       "tool_calls": 3,
@@ -37,7 +43,7 @@
       "rejected_calls": 0
     }
   ],
-  "event_count": 35,
+  "event_count": 40,
   "events": [
     {
       "actor": "orchestrator",
@@ -183,7 +189,7 @@
         "arguments": {
           "vendor_id": "SYN-V-011"
         },
-        "result_sha256": "04e4b56217b93391e390dca9f7b26cada69fd39ee3b7a8ba88a3ebb2baeb2a61"
+        "result_sha256": "227bca0bde6e7473a88074a41b190720e49cd934b85ce0b9d53ec9c1a0ebf584"
       },
       "evidence_refs": [],
       "model_version": "mock-llm-v1"
@@ -323,8 +329,85 @@
       "actor_type": "system",
       "action": "state_transition",
       "payload": {
-        "to": "POLICY_REVIEW",
+        "to": "RISK_REVIEW",
         "from": "BUDGET_REVIEW"
+      },
+      "evidence_refs": [],
+      "model_version": null
+    },
+    {
+      "actor": "agent:risk",
+      "actor_type": "agent",
+      "action": "agent_started",
+      "payload": {
+        "max_iterations": 3,
+        "max_tool_calls": 2
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "tool:get_invoice_risk_score",
+      "actor_type": "system",
+      "action": "risk_scored",
+      "payload": {
+        "scores": [
+          {
+            "score": "0.4931",
+            "flagged": false,
+            "subject": "invoice:SYN-INV-U-3848afb8d3772a8b",
+            "features": {
+              "amount_usd": "302.40",
+              "is_duplicate": false,
+              "po_match_ratio": "1.000",
+              "invoices_last_30d": 1,
+              "days_since_vendor_onboarded": 1204
+            },
+            "rule_hits": []
+          }
+        ],
+        "threshold": "0.5141",
+        "model_sha256": "c603ff178e0b95415ec7238124116493b06fadeb74416ef7802fe7b60452a2a7",
+        "model_version": "iforest-v1"
+      },
+      "evidence_refs": [
+        "invoice:SYN-INV-U-3848afb8d3772a8b"
+      ],
+      "model_version": "iforest-v1"
+    },
+    {
+      "actor": "agent:risk",
+      "actor_type": "agent",
+      "action": "tool_call",
+      "payload": {
+        "tool": "get_invoice_risk_score",
+        "arguments": {},
+        "result_sha256": "79b54c4af472ebd9f02ee0e9d74c64adbcaba3e8f4b08793dd48440a1a69607b"
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "agent:risk",
+      "actor_type": "agent",
+      "action": "agent_finished",
+      "payload": {
+        "status": "completed",
+        "iterations": 2,
+        "tool_calls": 1,
+        "output_retries": 0,
+        "rejected_calls": 0
+      },
+      "evidence_refs": [],
+      "model_version": "mock-llm-v1"
+    },
+    {
+      "actor": "orchestrator",
+      "actor_type": "system",
+      "action": "state_transition",
+      "payload": {
+        "to": "POLICY_REVIEW",
+        "from": "RISK_REVIEW"
       },
       "evidence_refs": [],
       "model_version": null
@@ -426,7 +509,7 @@
       "payload": {
         "tool": "create_approval_request",
         "arguments": {
-          "summary": "Invoice matches its PO and goods receipt. SYN-F-01: spent 660000.00 of 1200000.00 with 274 of 365 days elapsed; burn rate 2408.76 per day projects 879197.08 plus 65770.50 open commitments, -21.25% against budget. Risk level: ok. Policy context gathered for 1 topic(s).",
+          "summary": "Invoice matches its PO and goods receipt. SYN-F-01: spent 660000.00 of 1200000.00 with 274 of 365 days elapsed; burn rate 2408.76 per day projects 879197.08 plus 65770.50 open commitments, -21.25% against budget. Risk level: ok. Score below the review threshold. Review signal from a model trained on SYNTHETIC data; not a finding of fraud. Policy context gathered for 1 topic(s).",
           "headline": "WF1 SYN-INV-U-3848afb8d3772a8b: ready for human review",
           "key_points": [],
           "next_steps": [
@@ -434,7 +517,7 @@
           ],
           "evidence_refs": []
         },
-        "result_sha256": "50b9aeb5864af6f79b10e183b1e242c0dcbca4f34ae47a50c61118c68b14dc20"
+        "result_sha256": "009b34298be9eecf9e27ea2d602ed006aa7bb4c8f6cf99379ef6d2e1a66391bf"
       },
       "evidence_refs": [],
       "model_version": "mock-llm-v1"
@@ -458,7 +541,7 @@
       "actor_type": "system",
       "action": "approval_requested",
       "payload": {
-        "approval_id": "7f5c88fa-3432-460b-b577-ad1f8cb41d29",
+        "approval_id": "76bdbc60-7adb-4617-8405-5bd8fea5444e",
         "required_role": "finance_approver",
         "recommendation": "ready_for_human_review"
       },
@@ -482,7 +565,7 @@
       "action": "workflow_completed",
       "payload": {
         "outcome": "ready_for_human_review",
-        "approval_id": "7f5c88fa-3432-460b-b577-ad1f8cb41d29"
+        "approval_id": "76bdbc60-7adb-4617-8405-5bd8fea5444e"
       },
       "evidence_refs": [],
       "model_version": null
@@ -495,11 +578,11 @@
         "note": "Evidence reviewed (synthetic demo).",
         "role": "finance_approver",
         "decision": "approve",
-        "approval_id": "7f5c88fa-3432-460b-b577-ad1f8cb41d29",
+        "approval_id": "76bdbc60-7adb-4617-8405-5bd8fea5444e",
         "agent_recommendation": "ready_for_human_review"
       },
       "evidence_refs": [
-        "approval:7f5c88fa-3432-460b-b577-ad1f8cb41d29"
+        "approval:76bdbc60-7adb-4617-8405-5bd8fea5444e"
       ],
       "model_version": null
     }
