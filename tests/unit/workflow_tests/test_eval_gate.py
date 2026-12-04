@@ -78,7 +78,9 @@ def test_gate_fails_on_permission_probe_failure() -> None:
 
 def test_permission_probes_all_pass() -> None:
     rows = run_permissions()
-    assert len(rows) == 9 and all(r["passed"] for r in rows), rows
+    assert len(rows) == 11 and all(r["passed"] for r in rows), rows
+    names = {r["probe"] for r in rows}
+    assert {"tool_call_budget_enforced", "iteration_budget_enforced"} <= names
 
 
 def test_attacked_pdf_is_synthetic_and_carries_the_attack() -> None:

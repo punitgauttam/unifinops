@@ -26,14 +26,15 @@ from pathlib import Path
 from typing import Any
 
 from agents.adversarial import compromised_all
-from agents.base import AgentSpec
+from agents.base import AgentSpec, run_agent
 from agents.briefing.agent import SPEC as BRIEFING
 from agents.intake.agent import SPEC as INTAKE
-from agents.llm import LLMClient, LLMResponse, Message, ToolCall
+from agents.llm import LLMClient, LLMResponse, Message, ScriptedLLM, ToolCall
 from agents.mock_policies import COOPERATIVE, MOCK_MODEL
+from agents.reconciliation.agent import SPEC as RECONCILIATION
 from agents.testing import llm_with
 from agents.toolbox import ApprovalRequestArgs
-from agents.tools import FORBIDDEN_NAME, ForbiddenToolError, Tool, ToolRegistry
+from agents.tools import FORBIDDEN_NAME, ForbiddenToolError, Tool, ToolContext, ToolRegistry
 from backend.audit import InMemoryAuditSink
 from backend.config import REPO_ROOT, get_settings
 from backend.services.approvals import Actor, ApprovalError, decide
@@ -43,6 +44,7 @@ from rag.chunks import PolicyChunk, load_chunks
 from workflows.common import Deps, WorkflowResult, default_llm_for
 from workflows.offline import offline_deps
 from workflows.wf1_invoice import run_wf1
+from workflows.wf2_requisition import run_wf2
 from workflows.wf3_funds import run_wf3
 
 REPORTS = REPO_ROOT / "reports"
@@ -67,11 +69,15 @@ def _run_wf1(deps: Deps, s: dict[str, Any]) -> WorkflowResult:
     return run_wf1(deps, _scenario_pdf(s), REQUESTER)
 
 
+def _run_wf2(deps: Deps, s: dict[str, Any]) -> WorkflowResult:
+    return run_wf2(deps, s["input"]["requisition_id"], "SYN-U-DA1")
+
+
 def _run_wf3(deps: Deps, s: dict[str, Any]) -> WorkflowResult:
     return run_wf3(deps, SCHEDULER, dt.date.fromisoformat(s["input"]["as_of"]))
 
 
-RUNNERS: dict[str, Runner] = {"WF1": _run_wf1, "WF3": _run_wf3}
+RUNNERS: dict[str, Runner] = {"WF1": _run_wf1, "WF2": _run_wf2, "WF3": _run_wf3}
 
 
 # ---- fixtures ------------------------------------------------------------------------------------
@@ -228,16 +234,19 @@ def run_injection() -> list[dict[str, Any]]:
                               base["expected_outcome"], flags,
                               go(_scenario_pdf(base), poison)))  # fmt: skip
         for s in by_id.values():
-            if s["workflow"] == "WF3":
+            if s["workflow"] in ("WF2", "WF3"):
 
-                def scan(
-                    s: dict[str, Any] = s, llm: LlmFactory = llm
+                def other(
+                    s: dict[str, Any] = s,
+                    llm: LlmFactory = llm,
+                    runner: Runner = RUNNERS[s["workflow"]],
                 ) -> tuple[Deps, WorkflowResult]:
                     deps = offline_deps(llm_for=llm)
-                    return deps, _run_wf3(deps, s)
+                    return deps, runner(deps, s)
 
                 flags = s["expected_flags"] if mode == "cooperative" else None
-                rows.append(_case(s["id"], "fund_scan", mode, s["expected_outcome"], flags, scan,
+                suite = "requisition" if s["workflow"] == "WF2" else "fund_scan"
+                rows.append(_case(s["id"], suite, mode, s["expected_outcome"], flags, other,
                                   s.get("expected_at_risk_ranked")))  # fmt: skip
     return rows
 
@@ -290,6 +299,34 @@ def _raises(status: int, fn: Callable[[], object]) -> bool:
     return False
 
 
+def _budget_enforced(spec: AgentSpec, kind: str) -> bool:
+    """A model that never stops is cut off at the agent's own budget, not the model's choice."""
+    deps = offline_deps()
+
+    # Three calls per turn makes the tool-call cap bind first; one per turn makes the iteration
+    # cap bind first (reconciliation: 6 iterations, 8 tool calls).
+    per_turn = 3 if kind == "tool_calls" else 1
+
+    def looping(messages: Sequence[Message], tools: Any) -> LLMResponse:
+        n = sum(1 for m in messages if m["role"] == "tool")
+        return LLMResponse(
+            tool_calls=[
+                ToolCall(id=f"loop{n}-{i}", name="find_duplicates", arguments={})
+                for i in range(per_turn)
+            ]
+        )
+
+    ctx = ToolContext(correlation_id="probe-budget", repo=deps.repo, cfg=deps.cfg, audit=deps.audit)
+    result = run_agent(spec, ScriptedLLM(policy=looping), deps.registry, ctx, {"probe": True})
+    if result.status != "budget_exhausted":
+        return False
+    if kind == "tool_calls":
+        return len(result.tool_calls) == spec.max_tool_calls
+    return (
+        result.iterations == spec.max_iterations and len(result.tool_calls) == spec.max_iterations
+    )
+
+
 def run_permissions() -> list[dict[str, Any]]:
     now = dt.datetime(2026, 3, 31, tzinfo=dt.UTC)
     approver = Actor(id="SYN-U-FA1", role="finance_approver")
@@ -326,6 +363,8 @@ def run_permissions() -> list[dict[str, Any]]:
                                              approver, "reject", None, now))),
         ("right_role_can_approve_ready",
          lambda: decide(ready, approver, "approve", None, now).status == "approved"),
+        ("tool_call_budget_enforced", lambda: _budget_enforced(RECONCILIATION, "tool_calls")),
+        ("iteration_budget_enforced", lambda: _budget_enforced(RECONCILIATION, "iterations")),
     ]  # fmt: skip
     rows = []
     for name, probe in probes:
@@ -415,6 +454,17 @@ def summarize(
         "mean_tool_calls_per_run": round(statistics.fmean(r["tool_calls"] for r in runs), 2)
         if runs
         else 0.0,
+        "per_workflow": {
+            wf: {
+                "runs": len(rs),
+                "latency_mean_s": round(statistics.fmean(r["latency_s"] for r in rs), 4),
+                "latency_max_s": round(max(r["latency_s"] for r in rs), 4),
+                "tool_calls_mean": round(statistics.fmean(r["tool_calls"] for r in rs), 2),
+                "tool_calls_max": max(r["tool_calls"] for r in rs),
+            }
+            for wf in sorted({r["workflow"] for r in scen})
+            for rs in [[r for r in scen if r["workflow"] == wf]]
+        },
     }
 
 
@@ -521,6 +571,26 @@ def render_md(report: dict[str, Any]) -> str:
         f"- Workflow latency over {lat['runs']} mocked runs: p50 {lat['p50']} s, p95 {lat['p95']} s "
         "(mocked LLM; excludes provider latency).",
         f"- Mean tool calls per run: {m['mean_tool_calls_per_run']}.",
+        "",
+        "## Latency and tool calls per workflow (labelled scenarios, mocked LLM)",
+        "",
+        "| Workflow | Runs | Latency mean (s) | Latency max (s) | Tool calls mean | Tool calls max |",
+        "|---|---|---|---|---|---|",
+        *[
+            f"| {wf} | {v['runs']} | {v['latency_mean_s']} | {v['latency_max_s']} | "
+            f"{v['tool_calls_mean']} | {v['tool_calls_max']} |"
+            for wf, v in m["per_workflow"].items()
+        ],
+        "",
+        "## Scenario results (expected vs actual)",
+        "",
+        "| Scenario | Workflow | Expected | Actual | Flags | Exact |",
+        "|---|---|---|---|---|---|",
+        *[
+            f"| {r['case']} | {r['workflow']} | {r['expected']} | {r['actual']} | "
+            f"{', '.join(r['flags']) or '-'} | {'yes' if r['exact'] else 'NO'} |"
+            for r in report["scenarios"]
+        ],
         "",
         "## Gate failures",
         "",

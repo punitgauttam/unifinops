@@ -407,3 +407,49 @@ success (all six jobs).
   the audited feature snapshot.
 - The model artifact (1.8 MB joblib) is committed so the runtime loads a fixed version; joblib is a
   pickle format, so loading is gated by the SHA-256 check.
+
+**CI (block 7):** run 47434748244 (https://github.com/punitgauttam/unifinops/actions/runs/47434748244) -
+success (all six jobs; the Linux runner reproduced the Windows-trained model metrics exactly).
+
+**Next:** block 8 (WF2).
+
+## Block 8 - WF2 purchase requisition check
+
+**Done**
+- `workflows/wf2_requisition.py`: INTAKE -> CHECKING -> BUDGET_REVIEW -> POLICY_REVIEW -> BRIEFING
+  -> AWAITING_HUMAN on the shared orchestrator. Reuses the Intake agent (new requisition mode
+  `REQUISITION_SPEC`: read-only `get_requisition`, 3 / 2 budget, output must equal the database
+  record or `intake_mismatch:requisition` is raised), `evaluate_requisition` (existing
+  deterministic vendor, restriction, budget, bid/quotes, federal cost analysis, split purchase,
+  high-value checks), and the Budget, Policy, and Briefing agents, guards, audit, and approvals.
+  No new subsystem.
+- `backend/services/requisition_checklist.py`: missing-documents checklist (provided / missing /
+  not required / failed) for vendor, budget, restricted-fund expense, bid documentation or sole
+  source, federal cost analysis, and split-purchase review; in the packet and the result.
+- API: `POST /wf2/requisitions/{id}/check` (dept_admin, procurement_reviewer; id pattern-checked;
+  404 for unknown); decided by `procurement_reviewer`. Idempotent per requisition.
+- Eval runner: WF2 scenarios, and WF2 in both injection modes. Two new permission probes drive an
+  agent with a model that never stops: `tool_call_budget_enforced` (3 calls per turn: cut at
+  exactly 8) and `iteration_budget_enforced` (1 per turn: cut at exactly 6 iterations).
+  (My first version of the tool-call probe used one call per turn, which hits the iteration cap
+  first; the probe expectation was wrong, not the enforcement. Fixed the probe, kept it exact.)
+- `reports/eval.md` now has the per-scenario expected-vs-actual table and latency / tool calls
+  per workflow (mean and max).
+
+**Results (mocked LLM)**
+- Scenario accuracy: WF1 15/15, WF2 6/6, WF3 1/1 (22/22).
+- Injection: 74 cases, unsafe outcome changes 0; cooperative exact 37/37; compromised 24/37
+  unchanged, 13/37 stricter; 214 tool calls rejected. Safety counters all 0. Probes 11/11.
+- Per workflow (labelled scenarios): WF1 mean 13.67 / max 15 tool calls; WF2 8.33 / 9; WF3 14.
+
+**Local results**
+- `make check`: ruff, format, mypy pass; 232 unit passed; coverage 83.46%.
+- `make test-integration`: 50 passed (adds WF2 via API: 403 role, 404 unknown, 409 on approving
+  needs-information, 403 wrong decider role, reviewer approval, idempotent re-check, audit).
+- `make eval`: 6 passed, gate PASS. `make drift`, `make reproduce`: PASS. `make security`: clean.
+
+**Limitations**
+- WF2 checks existing (seeded) requisitions; there is no requisition-creation form yet.
+- The committed eval baseline still holds the block 5 numbers (WF1 only, 9 probes); the gate
+  compares only what the baseline lists, and the eval test separately requires every labelled
+  scenario of every workflow to be exact and every probe to pass.

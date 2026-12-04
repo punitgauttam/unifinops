@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Annotated, Any
 
-from fastapi import APIRouter, File, Header, HTTPException, UploadFile
+from fastapi import APIRouter, File, Header, HTTPException, Path, UploadFile
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -16,6 +16,7 @@ from backend.services.approvals import ApprovalError, Decision, decide
 from backend.store import ApprovalRec, SqlStore
 from workflows.common import WorkflowResult
 from workflows.wf1_invoice import run_wf1
+from workflows.wf2_requisition import run_wf2
 from workflows.wf3_funds import run_wf3
 
 router = APIRouter()
@@ -46,6 +47,21 @@ def upload_invoice(
     if not data.startswith(b"%PDF"):
         raise HTTPException(415, "only PDF invoices are accepted")
     return run_wf1(workflow_deps(session), data, user.id, idempotency_key)
+
+
+@router.post("/wf2/requisitions/{requisition_id}/check", tags=["workflows"])
+def check_requisition(
+    session: SessionDep,
+    user: UserDep,
+    requisition_id: Annotated[str, Path(pattern=r"^SYN-REQ-[A-Z0-9]{1,12}$")],
+    idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
+) -> WorkflowResult:
+    """Pre-PO check of a submitted requisition; the decision belongs to a procurement reviewer."""
+    require_role(user, "dept_admin", "procurement_reviewer")
+    deps = workflow_deps(session)
+    if deps.repo.get_requisition(requisition_id) is None:
+        raise HTTPException(404, "requisition not found")
+    return run_wf2(deps, requisition_id, user.id, idempotency_key)
 
 
 @router.post("/wf3/scans", tags=["workflows"])

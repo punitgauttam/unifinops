@@ -37,6 +37,19 @@ BRIEFING -> AWAITING_HUMAN`
 - The outcome is recomputed after the Briefing agent; if a request was already created with a less
   strict recommendation, it is reset to the final outcome before it is shown (audited).
 
+## WF2 purchase requisition check
+
+`RECEIVED -> INTAKE -> CHECKING -> BUDGET_REVIEW -> POLICY_REVIEW -> BRIEFING -> AWAITING_HUMAN`
+
+- Thin reuse: the Intake agent in requisition mode (`REQUISITION_SPEC`, read-only
+  `get_requisition`; its copy must equal the database record), the deterministic
+  `evaluate_requisition` (vendor, fund restriction, budget, bid threshold and quotes, federal cost
+  analysis, split purchase, high value), then the Budget, Policy, and Briefing agents.
+- `backend/services/requisition_checklist.py` builds the missing-documents checklist (provided /
+  missing / not required / failed) from the record, the fund, findings, and illustrative thresholds.
+- `POST /wf2/requisitions/{id}/check` (dept_admin, procurement_reviewer); the request is decided
+  by a `procurement_reviewer`. Idempotent per requisition.
+
 ## WF3 fund monitoring
 
 Scan run: `RECEIVED -> SCANNING -> BRIEFING_OWNERS -> AWAITING_HUMAN` (or `COMPLETED` when no fund

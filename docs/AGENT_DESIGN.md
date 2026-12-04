@@ -19,7 +19,8 @@ Six hand-written runtime agents share one bounded loop in `agents/base.py`. No a
 
 | Agent | Allowlist | Budgets (iterations / tool calls) |
 |---|---|---|
-| Intake | parse_pdf_text, validate_invoice_schema, get_requisition | 5 / 4 |
+| Intake (invoice, WF1) | parse_pdf_text, validate_invoice_schema, get_requisition | 5 / 4 |
+| Intake (requisition, WF2) | get_requisition | 3 / 2 |
 | Reconciliation | get_vendor, get_po, get_grn, find_duplicates, run_three_way_match | 6 / 8 |
 | Policy | search_policy, check_bid_threshold, check_split_purchase, check_fund_restriction | 6 / 8 |
 | Budget Analyst | get_fund, get_budget_position, get_fund_variance, get_fund_spend_breakdown | 5 / 4 |
