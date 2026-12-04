@@ -1,0 +1,37 @@
+# ILLUSTRATIVE CONFIGURATION. NOT CURRENT UC POLICY.
+# Values are starting points drawn from public UC/campus procurement pages and must be verified
+# against the current BFB BUS-43 before being described as policy. Fill verified_on when checked.
+version: 1
+illustrative: true
+synthetic_environment: true
+
+thresholds:
+  competitive_bid_required_usd:
+    value: 100000
+    applies_to: non-federal funds
+    source_url: https://procurement.ucop.edu
+    verified_on: null
+  federal_cost_analysis_usd:
+    value: 10000
+    applies_to: federally funded purchases
+    source_url: https://procurement.ucop.edu
+    verified_on: null
+  federal_simplified_acquisition_usd:
+    value: 350000
+    applies_to: federally funded purchases
+    source_url: https://procurement.ucop.edu/news/bus-43-live-heres-what-changed
+    verified_on: null
+
+# Project-internal rules (not UC policy; chosen for the prototype)
+matching:
+  price_tolerance_pct: 2.0
+  quantity_tolerance_units: 0
+  tax_rounding_tolerance_usd: 0.01
+split_purchase:
+  window_days: 30
+  same_vendor_required: true
+review:
+  high_value_human_review_usd: 25000
+agents:
+  max_iterations_default: 6
+  max_tool_calls_default: 12

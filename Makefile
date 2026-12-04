@@ -1,0 +1,65 @@
+# Works with GNU Make on Linux (CI) and on Windows via Git Bash.
+ifeq ($(OS),Windows_NT)
+SHELL := C:/PROGRA~1/Git/bin/bash.exe
+else
+SHELL := bash
+endif
+.SHELLFLAGS := -eu -o pipefail -c
+
+DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@localhost:5432/unifinops
+export DATABASE_URL
+
+.PHONY: install lint format typecheck test test-integration eval drift reproduce security check up down api ui
+
+install:
+	uv sync --all-groups
+
+lint:
+	uv run ruff check .
+	uv run ruff format --check .
+
+format:
+	uv run ruff check . --fix
+	uv run ruff format .
+
+typecheck:
+	uv run mypy backend agents workflows rag ml
+
+test:
+	uv run pytest -q -m "not integration and not live_llm and not eval" --cov --cov-report=term-missing --cov-report=xml
+
+# pytest exit code 5 means "no tests collected"; report it as a visible SKIP, never as a pass.
+test-integration:
+	@code=0; uv run pytest -q -m integration tests/integration || code=$$?; \
+	if [ $$code -eq 5 ]; then echo "SKIP: no integration tests collected (pytest exit 5)"; exit 0; fi; \
+	exit $$code
+
+eval:
+	@code=0; uv run pytest -q -m eval tests || code=$$?; \
+	if [ $$code -eq 5 ]; then echo "SKIP: no eval tests collected (pytest exit 5); eval harness not built yet"; exit 0; fi; \
+	exit $$code
+
+drift:
+	@if [ -f ml/drift.py ]; then uv run python -m ml.drift; \
+	else echo "SKIP: drift check not implemented yet (ml/drift.py missing)"; fi
+
+reproduce:
+	bash scripts/reproduce.sh
+
+security:
+	uv run bandit -q -r backend agents workflows rag ml
+	uv run pip-audit
+
+check: lint typecheck test
+
+up:
+	docker compose up -d postgres
+
+down:
+	docker compose down
+
+api:
+	uv run uvicorn backend.main:app --reload
+
+ui:
+	uv run streamlit run frontend/streamlit_app.py

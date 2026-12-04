@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: unifinops-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: unifinops
+      POSTGRES_USER: unifinops
+      POSTGRES_PASSWORD: unifinops_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unifinops -d unifinops"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres_data:

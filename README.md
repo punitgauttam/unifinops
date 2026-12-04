@@ -1,0 +1,99 @@
+# UniFinOps
+
+**Multi-agent university finance operations and decision support**
+
+UniFinOps is an academic engineering prototype. Six custom-built, tool-using LLM agents and a
+deterministic orchestrator automate three connected finance workflows, and always stop at a human
+decision.
+
+> **Reference institution:** University of California (public information only). UniFinOps is
+> independent: not built for, endorsed by, or connected to UC, and it uses no UC private records.
+> All invoices, POs, receipts, budgets, vendors, and approvals are **synthetic** and labelled so.
+
+## Workflows
+
+| # | Workflow | Priority |
+|---|---|---|
+| WF1 | **Invoice-to-approval:** extract, validate, three-way match, budget and policy checks, risk signal, approval packet | P0 |
+| WF2 | **Purchase requisition check:** budget, vendor, bid-threshold, and split-purchase checks before a PO | P1 |
+| WF3 | **Fund and budget monitoring:** burn rate and overspend risk, variance narrative, owner brief | P1 |
+
+## Agents (hand-written, no agent framework)
+
+Intake/Extraction, Reconciliation, Policy/Compliance, Budget Analyst, Risk Review, Approval
+Briefing. Each has its own prompt, typed output schema, backend-enforced tool allowlist, and
+iteration budget. A deterministic state machine orchestrates them; no agent can approve or pay.
+
+## Core principle
+
+**The LLM explains and assists; deterministic code decides.** Arithmetic, matching, budgets, and
+eligibility run in tested services using `Decimal`. Policy RAG provides cited explanations, not
+verdicts. Anomaly scores are review signals, not fraud findings.
+
+## Stack
+
+FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL with pgvector (hybrid retrieval with full-text
+search), LiteLLM provider adapter, PyMuPDF, scikit-learn, MLflow (local), Streamlit, Docker Compose,
+uv, pytest, Ruff, Mypy, Bandit, pip-audit, GitHub Actions.
+
+## MLOps
+
+MLflow experiment tracking, seeded reproducible data with manifest hashes, versioned model and
+model card, model version and feature snapshot in audit events, drift check, and agent evals that
+gate CI. See `BRIEF.md` section 10b.
+
+## CI/CD
+
+GitHub Actions run on every push and pull request: lint and format, strict typing, unit tests with
+coverage, integration tests against PostgreSQL with pgvector, mocked-LLM agent evals with a
+regression gate, drift check, reproducibility check, security scan, and a Docker build. Pushing a
+version tag `vX.Y.Z` re-verifies and publishes an image to GHCR with least-privilege permissions.
+See `docs/CI_CD_AND_TESTING.md`.
+
+## Quick start
+
+Prerequisites: Git, Python 3.12, [uv](https://docs.astral.sh/uv/), Docker with Compose.
+
+```bash
+cp .env.example .env                      # no real credentials
+uv sync --all-groups                      # creates/updates uv.lock; commit uv.lock
+docker compose up -d postgres             # PostgreSQL + pgvector
+uv run --all-groups uvicorn backend.main:app --reload
+uv run --all-groups streamlit run frontend/streamlit_app.py   # second terminal
+```
+
+API docs at `http://127.0.0.1:8000/docs`. Development uses a mocked LLM; set a provider key in
+`.env` only for the opt-in live evaluation.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `make check` | Lint, types, unit tests (local CI equivalent) |
+| `make test-integration` | Tests against local PostgreSQL |
+| `make eval` | Scenario and prompt-injection evals, compared to stored baseline |
+| `make drift` | Drift check on a shifted synthetic batch |
+| `make reproduce` | Generate the dataset twice and compare hashes |
+| `make security` | Bandit and pip-audit |
+| `make up` / `make down` | Start or stop local services |
+
+## Data policy
+
+Public UC reports, budgets, and procurement policy are the **knowledge layer** for RAG. Invoice,
+PO, GRN, vendor, fund, and approval data are **synthetic**, seeded, and calibrated to public
+campus-level figures. Policy thresholds live in `config/policy_thresholds.yaml` as illustrative
+values and are not UC policy unless verified.
+
+## Documents
+
+- `BRIEF.md`: scope, workflows, agents, requirements, data strategy, MLOps, acceptance criteria
+- `CLAUDE.md`: canonical instructions for Claude Code
+- `AGENTS.md`: short pointer and Codex role
+- `PLAN.md`: 20-hour build schedule and 10-hour poster/presentation plan
+- `docs/CI_CD_AND_TESTING.md`: pipeline and testing strategy
+- `docs/CLAUDE_CODE_PROMPTS.md`: ready-to-paste prompts per build block
+
+## Disclaimer
+
+Educational prototype, not production accounting, tax, procurement, legal, audit, or payment
+software. Must not be connected to real payment rails or real financial decisions.

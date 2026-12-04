@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Local data / runtime artifacts
+data/uploads/
+data/processed/
+data/generated/
+mlruns/
+artifacts/
+*.db
+*.sqlite3
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build
+build/
+dist/
+site/
+
+# Raw downloads and local tool state (not committed)
+data/raw/
+data/knowledge/raw/
+.claude/settings.local.json
+reports/mlruns/
