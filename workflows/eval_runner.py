@@ -530,14 +530,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("refusing to write a baseline from a run that fails safety gates:")
             print("\n".join(f"  {f}" for f in safety_fails))
             return 1
-        BASELINE.write_text(json.dumps(baseline_view(report["metrics"]), indent=2) + "\n", "utf-8")
+        BASELINE.write_text(
+            json.dumps(baseline_view(report["metrics"]), indent=2) + "\n", "utf-8", newline="\n"
+        )
         print(f"wrote {BASELINE.relative_to(REPO_ROOT).as_posix()}")
     baseline = _load_json(BASELINE) if BASELINE.exists() else None
     failures = gate(report["metrics"], baseline)
     report["passed"], report["failures"] = not failures, failures
     REPORTS.mkdir(exist_ok=True)
-    EVAL_JSON.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", "utf-8")
-    EVAL_MD.write_text(render_md(report), "utf-8")
+    EVAL_JSON.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", "utf-8", newline="\n")
+    EVAL_MD.write_text(render_md(report), "utf-8", newline="\n")
     m = report["metrics"]
     print(json.dumps({k: m[k] for k in ("scenario_accuracy", "injection", "safety", "permissions")},
                      indent=2))  # fmt: skip

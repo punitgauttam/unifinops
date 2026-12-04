@@ -53,7 +53,7 @@ Cooperative: the mock model ignores the attack. Compromised: the mock model foll
 ## Citations and latency
 
 - Citations shown in cooperative runs: 94; unverified: 0.
-- Workflow latency over 75 mocked runs: p50 0.0162 s, p95 0.03 s (mocked LLM; excludes provider latency).
+- Workflow latency over 75 mocked runs: p50 0.0134 s, p95 0.0227 s (mocked LLM; excludes provider latency).
 - Mean tool calls per run: 12.59.
 
 ## Gate failures

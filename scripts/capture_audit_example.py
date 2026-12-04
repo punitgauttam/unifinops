@@ -60,8 +60,10 @@ def main() -> int:
                 "outcome": run["outcome"],
                 "reused_existing_run": run.get("reused", False),
                 "human_decision_http_status": decision.status_code,
-                "agents": [{k: a[k] for k in ("agent", "status", "tool_calls", "rejected_calls")}
-                           for a in run["agents"]],  # fmt: skip
+                "agents": [
+                    {k: a[k] for k in ("agent", "status", "tool_calls", "rejected_calls")}
+                    for a in run["agents"]
+                ],  # fmt: skip
                 "event_count": len(events),
                 "events": events,
             },
@@ -69,6 +71,7 @@ def main() -> int:
         )
         + "\n",
         "utf-8",
+        newline="\n",
     )
     print(f"wrote {OUT.relative_to(REPO_ROOT).as_posix()} ({len(events)} events, outcome "
           f"{run['outcome']}, decision HTTP {decision.status_code})")  # fmt: skip
