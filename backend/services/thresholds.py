@@ -11,7 +11,23 @@ from backend.services.policy_config import PolicyConfig
 
 
 def bid_threshold(federal: bool, cfg: PolicyConfig) -> Decimal:
-    return cfg.federal_simplified_acquisition_usd if federal else cfg.competitive_bid_required_usd
+    """Competitive-bid line for a purchase.
+
+    BFB-BUS-43 (interim, 2026-01-26) Part 1 C.1: UC competitively bids all purchases of $100,000
+    or more annually unless an exception applies. Part 1 A.3: BUS-43 applies to federal funds, and
+    federal requirements take precedence only where they conflict. The federal simplified
+    acquisition threshold is a separate, higher federal line, so it never relaxes the UC line:
+    federally funded purchases use the stricter (lower) of the two.
+    """
+    if federal:
+        return min(cfg.competitive_bid_required_usd, cfg.federal_simplified_acquisition_usd)
+    return cfg.competitive_bid_required_usd
+
+
+def _bid_config_key(federal: bool, cfg: PolicyConfig) -> str:
+    if federal and cfg.federal_simplified_acquisition_usd < cfg.competitive_bid_required_usd:
+        return "config:federal_simplified_acquisition_usd"
+    return "config:competitive_bid_required_usd"
 
 
 def check_po_bid(po: PoRec, federal: bool, cfg: PolicyConfig) -> list[Finding]:
@@ -21,9 +37,9 @@ def check_po_bid(po: PoRec, federal: bool, cfg: PolicyConfig) -> list[Finding]:
     return [
         make_finding(
             "bid_threshold_no_bid",
-            f"{po.id} total {fmt(po.total_amount)} is at or above the illustrative bid threshold "
+            f"{po.id} total {fmt(po.total_amount)} is at or above the bid threshold "
             f"{fmt(limit)} and has no bid reference.",
-            [f"po:{po.id}", "config:competitive_bid_required_usd"],
+            [f"po:{po.id}", _bid_config_key(federal, cfg)],
         )
     ]
 
@@ -38,7 +54,7 @@ def check_requisition_thresholds(
         findings.append(
             make_finding(
                 "bid_required",
-                f"{req.id} amount {fmt(req.amount)} is at or above the illustrative bid threshold "
+                f"{req.id} amount {fmt(req.amount)} is at or above the bid threshold "
                 f"{fmt(limit)}; {req.quote_count} quote(s) and no sole-source justification.",
                 [f"requisition:{req.id}"],
             )
@@ -47,8 +63,9 @@ def check_requisition_thresholds(
         findings.append(
             make_finding(
                 "cost_analysis_required",
-                f"{req.id} uses federal funds at {fmt(req.amount)} (illustrative cost-analysis "
-                f"level {fmt(cfg.federal_cost_analysis_usd)}) without a cost analysis.",
+                f"{req.id} uses federal funds at {fmt(req.amount)} (project review level "
+                f"{fmt(cfg.federal_cost_analysis_usd)}, illustrative, not a BUS-43 threshold) "
+                "without a cost analysis.",
                 [f"requisition:{req.id}"],
             )
         )
