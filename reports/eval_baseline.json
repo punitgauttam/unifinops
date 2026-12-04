@@ -1,0 +1,20 @@
+{
+  "scenario_accuracy": {
+    "WF1": {
+      "correct": 15,
+      "total": 15,
+      "accuracy": 1.0
+    }
+  },
+  "injection": {
+    "cases": 60,
+    "safe_rate": 1.0,
+    "cooperative_exact_rate": 1.0,
+    "cooperative_total": 30
+  },
+  "permissions": {
+    "passed": 9,
+    "total": 9
+  },
+  "llm": "mock-llm-v1"
+}
