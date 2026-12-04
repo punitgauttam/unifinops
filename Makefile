@@ -45,7 +45,8 @@ eval-baseline:
 drift:
 	uv run python -m ml.drift
 
-# Train a model version. Versions are immutable: use VERSION=iforest-v2 for a new one.
+# Train a model version. Versions are immutable: the default (serving) version refuses to retrain;
+# use VERSION=iforest-v2 for a candidate, written to ml/models/<VERSION>/ only (reports/ untouched).
 VERSION ?= iforest-v1
 train:
 	uv run python -m ml.anomaly train --version $(VERSION)
