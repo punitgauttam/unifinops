@@ -501,3 +501,31 @@ drift, reproduce, security, docker build).
 - The dashboard runs locally (`make ui`); only PostgreSQL and the API are containerised.
 
 **Next**: block 10, quality gates, freeze, and fresh-clone verification.
+
+**CI**: run 47438664712 (block 9 commit), success (all 6 jobs).
+
+## Block 10 - Quality gates and freeze
+
+**Done**: no new features.
+- Fresh-clone verification:
+  - Cloned github.com/punitgauttam/unifinops at 710f322 into a scratch directory and ran
+    `cp .env.example .env` and `uv sync --locked --all-groups`.
+  - Ran `docker compose up -d postgres` on a new, empty volume.
+  - Ran `make check` (238 passed, 83.26%), `make test-integration` (52 passed), `make eval`
+    (gate PASS), `make reproduce` (PASS, hash cc6c4aa0...), `make security` (clean), and
+    `make drift` (PASS). Every target exited 0.
+- README quick start, run in the clone:
+  - `make db`: 160 invoices, 12 funds, 42 policy chunks.
+  - `make stack`: API health ok; the WF3 scan returned the expected ranking.
+  - `make ui`: Streamlit health ok.
+- After the check: removed the clone's containers and volume and restored the working
+  database.
+- `reports/SUMMARY.md` records the evidence index, results, test and dependency summary, and
+  limitations.
+
+**Limitations**: see `reports/SUMMARY.md`. The eval baseline is unchanged since block 5.
+
+**Manual steps remaining**:
+- Branch protection on `main` (required CI checks).
+- Verify `config/policy_thresholds.yaml` against the current BUS-43 / campus policy.
+- Dashboard screenshots and the 2-minute backup demo video.
