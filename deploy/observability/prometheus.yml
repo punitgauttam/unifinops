@@ -1,0 +1,11 @@
+# Local SYNTHETIC stack only. Metrics carry no ids, tokens, prompts or document text.
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: unifinops-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]
+  - job_name: unifinops-worker
+    static_configs:
+      - targets: ["worker:9101"]

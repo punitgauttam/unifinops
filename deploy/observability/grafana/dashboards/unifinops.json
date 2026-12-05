@@ -1,0 +1,270 @@
+{
+ "uid": "unifinops-perf",
+ "title": "UniFinOps performance (SYNTHETIC, local)",
+ "schemaVersion": 39,
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "refresh": "10s",
+ "panels": [
+  {
+   "id": 1,
+   "type": "timeseries",
+   "title": "API latency p95 by route (HTTP acknowledgement)",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 0
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, route) (rate(unifinops_http_request_duration_seconds_bucket[1m])))",
+     "legendFormat": "{{route}}"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "timeseries",
+   "title": "Requests/s by status class",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 0
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (status_class) (rate(unifinops_http_requests_total[1m]))",
+     "legendFormat": "{{status_class}}"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "In-flight requests and refusals",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(unifinops_http_inflight_requests)",
+     "legendFormat": "in flight"
+    },
+    {
+     "refId": "B",
+     "expr": "sum by (reason) (rate(unifinops_http_rejected_total[1m]))",
+     "legendFormat": "refused {{reason}}/s"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "timeseries",
+   "title": "DB pool: checked out, wait p95, timeouts",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(unifinops_db_pool_checked_out)",
+     "legendFormat": "checked out"
+    },
+    {
+     "refId": "B",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(unifinops_db_pool_wait_seconds_bucket[1m])))",
+     "legendFormat": "wait p95 (s)"
+    },
+    {
+     "refId": "C",
+     "expr": "sum(rate(unifinops_db_pool_events_total{event=\"timeout\"}[1m]))",
+     "legendFormat": "timeouts/s"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Queue depth and oldest queued job age",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 16
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "max by (status) (unifinops_queue_jobs{status=~\"queued|running\"})",
+     "legendFormat": "{{status}}"
+    },
+    {
+     "refId": "B",
+     "expr": "max(unifinops_queue_oldest_queued_age_seconds)",
+     "legendFormat": "oldest queued age (s)"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Queue wait vs execution p95 (end-to-end = ack + wait + execution)",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 16
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, workflow) (rate(unifinops_job_queue_wait_seconds_bucket[1m])))",
+     "legendFormat": "queue wait {{workflow}}"
+    },
+    {
+     "refId": "B",
+     "expr": "histogram_quantile(0.95, sum by (le, workflow) (rate(unifinops_job_execution_seconds_bucket[1m])))",
+     "legendFormat": "execution {{workflow}}"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "LLM provider latency p95 and events",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 24
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, model, outcome) (rate(unifinops_llm_call_duration_seconds_bucket[1m])))",
+     "legendFormat": "{{model}} {{outcome}}"
+    },
+    {
+     "refId": "B",
+     "expr": "sum by (event) (rate(unifinops_llm_events_total[1m]))",
+     "legendFormat": "{{event}}/s"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Stage p95: workflow total, agent, model call, tool call, RAG",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 24
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "unifinops-prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, stage) (rate(unifinops_stage_duration_seconds_bucket[1m])))",
+     "legendFormat": "{{stage}}"
+    }
+   ]
+  }
+ ],
+ "tags": [
+  "unifinops",
+  "synthetic"
+ ]
+}

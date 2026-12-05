@@ -1,0 +1,105 @@
+# ILLUSTRATIVE TEMPLATE - not deployed or tested on a cluster. See deploy/k8s/README.md.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unifinops-api
+  labels: {app: unifinops-api}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: unifinops-api}
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: unifinops-api}
+    spec:
+      terminationGracePeriodSeconds: 45
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: api
+          image: ghcr.io/OWNER/unifinops:VERSION  # placeholder; no image is published by this project
+          ports: [{containerPort: 8000, name: http}]
+          env:
+            - {name: API_WORKERS, value: "1"}  # one process per pod; scale with replicas
+            - {name: WORKFLOW_EXECUTION_MODE, value: queued}
+            - {name: DOCUMENT_STORE, value: postgres}
+            - {name: LLM_MODE, value: mock}
+            - {name: DB_POOL_SIZE, value: "5"}
+            - {name: DB_MAX_OVERFLOW, value: "5"}
+            - {name: DB_POOL_TIMEOUT_S, value: "10"}
+            - {name: DB_STATEMENT_TIMEOUT_MS, value: "30000"}
+            - {name: QUEUE_MAX_DEPTH, value: "5000"}
+            - {name: QUEUE_MAX_PER_USER, value: "20"}
+            - {name: SEED_ON_START, value: "false"}
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: unifinops-db, key: database_url}}
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 6
+          startupProbe:
+            httpGet: {path: /health/live, port: http}
+            periodSeconds: 2
+            failureThreshold: 60
+          lifecycle:
+            preStop:  # let the load balancer stop routing before Uvicorn starts its graceful stop
+              exec: {command: ["sleep", "10"]}
+          volumeMounts:
+            - {name: prom-multiproc, mountPath: /tmp/prometheus-multiproc}
+      volumes:
+        - name: prom-multiproc
+          emptyDir: {medium: Memory, sizeLimit: 64Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unifinops-api
+spec:
+  type: ClusterIP
+  selector: {app: unifinops-api}
+  ports: [{name: http, port: 8000, targetPort: http}]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: unifinops-api
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: unifinops-api}
+  minReplicas: 3   # warm capacity for sudden spikes
+  maxReplicas: 12  # 12 pods x 10 connections = 120: must fit the PgBouncer/DB budget
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 60}
+    # With a Prometheus metrics adapter, also scale on admitted in-flight requests per pod:
+    # - type: Pods
+    #   pods:
+    #     metric: {name: unifinops_http_inflight_requests}
+    #     target: {type: AverageValue, averageValue: "6"}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies: [{type: Percent, value: 100, periodSeconds: 30}]
+    scaleDown:
+      stabilizationWindowSeconds: 300  # cooldown: avoid flapping after a spike
+      policies: [{type: Pods, value: 1, periodSeconds: 60}]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: unifinops-api
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels: {app: unifinops-api}
