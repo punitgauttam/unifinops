@@ -102,6 +102,54 @@ API docs at `http://127.0.0.1:8000/docs`. Development uses a mocked LLM; set a p
 | `make perf-smoke` | k6 smoke test against the local stack (5 VUs, mocked LLM) |
 | `make perf-local` | Opt-in stepped load test on this machine (see `docs/PERFORMANCE_AND_SCALING.md`) |
 | `make demo` | Automated screenshots and a 90-120 s WebM of the dashboard into `reports/demo_assets/` |
+| `make stack-replicas` | Two API replicas behind nginx (127.0.0.1:8090) and two queued workers |
+| `make perf-ops` | Opt-in stepped load on approvals, decisions, knowledge search and summary (via the balancer) |
+| `make replica-check` | Multi-replica checks: shared state, duplicates, worker crash, graceful stop, replica loss |
+| `make ui-perf` | Dashboard page times and API calls per page (Playwright, installed Chrome) |
+| `make llm-benchmark` | Opt-in live-provider benchmark (TTFT, latency, tokens, cost); needs `LLM_BENCH_MODEL` |
+
+## Roles and what they can do
+
+| Role (SYNTHETIC demo user) | Starts | Decides |
+|---|---|---|
+| `ap_officer` | WF1 invoice upload | none |
+| `dept_admin` | WF2 requisition check | none |
+| `procurement_reviewer` | WF2 requisition check | WF2 requests |
+| `finance_approver` | WF3 fund scan | WF1 requests |
+| `fund_owner` | WF3 fund scan | their own WF3 brief acknowledgement |
+| `auditor` | none | none (reads runs, jobs, audit trails) |
+
+Example: `POST /wf2/requisitions/SYN-REQ-0101/check` as `dept_admin` returns the outcome
+(`ready_for_human_review`, `needs_more_information` or `blocked`), the deterministic findings, the
+missing-documents checklist and an approval request for a `procurement_reviewer`. In queued mode it
+returns `202` with `/jobs/{id}`. Full reference: `docs/API_REFERENCE.md`.
+
+## Configuration (environment variables)
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `DATABASE_URL` | local compose PostgreSQL | Source of truth (and the job queue) |
+| `WORKFLOW_EXECUTION_MODE` | `inline` | `queued` returns 202 and workers run workflows |
+| `DOCUMENT_STORE` | `file` | `postgres` is required in queued mode (shared across replicas) |
+| `DB_POOL_SIZE` / `DB_MAX_OVERFLOW` | 5 / 5 | Per-process pool; see the connection budget in `docs/PERFORMANCE_AND_SCALING.md` |
+| `API_WORKERS` | 2 | Uvicorn processes per API container |
+| `API_MAX_INFLIGHT`, `API_ADMISSION_TIMEOUT_S` | pool size, 5 s | Admission control (503 + Retry-After) |
+| `QUEUE_MAX_DEPTH`, `QUEUE_MAX_PER_USER` | 1000, 20 | Queue backpressure (503 / 429) |
+| `WORKER_CONCURRENCY`, `JOB_LEASE_S`, `JOB_MAX_ATTEMPTS` | 2, 300, 3 | Worker threads, lease, retries |
+| `LLM_MODE`, `LLM_MODEL`, `LLM_API_KEY` | mock | Live provider is opt-in; CI uses the mocked LLM |
+| `EMBEDDING_MODEL` | unset (hashing embedder) | LiteLLM embedding model for retrieval |
+| `LOG_LEVEL`, `METRICS_ENABLED` | `INFO`, true | JSON logs with correlation ids; `/metrics` |
+| `UNIFINOPS_API_URL`, `UNIFINOPS_PROMETHEUS_URL` | 127.0.0.1:8000, :9091 | Dashboard targets |
+
+Schema changes are Alembic migrations (`make db-migrate`; the API container migrates on start).
+
+## Performance (measured on one laptop, mocked LLM)
+
+Two API containers served the approvals/knowledge/summary mix at about 200-240 requests/s before
+latency rose, with 0 errors up to 500 VUs. A 1,000-VU reviewer profile with think time passed every
+threshold (p95 39 ms, 0 errors). Two workers complete about 3.5 workflows/s. **5,000-10,000 users
+are not verified**, and live-LLM latency is pending credentials. Details and the method:
+`docs/PERFORMANCE_REPORT.md`; limitations: `docs/KNOWN_LIMITATIONS.md`.
 
 ## Data policy
 
@@ -117,6 +165,11 @@ values and are not UC policy unless verified.
 - `AGENTS.md`: short pointer and Codex role
 - `PLAN.md`: 20-hour build schedule and 10-hour poster/presentation plan
 - `docs/CI_CD_AND_TESTING.md`: pipeline and testing strategy
+- `docs/ARCHITECTURE.md`, `docs/WORKFLOW_LIFECYCLE.md`, `docs/API_REFERENCE.md`: design, one
+  request traced through the code, endpoints
+- `docs/OBSERVABILITY.md`: metrics, logs with correlation ids, Grafana, health checks
+- `docs/DEMO_GUIDE.md`: a 10-minute walk-through
+- `docs/PERFORMANCE_REPORT.md`, `docs/KNOWN_LIMITATIONS.md`: measured results and what is not done
 - `docs/PERFORMANCE_AND_SCALING.md`, `docs/SCALING_RUNBOOK.md`: measurements, queued execution,
   connection budget, scale-out design (5k-10k user profiles are NOT VERIFIED)
 - `reports/performance/`: baseline and optimization results (SYNTHETIC data, mocked LLM)

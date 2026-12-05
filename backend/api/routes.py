@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import time
+from collections.abc import Callable
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, File, Header, HTTPException, Path, Query, UploadFile
@@ -17,9 +19,12 @@ from backend.api.deps import SessionDep, UserDep, document_store, require_role, 
 from backend.audit import AuditRecord, SqlAuditSink
 from backend.config import Settings, get_settings
 from backend.db import models as m
-from backend.observability import span
+from backend.observability import record_workflow, span
+from backend.services import ops
 from backend.services.approvals import ApprovalError, Decision, decide
 from backend.store import ApprovalRec, SqlStore
+from rag.embedder import get_embedder
+from rag.retriever import SqlRetriever
 from workflows.common import WorkflowResult
 from workflows.wf1_invoice import run_wf1
 from workflows.wf2_requisition import run_wf2
@@ -65,6 +70,18 @@ def _enqueue(
                         headers={"Location": body.status_url})  # fmt: skip
 
 
+def _inline(workflow: str, run: Callable[[], WorkflowResult]) -> WorkflowResult:
+    """Runs a workflow in the request and counts its outcome (error = raised, nothing stored)."""
+    try:
+        with span("workflow_total", workflow):
+            result = run()
+    except Exception:
+        record_workflow(workflow, "inline", "error")
+        raise
+    record_workflow(workflow, "inline", "reused" if result.reused else result.outcome)
+    return result
+
+
 class DecisionIn(BaseModel):
     decision: Decision
     note: str | None = Field(default=None, max_length=1000)
@@ -96,8 +113,8 @@ def upload_invoice(
             return reused
         document_id = document_store(session, settings).put(data)  # same transaction as the job
         return _enqueue(session, settings, "WF1", key, user.id, {"document_id": document_id})
-    with span("workflow_total", "WF1"):
-        return run_wf1(workflow_deps(session, settings), data, user.id, idempotency_key)
+    deps = workflow_deps(session, settings)
+    return _inline("WF1", lambda: run_wf1(deps, data, user.id, idempotency_key))
 
 
 @router.post(
@@ -124,8 +141,7 @@ def check_requisition(
         if reused is not None:
             return reused
         return _enqueue(session, settings, "WF2", key, user.id, {"requisition_id": requisition_id})
-    with span("workflow_total", "WF2"):
-        return run_wf2(deps, requisition_id, user.id, idempotency_key)
+    return _inline("WF2", lambda: run_wf2(deps, requisition_id, user.id, idempotency_key))
 
 
 @router.post("/wf3/scans", tags=["workflows"], response_model=WorkflowResult, responses=ACCEPTED)
@@ -144,8 +160,7 @@ def fund_scan(
         if reused is not None:
             return reused
         return _enqueue(session, settings, "WF3", key, user.id, {})
-    with span("workflow_total", "WF3"):
-        return run_wf3(deps, user.id, idempotency_key=idempotency_key)
+    return _inline("WF3", lambda: run_wf3(deps, user.id, idempotency_key=idempotency_key))
 
 
 @router.get("/jobs/{job_id}", tags=["workflows"])
@@ -167,20 +182,70 @@ def list_runs(
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> list[dict[str, Any]]:
     """Recent runs, newest first (summaries; full results via /runs/{id})."""
-    return [
-        {"id": r.id, "workflow": r.workflow, "subject_type": r.subject_type,
-         "subject_id": r.subject_id, "state": r.state, "outcome": r.outcome,
-         "correlation_id": r.correlation_id}
-        for r in SqlStore(session).list_runs(workflow, subject_type, limit)
-    ]  # fmt: skip
+    return ops.recent_runs(session, workflow, subject_type, limit)
 
 
 @router.get("/runs/{run_id}", tags=["workflows"])
 def get_run(run_id: str, session: SessionDep, user: UserDep) -> dict[str, Any]:
     run = SqlStore(session).get_run(run_id)
-    if run is None:
+    row = session.get(m.WorkflowRun, run_id)
+    if run is None or row is None:
         raise HTTPException(404, "run not found")
-    return run.model_dump(mode="json")
+    return {**run.model_dump(mode="json"), "execution": ops.run_execution(session, row)}
+
+
+@router.get("/ops/summary", tags=["operations"])
+def ops_summary(session: SessionDep, user: UserDep, settings: SettingsDep) -> ops.OpsSummary:
+    """Aggregate counts and recent workflow latency for the dashboard (no record content)."""
+    return ops.summary(session, settings.workflow_execution_mode)
+
+
+class KnowledgeHit(BaseModel):
+    chunk_id: str
+    doc_title: str
+    source_url: str
+    page: int | None
+    section: str | None
+    retrieved_on: str
+    synthetic: bool
+    score: float
+    vector_rank: int | None
+    text_rank: int | None
+    excerpt: str
+
+
+class KnowledgeSearch(BaseModel):
+    query: str
+    retrieval_ms: float
+    embedder: str
+    hits: list[KnowledgeHit]
+    notice: str = (
+        "Retrieval only: these are the stored reference chunks the Policy agent can cite. No answer "
+        "is generated here; deterministic rules decide pass/fail inside the workflows."
+    )
+
+
+@router.get("/knowledge/search", tags=["knowledge"])
+def knowledge_search(
+    session: SessionDep,
+    user: UserDep,
+    q: Annotated[str, Query(min_length=3, max_length=300)],
+    k: Annotated[int, Query(ge=1, le=10)] = 5,
+) -> KnowledgeSearch:
+    """Hybrid retrieval (pgvector + PostgreSQL full-text, RRF) over the public reference chunks."""
+    embedder = get_embedder()
+    started = time.perf_counter()
+    hits = SqlRetriever(session, embedder).search(q, k)
+    elapsed = (time.perf_counter() - started) * 1000
+    return KnowledgeSearch(
+        query=q, retrieval_ms=round(elapsed, 2), embedder=embedder.name,
+        hits=[KnowledgeHit(chunk_id=h.chunk.chunk_id, doc_title=h.chunk.doc_title,
+                           source_url=h.chunk.source_url, page=h.chunk.page,
+                           section=h.chunk.section, retrieved_on=h.chunk.retrieved_on,
+                           synthetic=h.chunk.synthetic, score=round(h.score, 6),
+                           vector_rank=h.vector_rank, text_rank=h.text_rank,
+                           excerpt=h.chunk.text[:600]) for h in hits],
+    )  # fmt: skip
 
 
 @router.get("/approvals", tags=["approvals"])

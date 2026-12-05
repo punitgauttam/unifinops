@@ -13,6 +13,7 @@ from sqlalchemy import text
 from backend.api.routes import router
 from backend.config import get_settings
 from backend.db.session import probe_engine
+from backend.logging_setup import configure_logging
 from backend.observability import ObservabilityMiddleware, metrics_payload
 
 
@@ -26,6 +27,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 settings = get_settings()
+configure_logging(settings.log_level)  # JSON lines with ts, level, logger, correlation_id
 app = FastAPI(
     title="UniFinOps API",
     version="0.1.0",

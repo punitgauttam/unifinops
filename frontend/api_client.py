@@ -46,6 +46,7 @@ class Api:
         sleep: Callable[[float], None] = time.sleep,
     ):
         self._job_timeout_s, self._sleep = job_timeout_s, sleep
+        self.base_url = base_url.rstrip("/")
         self._client = httpx.Client(
             base_url=base_url.rstrip("/"),
             headers={"Authorization": f"Bearer {token}"},
@@ -53,7 +54,7 @@ class Api:
             transport=transport,
         )
 
-    def _call(self, method: str, path: str, **kwargs: Any) -> Any:
+    def _request(self, method: str, path: str, **kwargs: Any) -> httpx.Response:
         try:
             r = self._client.request(method, path, **kwargs)
         except httpx.HTTPError as exc:
@@ -64,6 +65,10 @@ class Api:
             except ValueError:
                 detail = r.text
             raise ApiError(r.status_code, detail)
+        return r
+
+    def _call(self, method: str, path: str, **kwargs: Any) -> Any:
+        r = self._request(method, path, **kwargs)
         if r.status_code == 202:  # queued execution: wait for the worker, then load the run
             return self._finished(r.json())
         return r.json()
@@ -127,6 +132,94 @@ class Api:
     def fund_scan(self) -> dict[str, Any]:
         result: dict[str, Any] = self._call("POST", "/wf3/scans")
         return result
+
+
+class Submission(dict[str, Any]):
+    """A workflow submission: kind 'result' (inline run finished) or 'job' (queued, poll it)."""
+
+    @property
+    def kind(self) -> str:
+        return str(self["kind"])
+
+    @property
+    def body(self) -> dict[str, Any]:
+        body: dict[str, Any] = self["body"]
+        return body
+
+
+class DashboardApi(Api):
+    """Non-blocking calls for the dashboard: submissions return immediately (the page polls the
+    job), plus the read-only operational endpoints."""
+
+    def _submit(self, path: str, key: str | None = None, **kwargs: Any) -> Submission:
+        headers = {"Idempotency-Key": key} if key else None
+        r = self._request("POST", path, headers=headers, **kwargs)
+        return Submission(kind="job" if r.status_code == 202 else "result", body=r.json())
+
+    def submit_invoice(self, name: str, pdf: bytes, key: str | None = None) -> Submission:
+        return self._submit("/wf1/invoices", key, files={"file": (name, pdf, "application/pdf")})
+
+    def submit_requisition(self, requisition_id: str, key: str | None = None) -> Submission:
+        return self._submit(f"/wf2/requisitions/{requisition_id}/check", key)
+
+    def submit_fund_scan(self, key: str | None = None) -> Submission:
+        return self._submit("/wf3/scans", key)
+
+    def job(self, status_url: str) -> dict[str, Any]:
+        result: dict[str, Any] = self._request("GET", status_url).json()
+        return result
+
+    def recent_runs(self, workflow: str | None = None, limit: int = 20) -> list[dict[str, Any]]:
+        params: dict[str, Any] = {"limit": limit}
+        if workflow:
+            params["workflow"] = workflow
+        result: list[dict[str, Any]] = self._call("GET", "/runs", params=params)
+        return result
+
+    def approval(self, approval_id: str) -> dict[str, Any]:
+        result: dict[str, Any] = self._call("GET", f"/approvals/{approval_id}")
+        return result
+
+    def approvals_page(self, status: str, limit: int = 50, offset: int = 0) -> list[dict[str, Any]]:
+        params = {"status": status, "limit": limit, "offset": offset}
+        result: list[dict[str, Any]] = self._call("GET", "/approvals", params=params)
+        return result
+
+    def ops_summary(self) -> dict[str, Any]:
+        result: dict[str, Any] = self._call("GET", "/ops/summary")
+        return result
+
+    def knowledge(self, query: str, k: int = 5) -> dict[str, Any]:
+        result: dict[str, Any] = self._call("GET", "/knowledge/search", params={"q": query, "k": k})
+        return result
+
+    def ready(self) -> dict[str, Any]:
+        """Readiness without raising: the dashboard shows the state either way."""
+        try:
+            r = self._client.get("/health/ready")
+        except httpx.HTTPError as exc:
+            return {"status": "unreachable", "database": type(exc).__name__}
+        result: dict[str, Any] = r.json()
+        return result
+
+    def metrics_text(self) -> str:
+        return self._request("GET", "/metrics").text
+
+
+def prometheus_query(base_url: str, promql: str, timeout_s: float = 3.0) -> float | None:
+    """One instant PromQL query; None when Prometheus is unreachable or returns no sample."""
+    try:
+        r = httpx.get(f"{base_url.rstrip('/')}/api/v1/query", params={"query": promql},
+                      timeout=timeout_s)  # fmt: skip
+        data = r.json()["data"]["result"]
+    except (httpx.HTTPError, ValueError, KeyError):
+        return None
+    if not data:
+        return None
+    try:
+        return float(data[0]["value"][1])
+    except (KeyError, IndexError, ValueError):
+        return None
 
 
 def packet_sections(packet: dict[str, Any]) -> dict[str, Any]:

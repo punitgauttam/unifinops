@@ -272,6 +272,7 @@ class WorkflowJob(Base):
     __table_args__ = (
         Index("ix_workflow_jobs_claim", "status", "available_at"),
         Index("ix_workflow_jobs_requester", "requested_by", "status"),
+        Index("ix_workflow_jobs_run_id", "run_id"),
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)

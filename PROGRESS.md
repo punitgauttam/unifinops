@@ -670,3 +670,60 @@ replicas, the k8s templates, and Streamlit under load.
 - `make eval`: gate PASS, only latency changed.
 - `make drift`, `make reproduce`: PASS. `make security`: clean.
 - `make perf-smoke` on a fresh queued stack: 0 errors, 55 of 55 jobs succeeded.
+
+## Final engineering, UI, observability and readiness pass (2026-12-06)
+
+**Built**
+- Dashboard (Streamlit, real API calls only), with pages:
+  - Overview: aggregates and readiness.
+  - Run a workflow: validated inputs, inline results or non-blocking job polling.
+  - Runs and run details: mode, queue wait, per-agent latency, factual timeline, no reasoning text.
+  - Approvals: work queue and history.
+  - Fund risk.
+  - Knowledge: retrieval-only search with provenance.
+  - Monitoring: live `/metrics`, plus Prometheus when reachable; "unavailable", never a fake zero.
+  - Audit trail.
+- API:
+  - `GET /ops/summary` (aggregates only) and `GET /knowledge/search`.
+  - `execution` details on `/runs/{id}`.
+  - Migration 0004 (index on `workflow_jobs.run_id`).
+- Metrics: workflow outcomes, job end-to-end, tool calls, RAG retrieval and chunk count, SQL
+  statement duration; worker targets scraped; 8 new Grafana panels.
+- Logs: JSON lines with timestamps and correlation ids. These are the HTTP request id (`X-Request-ID`,
+  sanitised and echoed), `job:<id>` in workers, and the run's correlation id during a workflow.
+  Entry points run in an isolated context so the value cannot leak.
+- Multi-replica stack (`make stack-replicas`: nginx plus two API replicas and two workers),
+  `scripts/replica_check.py`, `loadtests/k6/ops_mix.js`, `scripts/ui_perf.py`, and the opt-in
+  `scripts/llm_benchmark.py`.
+- Docs: `API_REFERENCE`, `WORKFLOW_LIFECYCLE`, `OBSERVABILITY`, `DEMO_GUIDE`,
+  `PERFORMANCE_REPORT`, `KNOWN_LIMITATIONS`; README and architecture updated.
+
+**Bugs found and fixed**
+- **Worker health check.** It imported the whole worker, outlived Docker's timeout under load, and
+  the timed-out checks piled up. That exhausted memory, crashed PostgreSQL and hung Docker. Fix:
+  `workflows/healthcheck.py`, standard library only.
+- **Load balancer.** nginx's default 512 connections produced 500s at 250 VUs; now 8192.
+- **Log correlation.** It was never set (always "-").
+- **Monitoring page.** It ran 17 PromQL queries serially (now parallel) and re-probed an unreachable
+  Prometheus on every view (now cached and can be disabled). It also showed `NULL` and `53.00`.
+- **Demo capture.** It could not open a select box at the viewport edge.
+
+**Measured** (details in `docs/PERFORMANCE_REPORT.md`; mocked LLM, one laptop)
+- Reads (`ops_mix`): saturates at about 200-240 req/s on two API containers, with 0 errors up to
+  500 VUs.
+- Queued workflows: about 3.5 per second with two workers.
+- 1,000-VU think-time profile: 0 errors, p95 39 ms, all thresholds met.
+- Replica check: PASS.
+- Dashboard pages: 0.14-0.74 s.
+
+**Not verified**
+- 5k and 10k VUs: the load generator does not fit in this machine's memory.
+- A hosted LLM provider: no credentials.
+- The Kubernetes manifests on a real cluster: schema-validated only.
+
+**Checks (local)**
+- `make check`: 331 passed, coverage 80.22%.
+- `make test-integration`: 77 passed, on an isolated `unifinops_it` database.
+- `make eval`, `drift`, `reproduce`: PASS. `make security`: clean.
+- `make perf-smoke`: 0 errors.
+- `make demo`: PASS. `make replica-check`: PASS.

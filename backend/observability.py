@@ -12,6 +12,7 @@ folder before start; /metrics then aggregates all worker processes.
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 import re
 import time
@@ -32,6 +33,10 @@ from prometheus_client.core import GaugeMetricFamily
 from prometheus_client.registry import Collector
 from sqlalchemy import Engine, event, text
 
+from backend.logging_setup import correlation_id, safe_request_id
+
+log = logging.getLogger("unifinops.http")
+SLOW_REQUEST_S = 2.0  # slow or failed requests are logged (route template only, no query/body)
 Scope = MutableMapping[str, Any]
 Message = MutableMapping[str, Any]
 Receive = Callable[[], Awaitable[Message]]
@@ -44,8 +49,11 @@ LATENCY_BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 
 STAGES = frozenset({
     "auth", "db_session_acquire", "pdf_parse", "rag_embed", "rag_vector_query",
     "rag_fulltext_query", "llm_call", "tool_call", "agent", "workflow_state", "workflow_total",
-    "queue_wait", "job_execution", "approval_persist",
+    "queue_wait", "job_execution", "approval_persist", "rag_retrieve",
 })  # fmt: skip
+OUTCOMES = frozenset({"ready_for_human_review", "needs_more_information", "blocked", "reused",
+                      "error"})  # fmt: skip
+TOOL_OUTCOMES = frozenset({"ok", "rejected", "invalid_arguments", "error"})
 _DETAIL = re.compile(r"^[A-Za-z0-9_.:\-]{1,48}$")
 _MAX_DETAILS = 300
 _seen_details: set[str] = set()
@@ -95,6 +103,26 @@ LLM_EVENTS = Counter(
 )  # fmt: skip
 LLM_TOKENS = Counter("unifinops_llm_tokens", "Tokens reported by the provider", ["model", "kind"])
 JOBS = Counter("unifinops_jobs", "Workflow job transitions", ["workflow", "event"])
+WORKFLOW_RUNS = Counter(
+    "unifinops_workflow_runs", "Finished workflow requests by outcome (error = raised, not stored)",
+    ["workflow", "mode", "outcome"],
+)  # fmt: skip
+JOB_END_TO_END = Histogram(
+    "unifinops_job_end_to_end_seconds", "Queued job: enqueue to successful completion",
+    ["workflow"], buckets=LATENCY_BUCKETS,
+)  # fmt: skip
+RAG_CHUNKS = Histogram(
+    "unifinops_rag_retrieved_chunks", "Chunks returned per retrieval",
+    buckets=(0, 1, 2, 3, 5, 8, 13, 21),
+)  # fmt: skip
+TOOL_CALLS = Counter(
+    "unifinops_tool_calls", "Agent tool calls by outcome (rejected = not on the allowlist)",
+    ["tool", "outcome"],
+)  # fmt: skip
+DB_QUERY = Histogram(
+    "unifinops_db_query_duration_seconds", "SQL statement execution time (no statement labels)",
+    buckets=(0.0005, 0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 30),
+)  # fmt: skip
 JOB_QUEUE_WAIT = Histogram(
     "unifinops_job_queue_wait_seconds", "Time from enqueue to a worker starting the job",
     ["workflow"], buckets=LATENCY_BUCKETS,
@@ -130,6 +158,19 @@ def span(stage: str, detail: str = "") -> Iterator[None]:
         )
 
 
+def record_workflow(workflow: str, mode: str, outcome: str) -> None:
+    """Counts a finished workflow request. Outcomes and modes are fixed sets."""
+    WORKFLOW_RUNS.labels(
+        workflow if workflow in ("WF1", "WF2", "WF3") else "other",
+        mode if mode in ("inline", "queued") else "other",
+        outcome if outcome in OUTCOMES else "other",
+    ).inc()
+
+
+def record_tool_call(tool: str, outcome: str) -> None:
+    TOOL_CALLS.labels(label(tool), outcome if outcome in TOOL_OUTCOMES else "other").inc()
+
+
 def observe_stage(stage: str, detail: str, seconds: float) -> None:
     if stage not in STAGES:
         raise ValueError(f"unknown stage {stage!r}")
@@ -157,6 +198,22 @@ def install_pool_metrics(engine: Engine) -> None:
     @event.listens_for(engine, "invalidate")
     def _invalidate(*_: Any) -> None:
         DB_POOL_EVENTS.labels("invalidate").inc()
+
+    @event.listens_for(engine, "before_cursor_execute")
+    def _before(conn: Any, *_: Any) -> None:
+        conn.info.setdefault("_q_started", []).append(time.perf_counter())
+
+    @event.listens_for(engine, "after_cursor_execute")
+    def _after(conn: Any, *_: Any) -> None:
+        started = conn.info.get("_q_started")
+        if started:
+            DB_QUERY.observe(time.perf_counter() - started.pop())
+
+    @event.listens_for(engine, "handle_error")
+    def _error(context: Any) -> None:
+        started = context.connection.info.get("_q_started") if context.connection else None
+        if started:
+            started.pop()
 
 
 # ---- queue depth (read from PostgreSQL at scrape time) ----------------------------------------
@@ -252,7 +309,24 @@ class ObservabilityMiddleware:
         if path.startswith(EXEMPT):
             await self.app(scope, receive, send)
             return
-        length = dict(scope.get("headers") or []).get(b"content-length")
+        headers = dict(scope.get("headers") or [])
+        request_id = safe_request_id(headers.get(b"x-request-id", b"").decode("latin-1"))
+        token = correlation_id.set(request_id)
+        try:
+            await self._admit(scope, receive, send, method, headers, request_id)
+        finally:
+            correlation_id.reset(token)
+
+    async def _admit(
+        self,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        method: str,
+        headers: dict[bytes, bytes],
+        request_id: str,
+    ) -> None:
+        length = headers.get(b"content-length")
         if length is not None and length.isdigit() and int(length) > self.max_body:
             HTTP_REJECTED.labels("too_large").inc()
             await _plain(send, 413, b'{"detail":"request body too large"}')
@@ -271,6 +345,8 @@ class ObservabilityMiddleware:
         async def _send(message: Message) -> None:
             if message["type"] == "http.response.start":
                 status["code"] = int(message["status"])
+                message["headers"] = [*message.get("headers", []),
+                                      (b"x-request-id", request_id.encode())]  # fmt: skip
             await send(message)
 
         HTTP_INFLIGHT.inc()
@@ -285,6 +361,10 @@ class ObservabilityMiddleware:
             route_label = template if isinstance(template, str) else "unmatched"
             HTTP_LATENCY.labels(method, route_label).observe(time.perf_counter() - started)
             HTTP_REQUESTS.labels(method, route_label, f"{status['code'] // 100}xx").inc()
+            elapsed = time.perf_counter() - started
+            if status["code"] >= 500 or elapsed >= SLOW_REQUEST_S:
+                log.warning("http_request method=%s route=%s status=%s duration_ms=%.0f",
+                            method, route_label, status["code"], elapsed * 1000)  # fmt: skip
 
 
 async def _plain(send: Send, status: int, body: bytes, retry_after: bool = False) -> None:

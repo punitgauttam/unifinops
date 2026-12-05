@@ -23,7 +23,7 @@ from pydantic import BaseModel, ValidationError
 from agents.llm import LLMClient, Message, ToolCall
 from agents.tools import ToolContext, ToolRegistry
 from backend.audit import AuditRecord, sha256_json
-from backend.observability import observe_stage, span
+from backend.observability import observe_stage, record_tool_call, span
 
 RunStatus = Literal["completed", "budget_exhausted", "invalid_output", "llm_error"]
 
@@ -152,6 +152,7 @@ class _Runner:
             reason = "not registered" if tool is None else "not in this agent's allowlist"
             self.audit("tool_call_rejected", {"tool": call.name, "reason": reason})
             record = ToolCallRecord(call.name, call.arguments, "rejected", reason)
+            record_tool_call(call.name, "rejected")
             return record, {"error": f"tool '{call.name}' is not permitted ({reason})"}
         try:
             args = tool.input_model.model_validate(call.arguments)
@@ -159,6 +160,7 @@ class _Runner:
             detail = exc.errors(include_url=False, include_input=False)
             self.audit("tool_call_invalid", {"tool": call.name, "errors": str(detail)[:500]})
             record = ToolCallRecord(call.name, call.arguments, "invalid_arguments", str(detail))
+            record_tool_call(call.name, "invalid_arguments")
             return record, {"error": "invalid arguments", "details": str(detail)[:500]}
         try:
             with span("tool_call", call.name):
@@ -166,7 +168,9 @@ class _Runner:
         except Exception as exc:  # tool errors are reported to the model and the orchestrator
             self.audit("tool_call_error", {"tool": call.name, "error": type(exc).__name__})
             record = ToolCallRecord(call.name, call.arguments, "error", type(exc).__name__)
+            record_tool_call(call.name, "error")
             return record, {"error": f"tool failed: {type(exc).__name__}"}
+        record_tool_call(call.name, "ok")
         result = raw.model_dump(mode="json") if isinstance(raw, BaseModel) else raw
         self.audit(
             "tool_call",

@@ -2,6 +2,7 @@
 #   make stack          PostgreSQL + API (inline workflows, mock LLM)
 #   make stack-queued   + durable job queue: API in queued mode and a workflow worker
 #   make observability  + Prometheus (127.0.0.1:9091) and Grafana (127.0.0.1:3001)
+#   make stack-replicas + a second API replica behind nginx (127.0.0.1:8090), queued mode
 x-app-env: &app-env
   DATABASE_URL: postgresql+psycopg://unifinops:unifinops_dev@postgres:5432/unifinops
   LLM_MODE: mock
@@ -15,6 +16,7 @@ x-app-env: &app-env
   QUEUE_MAX_DEPTH: ${QUEUE_MAX_DEPTH:-1000}
   QUEUE_MAX_PER_USER: ${QUEUE_MAX_PER_USER:-20}
   LLM_MAX_CONCURRENCY: ${LLM_MAX_CONCURRENCY:-4}
+  JOB_LEASE_S: ${JOB_LEASE_S:-300}
 
 services:
   postgres:
@@ -71,11 +73,48 @@ services:
       WORKER_METRICS_PORT: "9101"
     stop_grace_period: 60s
     healthcheck:
-      test: ["CMD", "uv", "run", "--no-sync", "python", "-m", "workflows.worker", "--check"]
+      # Standard library only: a check that imports the worker can outlast the timeout under load,
+      # and Docker does not kill timed-out check processes, so they pile up and exhaust memory.
+      test: ["CMD", "/app/.venv/bin/python", "-m", "workflows.healthcheck"]
       interval: 15s
       timeout: 10s
       retries: 3
       start_period: 20s
+
+  api-replica:
+    profiles: ["replicas"]
+    build: .
+    container_name: unifinops-api-replica
+    depends_on:
+      api:
+        condition: service_healthy  # the first replica applies migrations and seeds
+    environment:
+      <<: *app-env
+      SEED_ON_START: "false"  # never reset shared data from a second replica
+      API_WORKERS: ${API_WORKERS:-2}
+    tmpfs:
+      - /tmp/prometheus-multiproc:uid=10001,mode=0700
+    stop_grace_period: 40s
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
+
+  lb:
+    profiles: ["replicas"]
+    image: nginx:1.29-alpine
+    container_name: unifinops-lb
+    depends_on:
+      api:
+        condition: service_healthy
+      api-replica:
+        condition: service_healthy
+    volumes:
+      - ./deploy/lb/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1:8090:8080"
 
   prometheus:
     profiles: ["observability"]

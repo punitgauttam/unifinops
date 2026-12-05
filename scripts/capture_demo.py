@@ -8,7 +8,7 @@ What it does, locally only:
 2. Starts the API (LLM_MODE=mock) and the Streamlit dashboard on local ports, waits for health.
 3. Drives the system Chrome via Playwright (no browser download) as SYNTHETIC demo users picked in
    the sidebar. Bearer tokens never appear on screen or in the outputs.
-4. Writes reports/demo_assets/: four screenshots, demo.webm, and manifest.json with hashes and
+4. Writes reports/demo_assets/: eight screenshots, demo.webm, and manifest.json with hashes and
    the on-page checks each capture passed (SYNTHETIC label present, expected content present).
 
 Nothing here can pay, transfer, or change bank details; the approval shown is the audited human
@@ -110,7 +110,14 @@ def services(api_port: int, ui_port: int, reset: bool) -> Iterator[tuple[str, st
                 "false",
             ],
             cwd=ROOT,
-            env={**env, "UNIFINOPS_API_URL": api_url},
+            # The demo API runs on its own port, which no Prometheus scrapes: disable the dashboard's
+            # Prometheus section so the Monitoring page shows only this API's own /metrics, rather
+            # than rates from some other stack.
+            env={
+                **env,
+                "UNIFINOPS_API_URL": api_url,
+                "UNIFINOPS_PROMETHEUS_URL": "",
+            },  # fmt: skip
             stdout=(logs / "ui.log").open("w"),
             stderr=subprocess.STDOUT,
         ),  # fmt: skip
@@ -149,12 +156,19 @@ class Driver:
     def choose(self, name: str, option: str, scope: Locator | None = None) -> None:
         """Streamlit 1.68 selectboxes are ARIA comboboxes labelled with the widget label."""
         root = scope if scope is not None else self.page.locator("body")
-        root.get_by_role("combobox", name=name).first.click()
+        box = root.get_by_role("combobox", name=name).first
+        box.scroll_into_view_if_needed()  # a box at the viewport edge opens no visible options
+        box.click()
         self.page.get_by_role("option").filter(has_text=option).first.click()
         self.idle()
 
     def act_as(self, user_id: str) -> None:
         self.choose("Act as", label(user_id), self.page.locator('[data-testid="stSidebar"]'))
+
+    def go(self, name: str) -> None:
+        """Sidebar navigation (a radio group)."""
+        self.page.locator('[data-testid="stSidebar"]').get_by_text(name, exact=True).click()
+        self.idle(0.5)
 
     def tab(self, name: str) -> None:
         self.page.get_by_role("tab", name=name).click()
@@ -187,14 +201,26 @@ class Driver:
 
 
 def run_invoice(d: Driver, pdf: str) -> dict[str, Any]:
-    d.tab("Start a workflow")
-    d.choose("Synthetic scenario invoice", pdf)
-    d.click("Run invoice workflow")
-    d.page.get_by_text("correlation_id").first.wait_for(timeout=60000)
+    d.go("Run a workflow")
+    d.page.get_by_text("WF1 - Invoice to approval", exact=True).click()
+    d.idle()
+    d.choose("Scenario", f"{Path(pdf).stem}:")
+    d.click("Submit WF1")
+    # Inline: the result renders at once. Queued: the page polls the job until it finishes.
+    d.page.get_by_role("button", name="Open execution details").first.wait_for(timeout=120000)
     return d.latest_wf1()
 
 
+def run_fund_scan(d: Driver) -> None:
+    d.go("Run a workflow")
+    d.page.get_by_text("WF3 - Fund and budget monitoring", exact=True).click()
+    d.idle()
+    d.click("Submit WF3")
+    d.page.get_by_text("Funds at risk (ranked)").first.wait_for(timeout=120000)
+
+
 def open_request(d: Driver, subject_id: str) -> None:
+    d.go("Approvals")
     d.tab("Work queue")
     d.choose("Open request", subject_id)
 
@@ -253,16 +279,14 @@ def record_video(browser: Any, ui_url: str, api_url: str, video_dir: Path) -> di
     hold(5)
     d.top()
     d.act_as("SYN-U-FO1")
-    d.tab("Start a workflow")
-    d.scroll_to("WF3 - fund scan")
-    d.click("Run fund scan")
-    page.get_by_text("At risk (ranked)").first.wait_for(timeout=60000)
+    run_fund_scan(d)
+    d.scroll_to("Funds at risk (ranked)")
     hold(3)
     d.top()
-    d.tab("Fund risk")
+    d.go("Fund risk")
     hold(6)
     d.act_as("SYN-U-AU1")
-    d.tab("Audit trail")
+    d.go("Audit trail")
     page.get_by_label("Correlation id (shown on each workflow result)").fill(
         clean["correlation_id"]
     )
@@ -318,11 +342,11 @@ def screenshots(browser: Any, ui_url: str, api_url: str, ids: dict[str, Any]) ->
     shoot("02_invoice_clean.png", [clean_again["subject_id"], "Ready for human review",
                                    "Policy citations"])  # fmt: skip
     d.act_as("SYN-U-FO1")
-    d.tab("Fund risk")
+    d.go("Fund risk")
     shoot("03_fund_risk_monitoring.png", ["SYN-F-05", "SYN-F-03", "SYN-F-10", "SYN-F-07",
                                           "ranked by projected overrun", "Brief for SYN-U-FO1"])  # fmt: skip
     d.act_as("SYN-U-AU1")
-    d.tab("Audit trail")
+    d.go("Audit trail")
     page.get_by_label("Correlation id (shown on each workflow result)").fill(
         ids["clean"]["correlation_id"]
     )
@@ -330,6 +354,20 @@ def screenshots(browser: Any, ui_url: str, api_url: str, ids: dict[str, Any]) ->
     d.idle()
     shoot("04_audit_trail.png", ["SYN-U-FA1", "human_decision", "workflow_started", "1 human decision",
                                  "approval_requested"])  # fmt: skip
+    d.go("Overview")
+    shoot("05_overview.png", ["Workflow runs", "Pending approvals", "Recent workflow runs",
+                              "API ready"])  # fmt: skip
+    d.go("Runs")
+    d.choose("Run", ids["exception"]["subject_id"])
+    shoot("06_run_details.png", ["Execution mode", "Latency breakdown by agent",
+                                 "Execution timeline", "Factual events only"])  # fmt: skip
+    # (the timeline rows are drawn on a canvas data grid, so they are not in the page text)
+    d.go("Knowledge")
+    page.get_by_label("Query").fill("competitive bidding threshold")
+    d.click("Search")
+    shoot("07_knowledge_search.png", ["chunk(s) in", "Retrieval only"])
+    d.go("Monitoring")
+    shoot("08_monitoring.png", ["HTTP requests", "Stage latency", "API p95"])
     context.close()
     return {"checks": shots, "clean_for_screenshot": clean_again}
 

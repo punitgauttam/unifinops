@@ -29,6 +29,7 @@ from workflows.common import (
     Deps,
     Orchestration,
     WorkflowResult,
+    isolated_context,
     required_documents,
 )
 
@@ -130,6 +131,7 @@ def _group_by_owner(at_risk: list[FundVariance]) -> dict[str, list[FundVariance]
     return owners
 
 
+@isolated_context
 def run_wf3(
     deps: Deps,
     requested_by: str,

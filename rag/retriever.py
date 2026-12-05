@@ -13,7 +13,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.db import models as m
-from backend.observability import span
+from backend.observability import RAG_CHUNKS, span
 from rag.chunks import PolicyChunk, PolicyHit
 from rag.embedder import Embedder
 
@@ -122,6 +122,12 @@ class SqlRetriever:
         self._s, self._embedder = session, embedder
 
     def search(self, query: str, k: int = 5) -> list[PolicyHit]:
+        with span("rag_retrieve"):
+            hits = self._search(query, k)
+        RAG_CHUNKS.observe(len(hits))
+        return hits
+
+    def _search(self, query: str, k: int) -> list[PolicyHit]:
         with span("rag_embed", self._embedder.name.split(":")[0]):
             qvec = self._embedder.embed([query])[0]
         with span("rag_vector_query"):

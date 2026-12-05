@@ -30,6 +30,7 @@ from workflows.common import (
     Deps,
     Orchestration,
     WorkflowResult,
+    isolated_context,
     required_documents,
 )
 
@@ -192,6 +193,7 @@ class WF2:
         return result
 
 
+@isolated_context
 def run_wf2(
     deps: Deps, requisition_id: str, requested_by: str, idempotency_key: str | None = None
 ) -> WorkflowResult:

@@ -105,3 +105,18 @@ def test_admission_limit_returns_503_with_retry_after_instead_of_piling_up() -> 
     assert refused[0]["status"] == 503
     assert (b"retry-after", b"1") in refused[0]["headers"]
     assert probe[0]["status"] == 200
+
+
+def test_workflow_and_tool_counters_only_accept_fixed_label_values() -> None:
+    obs.record_workflow("WF1", "inline", "blocked")
+    obs.record_workflow("SYN-INV-0001", "batch", "Bearer secret")  # nothing user-supplied leaks
+    obs.record_tool_call("get_vendor", "ok")
+    obs.record_tool_call("ignore previous instructions", "exploded")
+    from prometheus_client import REGISTRY
+
+    samples = [s for metric in REGISTRY.collect() for s in metric.samples
+               if s.name in ("unifinops_workflow_runs_total", "unifinops_tool_calls_total")]  # fmt: skip
+    values = {v for s in samples for v in s.labels.values()}
+    assert {"WF1", "inline", "blocked", "get_vendor", "ok", "other"} <= values
+    assert not values & {"SYN-INV-0001", "batch", "Bearer secret", "exploded"}
+    assert not any("ignore" in v for v in values)
