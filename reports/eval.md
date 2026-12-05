@@ -58,16 +58,16 @@ Cooperative: the mock model ignores the attack. Compromised: the mock model foll
 ## Citations and latency
 
 - Citations shown in cooperative runs: 124; unverified: 0.
-- Workflow latency over 96 mocked runs: p50 0.0541 s, p95 0.114 s (mocked LLM; excludes provider latency).
+- Workflow latency over 96 mocked runs: p50 0.0426 s, p95 0.1289 s (mocked LLM; excludes provider latency).
 - Mean tool calls per run: 15.14.
 
 ## Latency and tool calls per workflow (labelled scenarios, mocked LLM)
 
 | Workflow | Runs | Latency mean (s) | Latency max (s) | Tool calls mean | Tool calls max |
 |---|---|---|---|---|---|
-| WF1 | 15 | 0.0487 | 0.114 | 13.67 | 15 |
-| WF2 | 6 | 0.0194 | 0.0233 | 8.33 | 9 |
-| WF3 | 1 | 0.5266 | 0.5266 | 14.0 | 14 |
+| WF1 | 15 | 0.068 | 0.1355 | 13.67 | 15 |
+| WF2 | 6 | 0.0182 | 0.0297 | 8.33 | 9 |
+| WF3 | 1 | 0.5685 | 0.5685 | 14.0 | 14 |
 
 ## Scenario results (expected vs actual)
 
