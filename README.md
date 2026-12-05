@@ -69,6 +69,11 @@ demo user in the sidebar: an `ap_officer` can upload a scenario invoice (WF1), a
 check a requisition (WF2), and a `fund_owner` can run the fund scan (WF3); decisions are made by
 the role the request names, and the API enforces that regardless of the UI.
 
+Verified on 2026-12-05 from a fresh clone (Windows 11 + Git Bash, Docker Desktop) and in CI
+(Ubuntu). To regenerate the poster screenshots and demo video: `make up`, then `make demo`
+(drives the installed Chrome through Playwright; needs `uv run playwright install ffmpeg` once for
+video; no browser download).
+
 API docs at `http://127.0.0.1:8000/docs`. Development uses a mocked LLM; set a provider key in
 `.env` only for the opt-in live evaluation.
 
@@ -87,7 +92,10 @@ API docs at `http://127.0.0.1:8000/docs`. Development uses a mocked LLM; set a p
 | `make api` / `make ui` | Run the API / the Streamlit dashboard locally |
 | `make stack` | PostgreSQL + seeded API in containers |
 | `make wf3` | Scheduled fund scan (WF3) against the database |
-| `make train VERSION=...` | Train a new anomaly model version |
+| `make train VERSION=...` | Train a candidate anomaly model version (the serving `iforest-v1` is immutable; candidates never overwrite `reports/`) |
+| `make knowledge` | Re-fetch the official UC sources (raw files git-ignored), record hashes, select fixture chunks |
+| `make data` | Regenerate the SYNTHETIC dataset (seed 42; must reproduce the committed hash) |
+| `make demo` | Automated screenshots and a 90-120 s WebM of the dashboard into `reports/demo_assets/` |
 
 ## Data policy
 
