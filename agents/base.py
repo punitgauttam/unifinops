@@ -23,6 +23,7 @@ from pydantic import BaseModel, ValidationError
 from agents.llm import LLMClient, Message, ToolCall
 from agents.tools import ToolContext, ToolRegistry
 from backend.audit import AuditRecord, sha256_json
+from backend.observability import observe_stage, span
 
 RunStatus = Literal["completed", "budget_exhausted", "invalid_output", "llm_error"]
 
@@ -160,7 +161,8 @@ class _Runner:
             record = ToolCallRecord(call.name, call.arguments, "invalid_arguments", str(detail))
             return record, {"error": "invalid arguments", "details": str(detail)[:500]}
         try:
-            raw = tool.func(self.ctx, args)
+            with span("tool_call", call.name):
+                raw = tool.func(self.ctx, args)
         except Exception as exc:  # tool errors are reported to the model and the orchestrator
             self.audit("tool_call_error", {"tool": call.name, "error": type(exc).__name__})
             record = ToolCallRecord(call.name, call.arguments, "error", type(exc).__name__)
@@ -190,7 +192,8 @@ class _Runner:
         while result.iterations < spec.max_iterations:
             result.iterations += 1
             try:
-                response = self.llm.complete(messages, tools)
+                with span("llm_call", self.spec.name):
+                    response = self.llm.complete(messages, tools)
             except Exception as exc:  # provider outage, timeout, crash: fail closed, never raise
                 result.status = "llm_error"
                 result.detail = f"model call failed ({type(exc).__name__})"
@@ -234,6 +237,7 @@ class _Runner:
 
     def _finish(self, result: AgentRunResult, started: float) -> AgentRunResult:
         result.latency_s = time.perf_counter() - started
+        observe_stage("agent", self.spec.name, result.latency_s)
         self.audit(
             "agent_finished",
             {

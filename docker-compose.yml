@@ -1,3 +1,21 @@
+# Local, SYNTHETIC-data stack. Not a production deployment.
+#   make stack          PostgreSQL + API (inline workflows, mock LLM)
+#   make stack-queued   + durable job queue: API in queued mode and a workflow worker
+#   make observability  + Prometheus (127.0.0.1:9091) and Grafana (127.0.0.1:3001)
+x-app-env: &app-env
+  DATABASE_URL: postgresql+psycopg://unifinops:unifinops_dev@postgres:5432/unifinops
+  LLM_MODE: mock
+  LLM_MOCK_LATENCY_MS: ${LLM_MOCK_LATENCY_MS:-0}  # SIMULATED provider delay for capacity tests only
+  WORKFLOW_EXECUTION_MODE: ${WORKFLOW_EXECUTION_MODE:-inline}
+  DOCUMENT_STORE: ${DOCUMENT_STORE:-file}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-5}
+  DB_POOL_TIMEOUT_S: ${DB_POOL_TIMEOUT_S:-10}
+  DB_STATEMENT_TIMEOUT_MS: ${DB_STATEMENT_TIMEOUT_MS:-30000}
+  QUEUE_MAX_DEPTH: ${QUEUE_MAX_DEPTH:-1000}
+  QUEUE_MAX_PER_USER: ${QUEUE_MAX_PER_USER:-20}
+  LLM_MAX_CONCURRENCY: ${LLM_MAX_CONCURRENCY:-4}
+
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -24,11 +42,62 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg://unifinops:unifinops_dev@postgres:5432/unifinops
-      SEED_ON_START: "true"  # loads the SYNTHETIC dataset on start; set "false" to keep demo state
-      LLM_MODE: mock
+      <<: *app-env
+      SEED_ON_START: ${SEED_ON_START:-true}  # loads the SYNTHETIC dataset on start; "false" keeps state
+      API_WORKERS: ${API_WORKERS:-2}
     ports:
       - "127.0.0.1:8000:8000"
+    tmpfs:
+      - /tmp/prometheus-multiproc:uid=10001,mode=0700  # multi-process metric files kept in memory
+    stop_grace_period: 40s
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
+
+  worker:
+    profiles: ["queue"]
+    build: .
+    # No container_name, so `docker compose --profile queue up --scale worker=N` can add replicas.
+    command: ["uv", "run", "--no-sync", "python", "-m", "workflows.worker"]
+    depends_on:
+      api:
+        condition: service_healthy  # the API container applies the migrations
+    environment:
+      <<: *app-env
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-4}
+      WORKER_METRICS_PORT: "9101"
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "uv", "run", "--no-sync", "python", "-m", "workflows.worker", "--check"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  prometheus:
+    profiles: ["observability"]
+    image: prom/prometheus:v3.14.0
+    container_name: unifinops-prometheus
+    volumes:
+      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9091:9090"
+
+  grafana:
+    profiles: ["observability"]
+    image: grafana/grafana:13.2.2
+    container_name: unifinops-grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./deploy/observability/grafana:/etc/grafana/provisioning:ro
+    ports:
+      - "127.0.0.1:3001:3000"
 
 volumes:
   postgres_data:

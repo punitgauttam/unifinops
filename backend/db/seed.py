@@ -23,7 +23,7 @@ from backend.db import models as m
 from backend.db.session import session_scope
 
 RESET_SQL = text(
-    "TRUNCATE approvals, workflow_runs, invoice_lines, invoices, grn_lines, grns, po_lines, "
+    "TRUNCATE workflow_jobs, stored_documents, approvals, workflow_runs, invoice_lines, invoices, grn_lines, grns, po_lines, "
     "purchase_orders, requisitions, ledger_entries, budgets, funds, vendors, users "
     "RESTART IDENTITY"
 )

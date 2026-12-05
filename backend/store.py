@@ -58,7 +58,9 @@ class WorkflowStore(Protocol):
     ) -> None: ...
     def create_approval(self, approval: ApprovalRec) -> ApprovalRec: ...
     def get_approval(self, approval_id: str) -> ApprovalRec | None: ...
-    def list_approvals(self, status: str | None = None) -> list[ApprovalRec]: ...
+    def list_approvals(
+        self, status: str | None = None, limit: int | None = None, offset: int = 0
+    ) -> list[ApprovalRec]: ...
     def record_decision(self, approval: ApprovalRec) -> None: ...
     def set_pending_recommendation(
         self, approval_id: str, recommendation: str, packet: dict[str, Any]
@@ -104,8 +106,11 @@ class InMemoryStore:
     def get_approval(self, approval_id: str) -> ApprovalRec | None:
         return self.approvals.get(approval_id)
 
-    def list_approvals(self, status: str | None = None) -> list[ApprovalRec]:
-        return [a for a in self.approvals.values() if status is None or a.status == status]
+    def list_approvals(
+        self, status: str | None = None, limit: int | None = None, offset: int = 0
+    ) -> list[ApprovalRec]:
+        rows = [a for a in self.approvals.values() if status is None or a.status == status]
+        return rows[offset : None if limit is None else offset + limit]
 
     def record_decision(self, approval: ApprovalRec) -> None:
         self.approvals[approval.id] = approval
@@ -236,10 +241,14 @@ class SqlStore:
         row = self._s.get(m.Approval, approval_id)
         return _approval(row) if row else None
 
-    def list_approvals(self, status: str | None = None) -> list[ApprovalRec]:
-        query = select(m.Approval).order_by(m.Approval.requested_at.desc())
+    def list_approvals(
+        self, status: str | None = None, limit: int | None = None, offset: int = 0
+    ) -> list[ApprovalRec]:
+        query = select(m.Approval).order_by(m.Approval.requested_at.desc(), m.Approval.id)
         if status:
             query = query.where(m.Approval.status == status)
+        if limit is not None:
+            query = query.limit(limit).offset(offset)
         return [_approval(r) for r in self._s.scalars(query)]
 
     def record_decision(self, approval: ApprovalRec) -> None:

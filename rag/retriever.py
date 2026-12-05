@@ -13,6 +13,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.db import models as m
+from backend.observability import span
 from rag.chunks import PolicyChunk, PolicyHit
 from rag.embedder import Embedder
 
@@ -121,27 +122,31 @@ class SqlRetriever:
         self._s, self._embedder = session, embedder
 
     def search(self, query: str, k: int = 5) -> list[PolicyHit]:
-        qvec = self._embedder.embed([query])[0]
-        vector_ids = list(
-            self._s.scalars(
-                select(m.PolicyChunkRow.chunk_id)
-                .order_by(
-                    m.PolicyChunkRow.embedding.cosine_distance(qvec), m.PolicyChunkRow.chunk_id
+        with span("rag_embed", self._embedder.name.split(":")[0]):
+            qvec = self._embedder.embed([query])[0]
+        with span("rag_vector_query"):
+            vector_ids = list(
+                self._s.scalars(
+                    select(m.PolicyChunkRow.chunk_id)
+                    .order_by(
+                        m.PolicyChunkRow.embedding.cosine_distance(qvec), m.PolicyChunkRow.chunk_id
+                    )
+                    .limit(CANDIDATES)
                 )
-                .limit(CANDIDATES)
             )
-        )
         tsq = func.websearch_to_tsquery("english", query)
-        text_ids = list(
-            self._s.scalars(
-                select(m.PolicyChunkRow.chunk_id)
-                .where(m.PolicyChunkRow.tsv.op("@@")(tsq))
-                .order_by(
-                    func.ts_rank_cd(m.PolicyChunkRow.tsv, tsq).desc(), m.PolicyChunkRow.chunk_id
+        with span("rag_fulltext_query"):
+            text_ids = list(
+                self._s.scalars(
+                    select(m.PolicyChunkRow.chunk_id)
+                    .where(m.PolicyChunkRow.tsv.op("@@")(tsq))
+                    .order_by(
+                        func.ts_rank_cd(m.PolicyChunkRow.tsv, tsq).desc(),
+                        m.PolicyChunkRow.chunk_id,
+                    )
+                    .limit(CANDIDATES)
                 )
-                .limit(CANDIDATES)
             )
-        )
         fused = rrf_fuse(vector_ids, text_ids, k)
         rows = {
             r.chunk_id: r

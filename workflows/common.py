@@ -14,13 +14,14 @@ from pydantic import BaseModel, Field
 
 from agents.base import AgentRunResult, AgentSpec, run_agent
 from agents.budget.schema import BudgetOutput
-from agents.llm import LiteLLMClient, LLMClient, ScriptedLLM
+from agents.llm import LiteLLMClient, LLMClient, ScriptedLLM, SimulatedLatencyLLM, protected
 from agents.mock_policies import COOPERATIVE, MOCK_MODEL
 from agents.risk.schema import RiskOutput
 from agents.tools import ToolContext, ToolRegistry
 from backend.audit import AuditRecord, AuditSink
 from backend.documents import DocumentStore
 from backend.domain.findings import Finding, Outcome, make_finding
+from backend.observability import observe_stage
 from backend.repository.base import FinanceRepository
 from backend.services.policy_config import PolicyConfig
 from backend.store import ApprovalRec, RunRec, WorkflowStore
@@ -77,10 +78,17 @@ def required_documents(findings: list[Finding]) -> list[str]:
 
 
 def default_llm_for(agent: str) -> LLMClient:
-    """Mocked LLM unless LLM_MODE=live (opt-in, never in CI)."""
+    """Mocked LLM unless LLM_MODE=live (opt-in, never in CI). A live client always goes through
+    the process-wide provider guard (concurrency cap, bounded retries, circuit breaker).
+    LLM_MOCK_LATENCY_MS adds a SIMULATED delay to the mock (capacity tests only) and routes it
+    through the same guard; it is never a measurement of a real model."""
     if os.environ.get("LLM_MODE", "mock") == "live":
-        return LiteLLMClient()
-    return ScriptedLLM(policy=COOPERATIVE[agent], model=MOCK_MODEL)
+        return protected(LiteLLMClient())
+    mock: LLMClient = ScriptedLLM(policy=COOPERATIVE[agent], model=MOCK_MODEL)
+    delay_ms = float(os.environ.get("LLM_MOCK_LATENCY_MS", "0") or 0)
+    if delay_ms > 0:
+        return protected(SimulatedLatencyLLM(mock, delay_ms / 1000))
+    return mock
 
 
 @dataclass
@@ -148,6 +156,7 @@ class Orchestration:
     def __init__(self, deps: Deps, run: RunRec) -> None:
         self.deps, self.run = deps, run
         self.started = time.perf_counter()
+        self._state_started = self.started
         self.agent_runs: list[AgentRunResult] = []
         self.guard_findings: list[Finding] = []
         self.safety: dict[str, Any] = {
@@ -175,6 +184,11 @@ class Orchestration:
         )
 
     def transition(self, new_state: str) -> None:
+        now = time.perf_counter()
+        observe_stage(
+            "workflow_state", f"{self.run.workflow}:{self.run.state}", now - self._state_started
+        )
+        self._state_started = now
         self.audit("state_transition", {"from": self.run.state, "to": new_state})
         self.run.state = new_state
         self.deps.store.save_run(self.run)

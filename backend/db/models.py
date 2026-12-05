@@ -19,6 +19,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     Numeric,
     String,
     Text,
@@ -215,6 +216,8 @@ class InvoiceLine(Base):
 
 class WorkflowRun(Base):
     __tablename__ = "workflow_runs"
+    # Run lists are newest-first (GET /runs, dashboard); see reports/performance/raw/explain_*.txt.
+    __table_args__ = (Index("ix_workflow_runs_created_at", "created_at"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     workflow: Mapped[str] = mapped_column(String(8))
@@ -238,6 +241,7 @@ class Approval(Base):
     an authenticated user with the right role."""
 
     __tablename__ = "approvals"
+    __table_args__ = (Index("ix_approvals_status_requested_at", "status", "requested_at"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     workflow_run_id: Mapped[str] = mapped_column(ForeignKey("workflow_runs.id"))
@@ -255,6 +259,56 @@ class Approval(Base):
     decided_role: Mapped[str | None] = mapped_column(String(40))
     decided_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     decision_note: Mapped[str | None] = mapped_column(Text)
+    synthetic: Mapped[bool] = _synthetic()
+
+
+class WorkflowJob(Base):
+    """Durable queue entry (transactional outbox): committed in the same transaction as the request
+    that created it, claimed by workers with FOR UPDATE SKIP LOCKED. The workflow's own run,
+    approval and audit rows are written by the worker in one transaction with the job's completion,
+    so a crash mid-run leaves nothing half-written and the job is retried or dead-lettered."""
+
+    __tablename__ = "workflow_jobs"
+    __table_args__ = (
+        Index("ix_workflow_jobs_claim", "status", "available_at"),
+        Index("ix_workflow_jobs_requester", "requested_by", "status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    workflow: Mapped[str] = mapped_column(String(8))
+    idempotency_key: Mapped[str] = mapped_column(String(128), unique=True)
+    requested_by: Mapped[str] = mapped_column(String(20))
+    payload: Mapped[dict[str, Any]]  # references only (document sha, requisition id); no content
+    status: Mapped[str] = mapped_column(String(16))  # queued | running | succeeded | dead
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    max_attempts: Mapped[int] = mapped_column(Integer)
+    available_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    locked_by: Mapped[str | None] = mapped_column(String(64))
+    lease_expires_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    run_id: Mapped[str | None] = mapped_column(String(36))
+    last_error: Mapped[str | None] = mapped_column(String(80))  # exception type only
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    started_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    synthetic: Mapped[bool] = _synthetic()
+
+
+class StoredDocument(Base):
+    """Uploaded PDFs by SHA-256, shared by every API replica and worker (DOCUMENT_STORE=postgres).
+    Content-addressed and immutable; written in the same transaction as the job that uses it."""
+
+    __tablename__ = "stored_documents"
+
+    sha256: Mapped[str] = mapped_column(String(64), primary_key=True)
+    content: Mapped[bytes] = mapped_column(LargeBinary)
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
     synthetic: Mapped[bool] = _synthetic()
 
 
