@@ -279,3 +279,31 @@ def test_litellm_adapter_requires_configuration(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.delenv("LLM_MODEL", raising=False)
     with pytest.raises(RuntimeError, match="LLM_MODEL"):
         LiteLLMClient()
+
+
+class _DownLLM:
+    model_name = "down"
+
+    def complete(self, messages: Any, tools: Any) -> LLMResponse:
+        raise ConnectionError("provider unreachable: secret prompt text")
+
+
+def test_provider_failure_fails_closed_without_raising(tmp_path: Path, registry: ToolRegistry,
+                                                       ctx: ToolContext) -> None:  # fmt: skip
+    result = run_agent(spec(tmp_path), _DownLLM(), registry, ctx, {"x": 1})
+    assert result.status == "llm_error" and result.output is None
+    assert result.detail == "model call failed (ConnectionError)"
+    assert "llm_error" in audit_actions(ctx)
+    assert "secret prompt text" not in repr(ctx.audit.events)  # type: ignore[attr-defined]
+    assert audit_actions(ctx)[-1] == "agent_finished"
+
+
+def test_workflow_with_a_failing_model_is_never_ready() -> None:
+    from agents.testing import scenario_pdf
+    from workflows.offline import offline_deps
+    from workflows.wf1_invoice import run_wf1
+
+    deps = offline_deps(llm_for=lambda agent: _DownLLM())  # type: ignore[arg-type,return-value]
+    result = run_wf1(deps, scenario_pdf("S01"), "SYN-U-AP1")  # labelled ready when the model works
+    assert result.outcome != "ready_for_human_review"
+    assert any(f.code.startswith("agent_incomplete:") for f in result.findings)
