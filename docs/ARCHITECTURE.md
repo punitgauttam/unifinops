@@ -17,7 +17,8 @@ reference institution only. Diagram source: `reports/architecture.mmd`.
 | ML | `ml/` | Seeded data generator, anomaly model (review signal), drift check |
 | Audit | `backend/audit.py` | Append-only `audit_events` (DB trigger rejects UPDATE/DELETE/TRUNCATE) |
 | Jobs | `backend/jobs.py`, `workflows/worker.py` | Optional queued execution: `workflow_jobs` outbox in PostgreSQL, workers claim with `FOR UPDATE SKIP LOCKED` |
-| Observability | `backend/observability.py` | Prometheus metrics (bounded labels), admission control, `/health/live`, `/health/ready` |
+| Observability | `backend/observability.py`, `backend/logging_setup.py` | Prometheus metrics (bounded labels), admission control, request ids, JSON logs with correlation ids, `/health/live`, `/health/ready` |
+| Operations reads | `backend/services/ops.py` | Dashboard aggregates (`/ops/summary`), run execution details, knowledge search (`/knowledge/search`, retrieval only) |
 
 ## WF1 state machine
 
@@ -84,11 +85,17 @@ Outcome rule: any blocking finding gives `blocked`; else any needs-information f
 
 ## Dashboard and deployment
 
-- `frontend/streamlit_app.py` (Streamlit only): work queue with evidence (findings, checklist,
-  verified citations, budget, anomaly review signal, fund briefs), role-gated approve/reject that
-  calls the API (buttons are disabled for non-deciders; the API enforces regardless), workflow
-  launchers, the latest fund-risk scan, and the audit trail. Every screen carries the SYNTHETIC
-  banner. `frontend/api_client.py` is a thin HTTP client; the UI holds no finance logic.
+- `frontend/streamlit_app.py` (Streamlit only) with pages in `frontend/views.py`: Overview
+  (aggregates, readiness), Run a workflow (validated inputs; inline results or non-blocking job
+  polling in queued mode), Runs and run details (execution mode, queue wait, per-agent latency,
+  state timeline), Approvals (work queue with evidence and role-gated approve/reject; decision
+  history), Fund risk, Knowledge (retrieval-only search with provenance), Monitoring (live
+  `/metrics` and optional Prometheus), and Audit trail. Every screen carries the SYNTHETIC banner.
+  `frontend/api_client.py` is a thin HTTP client and `frontend/ui_logic.py` holds pure
+  presentation helpers; the UI holds no finance logic and the API enforces every role check.
+- `make stack-replicas`: two API replicas behind nginx (`deploy/lb/nginx.conf`,
+  127.0.0.1:8090) and two queued workers, for multi-replica validation
+  (`scripts/replica_check.py`).
 - `make stack`: PostgreSQL plus the API container (`scripts/docker_entrypoint.sh` migrates and, with
   `SEED_ON_START=true`, loads the SYNTHETIC dataset and fixture chunks; runs as a non-root user).
   `make ui` runs the dashboard locally against it.
@@ -108,8 +115,10 @@ Outcome rule: any blocking finding gives `blocked`; else any needs-information f
 - Live model calls go through a per-process concurrency cap, bounded retries with jitter and a
   circuit breaker. Every refusal fails closed.
 
-Details, measurements and the connection budget: `docs/PERFORMANCE_AND_SCALING.md`;
-operations: `docs/SCALING_RUNBOOK.md`.
+Details, measurements and the connection budget: `docs/PERFORMANCE_AND_SCALING.md` and
+`docs/PERFORMANCE_REPORT.md`; operations: `docs/SCALING_RUNBOOK.md`; one request traced through
+the code: `docs/WORKFLOW_LIFECYCLE.md`; endpoints: `docs/API_REFERENCE.md`; metrics, logs and
+dashboards: `docs/OBSERVABILITY.md`.
 
 ## Human decision
 

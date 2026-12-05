@@ -35,6 +35,7 @@ from workflows.common import (
     Deps,
     Orchestration,
     WorkflowResult,
+    isolated_context,
     required_documents,
 )
 
@@ -281,6 +282,7 @@ class WF1:
         return result
 
 
+@isolated_context
 def run_wf1(
     deps: Deps, pdf_bytes: bytes, requested_by: str, idempotency_key: str | None = None
 ) -> WorkflowResult:

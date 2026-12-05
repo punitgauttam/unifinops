@@ -9,7 +9,7 @@ endif
 DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up stack stack-queued observability down api worker ui demo wf3 data db-migrate db-seed db knowledge ingest perf-smoke perf-local
+.PHONY: stack-replicas install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up stack stack-queued observability down api worker ui demo wf3 data db-migrate db-seed db knowledge ingest perf-smoke perf-local perf-ops replica-check ui-perf llm-benchmark
 
 install:
 	uv sync --all-groups
@@ -93,6 +93,12 @@ stack:
 stack-queued:
 	WORKFLOW_EXECUTION_MODE=queued DOCUMENT_STORE=postgres COMPOSE_BAKE=false docker compose --profile queue up -d --build postgres api worker
 
+# Multi-replica check: two API replicas behind nginx (127.0.0.1:8090), queued mode, two workers.
+# A short job lease (20 s) so `make replica-check` sees a crashed worker's jobs recovered quickly.
+JOB_LEASE_S ?= 20
+stack-replicas:
+	WORKFLOW_EXECUTION_MODE=queued DOCUMENT_STORE=postgres JOB_LEASE_S=$(JOB_LEASE_S) COMPOSE_BAKE=false docker compose --profile queue --profile replicas up -d --build --scale worker=2 postgres api api-replica worker lb
+
 # Local Prometheus (127.0.0.1:9091) and Grafana (127.0.0.1:3001); internal metrics only.
 observability:
 	docker compose --profile observability up -d prometheus grafana
@@ -131,3 +137,21 @@ ui:
 # Playwright; reseeds the SYNTHETIC dataset). Output: reports/demo_assets/. Local only, not in CI.
 demo:
 	uv run python scripts/capture_demo.py
+
+# Approvals, knowledge and summary reads with real decisions, through the replicas' balancer
+# (needs `make stack-replicas`). Opt-in; SYNTHETIC data, mocked LLM.
+perf-ops:
+	uv run python scripts/perf_steps.py --script ops_mix.js --label $(PERF_LABEL) --tag ops_mix --steps 5,25,50,100,250 --network $(K6_NETWORK) --base-url http://unifinops-lb:8080 --containers unifinops-api unifinops-api-replica unifinops-postgres unifinops-lb --pg "$(PERF_PG)"
+
+# Multi-replica checks: shared state, duplicates, worker crash, graceful stop, replica loss
+# (needs `make stack-replicas`; kills and restarts this project's own containers only).
+replica-check:
+	uv run python scripts/replica_check.py
+
+# Dashboard page times and API calls per page (needs a running API; installed Chrome).
+ui-perf:
+	uv run --group demo python scripts/ui_perf.py
+
+# Opt-in real-provider LLM benchmark; needs LLM_BENCH_MODEL (hosted models also --confirm-paid).
+llm-benchmark:
+	uv run python scripts/llm_benchmark.py

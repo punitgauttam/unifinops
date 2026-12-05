@@ -1,0 +1,141 @@
+{
+ "synthetic": true,
+ "measured_at": "2026-12-05T22:55:06+00:00",
+ "api": "local isolated stack",
+ "user_role": "finance_approver",
+ "repeats": 3,
+ "method": "Playwright + system Chrome (headless). Page time = sidebar click until the last DOM change of the rerun (MutationObserver; the page heading visible, the running indicator gone and the DOM quiet for 500 ms). Initial load = navigation until quiet, minus the quiet window. API requests = delta of the API's /metrics request counter (the dashboard's own /metrics reads are exempt from that counter).",
+ "initial_load": {
+  "seconds": 3.289,
+  "api_requests": {
+   "GET /ops/summary": 1,
+   "GET /runs": 1
+  }
+ },
+ "pages": {
+  "Overview": {
+   "cold_s": {
+    "median": 0.578,
+    "max": 0.58
+   },
+   "warm_s": {
+    "median": 0.517,
+    "max": 0.569
+   },
+   "api_requests_cold": {
+    "GET /ops/summary": 1,
+    "GET /runs": 1
+   },
+   "api_requests_cold_total": 2,
+   "api_requests_warm": {}
+  },
+  "Run a workflow": {
+   "cold_s": {
+    "median": 0.164,
+    "max": 0.169
+   },
+   "warm_s": {
+    "median": 0.172,
+    "max": 0.174
+   },
+   "api_requests_cold": {},
+   "api_requests_cold_total": 0,
+   "api_requests_warm": {}
+  },
+  "Runs": {
+   "cold_s": {
+    "median": 0.637,
+    "max": 1.267
+   },
+   "warm_s": {
+    "median": 0.586,
+    "max": 0.609
+   },
+   "api_requests_cold": {
+    "GET /approvals/{approval_id}": 1,
+    "GET /audit/{correlation_id}": 1,
+    "GET /runs": 1,
+    "GET /runs/{run_id}": 1
+   },
+   "api_requests_cold_total": 4,
+   "api_requests_warm": {
+    "GET /approvals/{approval_id}": 1,
+    "GET /audit/{correlation_id}": 1,
+    "GET /runs/{run_id}": 1
+   }
+  },
+  "Approvals": {
+   "cold_s": {
+    "median": 0.493,
+    "max": 0.495
+   },
+   "warm_s": {
+    "median": 0.489,
+    "max": 0.493
+   },
+   "api_requests_cold": {
+    "GET /approvals": 2
+   },
+   "api_requests_cold_total": 2,
+   "api_requests_warm": {
+    "GET /approvals": 2
+   }
+  },
+  "Fund risk": {
+   "cold_s": {
+    "median": 0.165,
+    "max": 0.174
+   },
+   "warm_s": {
+    "median": 0.175,
+    "max": 0.191
+   },
+   "api_requests_cold": {
+    "GET /runs": 1
+   },
+   "api_requests_cold_total": 1,
+   "api_requests_warm": {
+    "GET /runs": 1
+   }
+  },
+  "Knowledge": {
+   "cold_s": {
+    "median": 0.193,
+    "max": 0.195
+   },
+   "warm_s": {
+    "median": 0.182,
+    "max": 0.188
+   },
+   "api_requests_cold": {},
+   "api_requests_cold_total": 0,
+   "api_requests_warm": {}
+  },
+  "Monitoring": {
+   "cold_s": {
+    "median": 0.742,
+    "max": 0.743
+   },
+   "warm_s": {
+    "median": 0.676,
+    "max": 0.677
+   },
+   "api_requests_cold": {},
+   "api_requests_cold_total": 0,
+   "api_requests_warm": {}
+  },
+  "Audit trail": {
+   "cold_s": {
+    "median": 0.138,
+    "max": 0.158
+   },
+   "warm_s": {
+    "median": 0.142,
+    "max": 0.162
+   },
+   "api_requests_cold": {},
+   "api_requests_cold_total": 0,
+   "api_requests_warm": {}
+  }
+ }
+}

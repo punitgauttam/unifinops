@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextvars
+import functools
 import os
 import re
 import time
@@ -21,6 +23,7 @@ from agents.tools import ToolContext, ToolRegistry
 from backend.audit import AuditRecord, AuditSink
 from backend.documents import DocumentStore
 from backend.domain.findings import Finding, Outcome, make_finding
+from backend.logging_setup import correlation_id
 from backend.observability import observe_stage
 from backend.repository.base import FinanceRepository
 from backend.services.policy_config import PolicyConfig
@@ -150,11 +153,25 @@ def summarize(result: AgentRunResult) -> AgentSummary:
     )
 
 
+def isolated_context[**P, R](fn: Callable[P, R]) -> Callable[P, R]:
+    """Runs a workflow entry point in a copy of the caller's context: the correlation id a run
+    binds for its logs is dropped when the run returns (CLI, evals and tests share one thread)."""
+
+    @functools.wraps(fn)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+        return contextvars.copy_context().run(fn, *args, **kwargs)
+
+    return wrapper
+
+
 class Orchestration:
     """Per-run state shared by a workflow's state handlers."""
 
     def __init__(self, deps: Deps, run: RunRec) -> None:
         self.deps, self.run = deps, run
+        # Logs from here on carry the run's correlation id (the same value as its audit events).
+        # Entry points are wrapped in `isolated_context`, so the value never outlives the run.
+        correlation_id.set(run.correlation_id)
         self.started = time.perf_counter()
         self._state_started = self.started
         self.agent_runs: list[AgentRunResult] = []

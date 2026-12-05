@@ -1,0 +1,81 @@
+{
+ "synthetic_prompts": true,
+ "measured_at": "2026-12-05T21:16:07+00:00",
+ "api_base": "set",
+ "settings": {
+  "requests": 3,
+  "max_tokens": 200,
+  "timeout_s": 180.0,
+  "retries": 0,
+  "temperature": 0
+ },
+ "summary": {
+  "model": "ollama/deepseek-r1:8b",
+  "requests": 3,
+  "succeeded": 2,
+  "failed": 1,
+  "ttft_s": {
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "total_s": {
+   "mean": 256.0408,
+   "p50": 160.8999,
+   "p95": 351.1816,
+   "max": 351.1816
+  },
+  "tokens": {
+   "prompt": 77,
+   "completion": 400,
+   "reported_by_provider_for": 2
+  },
+  "completion_tokens_per_s": 0.78,
+  "retries": 0,
+  "timeouts": 0,
+  "rate_limited": 0,
+  "cost_usd": 0.0
+ },
+ "requests": [
+  {
+   "ok": false,
+   "attempts": 1,
+   "error_type": "InternalServerError",
+   "category": "retryable",
+   "total_s": 51.7921,
+   "retries": 0,
+   "timeouts": 0,
+   "rate_limited": 0
+  },
+  {
+   "ok": true,
+   "attempts": 1,
+   "ttft_s": null,
+   "total_s": 160.8999,
+   "output_chars": 0,
+   "usage": {
+    "prompt_tokens": 35,
+    "completion_tokens": 200
+   },
+   "tokens_source": "provider",
+   "retries": 0,
+   "timeouts": 0,
+   "rate_limited": 0
+  },
+  {
+   "ok": true,
+   "attempts": 1,
+   "ttft_s": null,
+   "total_s": 351.1816,
+   "output_chars": 0,
+   "usage": {
+    "prompt_tokens": 42,
+    "completion_tokens": 200
+   },
+   "tokens_source": "provider",
+   "retries": 0,
+   "timeouts": 0,
+   "rate_limited": 0
+  }
+ ]
+}

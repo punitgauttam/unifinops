@@ -136,7 +136,8 @@ UPDATE workflow_jobs AS j
                 ORDER BY available_at, created_at
                 FOR UPDATE SKIP LOCKED LIMIT 1)
 RETURNING j.id, j.workflow, j.idempotency_key, j.requested_by, j.payload, j.attempts,
-          j.max_attempts, extract(epoch FROM (j.started_at - j.created_at)) AS queue_wait_s
+          j.max_attempts, extract(epoch FROM (j.started_at - j.created_at)) AS queue_wait_s,
+          extract(epoch FROM (clock_timestamp() - j.created_at)) AS age_at_claim_s
 """)
 
 COMPLETE_SQL = text("""
@@ -175,6 +176,7 @@ class ClaimedJob(BaseModel):
     attempts: int
     max_attempts: int
     queue_wait_s: float
+    age_at_claim_s: float = 0.0  # enqueue -> this claim (includes earlier failed attempts)
 
 
 def claim(session: Session, worker_id: str, lease_s: float) -> ClaimedJob | None:

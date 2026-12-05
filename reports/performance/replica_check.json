@@ -1,0 +1,97 @@
+{
+ "synthetic": true,
+ "llm": "mock",
+ "load_balancer": "http://127.0.0.1:8090",
+ "api_replicas": 2,
+ "api_processes_per_replica": 2,
+ "workers": 2,
+ "shared_state": {
+  "submitted": 18,
+  "accepted_202": 18,
+  "acknowledged_by": {
+   "172.23.0.5:8000": 9,
+   "172.23.0.3:8000": 9
+  },
+  "status_read_via": [
+   "172.23.0.3:8000",
+   "172.23.0.5:8000"
+  ],
+  "succeeded": 18,
+  "dead": 0,
+  "runs": 18,
+  "distinct_keys": 18,
+  "pass": true
+ },
+ "per_user_limit": {
+  "submitted": 30,
+  "accepted_202": 22,
+  "refused_429": 8,
+  "server_errors": 0,
+  "pass": true
+ },
+ "concurrent_duplicates": {
+  "copies": 12,
+  "status_codes": [
+   202
+  ],
+  "distinct_job_ids_returned": 1,
+  "replicas_hit": 2,
+  "jobs_in_db": 1,
+  "runs_in_db": 1,
+  "pass": true
+ },
+ "worker_crash": {
+  "worker_killed": "unifinops_starter_pack-worker-1",
+  "job_lease_s": 20.0,
+  "jobs_running_on_it_when_killed": 4,
+  "submitted": 16,
+  "succeeded": 16,
+  "dead": 0,
+  "jobs_with_more_than_one_attempt": 4,
+  "seconds_until_all_finished": 22.2,
+  "runs": 16,
+  "distinct_keys": 16,
+  "pass": true
+ },
+ "graceful_stop": {
+  "worker_stopped": "unifinops_starter_pack-worker-2",
+  "jobs_running_on_it_at_sigterm": 4,
+  "of_those_finished_by_it_in_one_attempt": 4,
+  "docker_stop_seconds": 2.1,
+  "batch_succeeded": 16,
+  "batch_dead": 0,
+  "pass": true
+ },
+ "replica_loss": {
+  "requests": 9376,
+  "non_200": 1,
+  "codes": [
+   200,
+   502
+  ],
+  "error_rate": 0.0001,
+  "replicas_serving": {
+   "before": [
+    "172.23.0.3:8000",
+    "172.23.0.5:8000"
+   ],
+   "during": [
+    "172.23.0.3:8000",
+    "172.23.0.5:8000"
+   ],
+   "after": [
+    "172.23.0.3:8000",
+    "unifinops_api"
+   ]
+  },
+  "pass": true
+ },
+ "connections": {
+  "peak_observed": 27,
+  "budget_formula": 55,
+  "formula": "2 replicas x 2 processes x (5+5) + workers x min(4+1, 10) + 5",
+  "pass": true
+ },
+ "dead_jobs_total": 0,
+ "all_pass": true
+}

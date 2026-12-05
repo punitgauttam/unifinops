@@ -223,8 +223,9 @@ No agent was removed or skipped, and no LLM output or financial decision is cach
 ## 8. Frontend capacity
 
 The Streamlit dashboard is a reviewer demo. Each browser session keeps a Python session and a
-websocket on the Streamlit server. It has **not** been load-tested, and the 5k-10k targets in this
-document apply only to the API and worker architecture. For production, the recommended path is a
+websocket on the Streamlit server. Single-session page times and API calls per page are measured
+(`make ui-perf`, `docs/PERFORMANCE_REPORT.md` §6); multi-user dashboard load has **not** been
+tested, and the 5k-10k targets in this document apply only to the API and worker architecture. For production, the recommended path is a
 stateless Next.js/React frontend served from a CDN, calling the same FastAPI endpoints and polling
 `/jobs/{id}`, with server-side sessions in the identity provider rather than in the UI process.
 This was not built in this pass.

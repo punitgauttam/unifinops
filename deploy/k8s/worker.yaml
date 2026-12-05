@@ -37,7 +37,7 @@ spec:
             requests: {cpu: "1", memory: 512Mi}
             limits: {cpu: "1", memory: 1Gi}
           livenessProbe:
-            exec: {command: ["uv", "run", "--no-sync", "python", "-m", "workflows.worker", "--check"]}
+            exec: {command: ["/app/.venv/bin/python", "-m", "workflows.healthcheck"]}
             periodSeconds: 20
             timeoutSeconds: 10
             failureThreshold: 3

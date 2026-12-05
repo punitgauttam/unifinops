@@ -1,7 +1,7 @@
 """Workflow worker: claims durable jobs from PostgreSQL and runs the existing state machines.
 
     python -m workflows.worker            # run until SIGTERM/SIGINT (graceful drain)
-    python -m workflows.worker --check    # health check: exit 0 if the heartbeat is fresh
+    python -m workflows.worker --check    # same check as workflows.healthcheck (slower: full imports)
 
 Each job thread opens its own short-lived sessions; no SQLAlchemy Session is shared between
 threads or passed across the queue. One job = one transaction for the workflow's rows plus the
@@ -22,7 +22,6 @@ import threading
 import time
 import uuid
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
 
 from sqlalchemy.exc import IntegrityError
@@ -32,14 +31,20 @@ from backend import jobs
 from backend.api.deps import workflow_deps
 from backend.config import Settings, get_settings
 from backend.db.session import get_engine
-from backend.logging_setup import configure_logging
-from backend.observability import JOB_EXECUTION, JOB_QUEUE_WAIT, JOBS
+from backend.logging_setup import configure_logging, correlation, correlation_id
+from backend.observability import (
+    JOB_END_TO_END,
+    JOB_EXECUTION,
+    JOB_QUEUE_WAIT,
+    JOBS,
+    record_workflow,
+)
 from backend.store import SqlStore
 from workflows.common import WorkflowResult
 from workflows.execution import PermanentJobError, execute
+from workflows.healthcheck import HEARTBEAT, healthy
 
 log = logging.getLogger("unifinops.worker")
-HEARTBEAT = Path(os.environ.get("WORKER_HEARTBEAT_FILE", "/tmp/unifinops-worker.heartbeat"))  # noqa: S108 # nosec B108
 Executor = Callable[[Any, str, dict[str, Any], str, str], WorkflowResult]
 
 
@@ -76,10 +81,15 @@ class Worker:
         return job
 
     def process(self, job: jobs.ClaimedJob) -> str:
-        """Runs one claimed job. Returns the job's resulting status."""
+        """Runs one claimed job. Returns the job's resulting status. Log lines carry `job:<id>`
+        until the workflow binds its run's correlation id."""
+        with correlation(f"job:{job.id}"):
+            return self._process(job)
+
+    def _process(self, job: jobs.ClaimedJob) -> str:
         started = time.perf_counter()
         try:
-            run_id = self._execute_and_complete(job)
+            run_id, outcome = self._execute_and_complete(job)
         except LeaseLost:
             JOBS.labels(job.workflow, "lease_lost").inc()
             log.warning("job_lease_lost job_id=%s workflow=%s", job.id, job.workflow)
@@ -88,29 +98,36 @@ class Worker:
             # Another execution already wrote this run (at-least-once delivery): adopt its result.
             status = self._adopt_existing_run(job)
             JOBS.labels(job.workflow, f"duplicate_{status}").inc()
+            if status == "succeeded":
+                record_workflow(job.workflow, "queued", "reused")
             return status
         except Exception as exc:  # crash inside the workflow: rolled back, retry or dead-letter
             return self._fail(job, exc)
         finally:
             JOB_EXECUTION.labels(job.workflow).observe(time.perf_counter() - started)
         JOBS.labels(job.workflow, "succeeded").inc()
+        JOB_END_TO_END.labels(job.workflow).observe(
+            max(job.age_at_claim_s, 0.0) + time.perf_counter() - started
+        )
+        record_workflow(job.workflow, "queued", outcome)
         log.info("job_succeeded job_id=%s workflow=%s run_id=%s", job.id, job.workflow, run_id)
         return "succeeded"
 
-    def _execute_and_complete(self, job: jobs.ClaimedJob) -> str:
+    def _execute_and_complete(self, job: jobs.ClaimedJob) -> tuple[str, str]:
         with self._session() as session:
             try:
                 result = self.executor(
                     workflow_deps(session, self.settings), job.workflow, job.payload, job.requested_by,
                     job.idempotency_key,
                 )  # fmt: skip
+                correlation_id.set(result.correlation_id)  # rest of this job's log lines
                 if not jobs.complete(session, job.id, self.worker_id, result.run_id):
                     raise LeaseLost(job.id)
                 session.commit()
             except BaseException:
                 session.rollback()
                 raise
-        return result.run_id
+        return result.run_id, "reused" if result.reused else result.outcome
 
     def _adopt_existing_run(self, job: jobs.ClaimedJob) -> str:
         with self._session() as session:
@@ -134,6 +151,8 @@ class Worker:
             session.commit()
         event = "dead" if status == "dead" else "retried" if status == "queued" else "lease_lost"
         JOBS.labels(job.workflow, event).inc()
+        if status == "dead":
+            record_workflow(job.workflow, "queued", "error")
         log.warning("job_failed job_id=%s workflow=%s error_type=%s status=%s",
                     job.id, job.workflow, type(exc).__name__, status)  # fmt: skip
         return status or "lease_lost"
@@ -183,13 +202,6 @@ class Worker:
             t
         ) in threads:  # graceful drain: no new claims; running jobs finish or their lease expires
             t.join(timeout=max(0.0, deadline - time.monotonic()))
-
-
-def healthy(max_age_s: float = 30.0) -> bool:
-    try:
-        return time.time() - float(HEARTBEAT.read_text(encoding="utf-8")) < max_age_s
-    except (OSError, ValueError):
-        return False
 
 
 def main(argv: list[str] | None = None) -> int:
