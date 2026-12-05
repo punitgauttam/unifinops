@@ -116,3 +116,37 @@ def test_psi_is_zero_for_identical_and_large_for_shifted() -> None:
 def test_shifted_batch_is_synthetic_and_shifted() -> None:
     rows = shifted_batch(5)
     assert rows and min(r.features.days_since_vendor_onboarded for r in rows) <= 60
+
+
+def test_candidate_version_never_overwrites_the_serving_reports(tmp_path: Path) -> None:
+    from ml.anomaly import cmd_train
+
+    models, reports = tmp_path / "models", tmp_path / "reports"
+    assert cmd_train("iforest-test", force=False, use_mlflow=False,
+                     models_dir=models, reports_dir=reports) == 0  # fmt: skip
+    assert not reports.exists()  # serving reports untouched by a candidate
+    target = models / "iforest-test"
+    assert {p.name for p in target.iterdir()} == {
+        "model.joblib",
+        "metadata.json",
+        "metrics.json",
+        "pr_curve.svg",
+        "model_card.md",
+    }
+    meta = json.loads((target / "metadata.json").read_text("utf-8"))
+    for key in ("training_data_sha256", "dataset_manifest_sha256", "git_commit", "params",
+                "metrics", "threshold", "artifact_sha256"):  # fmt: skip
+        assert key in meta, key
+    assert meta["params"]["random_state"] == 42 and meta["split"]["seed"] == 42
+    committed = json.loads((MODELS_DIR / DEFAULT_VERSION / "metadata.json").read_text("utf-8"))
+    assert meta["metrics"] == committed["metrics"] and meta["threshold"] == committed["threshold"]
+    # immutable: the same version is refused without --force
+    assert cmd_train("iforest-test", force=False, use_mlflow=False,
+                     models_dir=models, reports_dir=reports) == 1  # fmt: skip
+
+
+def test_train_rejects_path_like_versions(tmp_path: Path) -> None:
+    from ml.anomaly import cmd_train
+
+    assert cmd_train("../escape", force=False, use_mlflow=False, models_dir=tmp_path) == 2
+    assert list(tmp_path.iterdir()) == []

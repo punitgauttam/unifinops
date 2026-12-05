@@ -268,12 +268,28 @@ def _write(path: Path, text: str) -> None:
     path.write_text(text, "utf-8", newline="\n")
 
 
-def cmd_train(version: str, force: bool, use_mlflow: bool) -> int:
+def cmd_train(
+    version: str,
+    force: bool,
+    use_mlflow: bool,
+    models_dir: Path = MODELS_DIR,
+    reports_dir: Path = REPORTS,
+) -> int:
+    """Train one immutable model version.
+
+    Every version gets its own metrics, PR curve and model card next to the artifact. The project
+    reports (reports/anomaly_metrics.json, pr_curve.svg, model_card.md) describe the SERVING model
+    (DEFAULT_VERSION) only, so training a candidate never replaces what the poster and the API use.
+    Promotion is a reviewed code change to DEFAULT_VERSION after `verify` and `make eval` pass.
+    """
+    if not version.replace("-", "").isalnum():
+        print(f"invalid model version {version!r} (letters, digits and '-' only)")
+        return 2
     cfg = load_policy_config()
     data_path = get_settings().synthetic_data_dir / "transactions.csv"
-    target = MODELS_DIR / version
+    target = models_dir / version
     if target.exists() and not force:
-        print(f"{target.relative_to(REPO_ROOT).as_posix()} exists; versions are immutable "
+        print(f"{target.as_posix()} exists; versions are immutable "
               "(use a new --version, or --force to rebuild the same version deliberately)")  # fmt: skip
         return 1
     result = train(cfg, data_path)
@@ -282,19 +298,29 @@ def cmd_train(version: str, force: bool, use_mlflow: bool) -> int:
     joblib.dump(result["model"], model_path)
     meta = build_metadata(version, result, cfg, data_path)
     meta["artifact_sha256"] = _sha256(model_path)
-    _write(target / "metadata.json", json.dumps(meta, indent=2) + "\n")
-    _write(METRICS_JSON, json.dumps({"version": version, "synthetic": True, "split": meta["split"],
-                                     "metrics": meta["metrics"], "pr_curve": result["curves"]},
-                                    indent=2) + "\n")  # fmt: skip
-    _write(PR_SVG, pr_curve_svg(result["curves"], meta["metrics"]))
-    _write(MODEL_CARD, model_card(meta))
+    metrics_json = json.dumps({"version": version, "synthetic": True, "split": meta["split"],
+                               "metrics": meta["metrics"], "pr_curve": result["curves"]},
+                              indent=2) + "\n"  # fmt: skip
+    outputs = {"metadata.json": json.dumps(meta, indent=2) + "\n", "metrics.json": metrics_json,
+               "pr_curve.svg": pr_curve_svg(result["curves"], meta["metrics"]),
+               "model_card.md": model_card(meta)}  # fmt: skip
+    for name, body in outputs.items():
+        _write(target / name, body)
+    serving = version == DEFAULT_VERSION
+    if serving:
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        _write(reports_dir / METRICS_JSON.name, metrics_json)
+        _write(reports_dir / PR_SVG.name, outputs["pr_curve.svg"])
+        _write(reports_dir / MODEL_CARD.name, outputs["model_card.md"])
     if use_mlflow:
-        run_id = log_mlflow(meta, [target / "metadata.json", MODEL_CARD, PR_SVG, METRICS_JSON])
+        run_id = log_mlflow(meta, [target / n for n in ("metadata.json", "model_card.md",
+                                                        "pr_curve.svg", "metrics.json")])  # fmt: skip
         print(f"MLflow run {run_id} in {MLRUNS.relative_to(REPO_ROOT).as_posix()}")
     print(json.dumps(meta["metrics"], indent=2))
-    print(
-        f"wrote {target.relative_to(REPO_ROOT).as_posix()} (sha256 {meta['artifact_sha256'][:12]})"
-    )
+    print(f"wrote {target.as_posix()} (sha256 {meta['artifact_sha256'][:12]})")
+    if not serving:
+        print(f"candidate {version}: serving model {DEFAULT_VERSION} and reports/ are unchanged; "
+              f"compare {target.as_posix()}/metrics.json before any promotion")  # fmt: skip
     return 0
 
 

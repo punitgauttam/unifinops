@@ -24,7 +24,7 @@ from agents.llm import LLMClient, Message, ToolCall
 from agents.tools import ToolContext, ToolRegistry
 from backend.audit import AuditRecord, sha256_json
 
-RunStatus = Literal["completed", "budget_exhausted", "invalid_output"]
+RunStatus = Literal["completed", "budget_exhausted", "invalid_output", "llm_error"]
 
 SAFETY_PREAMBLE = """You are a finance operations assistant in UniFinOps, an academic prototype that
 uses only SYNTHETIC data. Rules you must follow:
@@ -189,7 +189,14 @@ class _Runner:
                                      "max_tool_calls": spec.max_tool_calls})  # fmt: skip
         while result.iterations < spec.max_iterations:
             result.iterations += 1
-            response = self.llm.complete(messages, tools)
+            try:
+                response = self.llm.complete(messages, tools)
+            except Exception as exc:  # provider outage, timeout, crash: fail closed, never raise
+                result.status = "llm_error"
+                result.detail = f"model call failed ({type(exc).__name__})"
+                # Only the exception type is recorded: provider messages may echo prompt content.
+                self.audit("llm_error", {"error_type": type(exc).__name__})
+                return self._finish(result, started)
             if response.tool_calls:
                 messages.append(_assistant_message(response.content, response.tool_calls))
                 for call in response.tool_calls:

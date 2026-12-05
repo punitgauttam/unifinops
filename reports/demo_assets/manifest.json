@@ -1,0 +1,78 @@
+{
+  "synthetic": true,
+  "notice": "SYNTHETIC data, mocked LLM, academic prototype; not a UC system.",
+  "captured_on": "2026-12-05",
+  "browser_channel": "chrome",
+  "scenarios": {
+    "exception": "S04",
+    "clean_video": "S01",
+    "clean_screenshot": "S02"
+  },
+  "files": {
+    "01_invoice_exception.png": {
+      "bytes": 277447,
+      "width": 1440,
+      "height": 2409,
+      "distinct_byte_values": 256,
+      "sha256": "347433304d5cd35253f298f6ca0816f417dfc2b867cd35af25f7ffdc13d8777f",
+      "page_checks": {
+        "SYNTHETIC label": true,
+        "contains 'SYN-INV-U-24ab571bd12019ba'": true,
+        "contains 'price_mismatch'": true,
+        "contains 'Needs more information'": true,
+        "contains 'Policy citations'": true
+      }
+    },
+    "02_invoice_clean.png": {
+      "bytes": 271466,
+      "width": 1440,
+      "height": 2338,
+      "distinct_byte_values": 256,
+      "sha256": "77b92c38f61b7ddda0b2103842a32c29779a362e785b14ff5c9be41cfd1476fe",
+      "page_checks": {
+        "SYNTHETIC label": true,
+        "contains 'SYN-INV-U-feb179b39e71eb7f'": true,
+        "contains 'Ready for human review'": true,
+        "contains 'Policy citations'": true
+      }
+    },
+    "03_fund_risk_monitoring.png": {
+      "bytes": 172512,
+      "width": 1440,
+      "height": 1286,
+      "distinct_byte_values": 256,
+      "sha256": "27bfe5131a5285c5b054222baf585d84e977a5cd28293b434e89f24072df5ba7",
+      "page_checks": {
+        "SYNTHETIC label": true,
+        "contains 'SYN-F-05'": true,
+        "contains 'SYN-F-03'": true,
+        "contains 'SYN-F-10'": true,
+        "contains 'SYN-F-07'": true,
+        "contains 'ranked by projected overrun'": true,
+        "contains 'Brief for SYN-U-FO1'": true
+      }
+    },
+    "04_audit_trail.png": {
+      "bytes": 330715,
+      "width": 1440,
+      "height": 2063,
+      "distinct_byte_values": 256,
+      "sha256": "03405ce49852913216eb29f4c7771c627b67719a58905ec28739262b1b9f89e5",
+      "page_checks": {
+        "SYNTHETIC label": true,
+        "contains 'SYN-U-FA1'": true,
+        "contains 'human_decision'": true,
+        "contains 'workflow_started'": true,
+        "contains '1 human decision'": true,
+        "contains 'approval_requested'": true
+      }
+    },
+    "demo.webm": {
+      "bytes": 16995154,
+      "sha256": "d907441f74decbfb315a624da399bf4358e5b922fdb2b3e33b9fccd7bc9dc750",
+      "duration_s_wall_clock": 105.3,
+      "duration_s_decoded": 106.2,
+      "content": "upload S04 (exception) and S01 (clean) as ap_officer; review findings, citations, budget and anomaly signal; approve S01 as finance_approver; WF3 fund scan as fund_owner; audit trail as auditor"
+    }
+  }
+}

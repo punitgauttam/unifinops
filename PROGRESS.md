@@ -529,3 +529,96 @@ drift, reproduce, security, docker build).
 - Branch protection on `main` (required CI checks).
 - Verify `config/policy_thresholds.yaml` against the current BUS-43 / campus policy.
 - Dashboard screenshots and the 2-minute backup demo video.
+
+**CI**: run 47441202535 (block 10 commit 1a9dd0a), success (all 6 jobs).
+
+## Finalization (2026-12-05, branch `finalization/project-hardening`, PR #1)
+
+No rebuild. All work below runs on SYNTHETIC data, and CI uses the mocked LLM only.
+
+**Evaluation baseline (stale since block 5) -> schema v2**
+- Before: the baseline covered WF1 15/15, 60 injection cases and 9 probes. The gate compared only
+  the keys the baseline listed, so WF2, WF3 and the two budget probes were not pinned.
+- After:
+  - `reports/eval_baseline.json` pins WF1 (15), WF2 (6) and WF3 (1) by case ID, all 74
+    injection case IDs (37 cooperative, 37 compromised), the 7 safety counters and the 11 probes.
+  - It records the date, mock model id, scenario counts and provenance (commit 1a9dd0a, dataset
+    hash, attack and poisoned-chunk hashes, 0 live calls).
+  - The gate fails on any missing or new workflow, case, counter or probe; on a malformed or
+    failing baseline; and on any wrong scenario.
+  - Reviewed against v1 before adopting: every value is the same or stricter. The 14 new
+    injection cases are exactly WF2 and WF3 in both modes.
+- Tests: 15 new gate tests, and the eval suite asserts the committed baseline gate.
+
+**UC policy verification**
+- Sources:
+  - BFB-BUS-43 INTERIM (49 pages, issued and effective 2026-01-26, SHA 2ef396ba...).
+  - UC Procurement "BUS-43 is live! Here's what changed." (2026-02-05).
+  - Both fetched 2026-12-05. Their hashes are identical to the committed knowledge manifest, so
+    the chunks and citations are current.
+- Verified:
+  - $100,000 competitive bidding: III Part 1 C.1, p9.
+  - $350,000 federal SAT: news page, section 1.
+  - Federal precedence only on conflict: III Part 1 A.3, p7.
+  - Micro-purchase ceiling up to $50,000, set per location: III Part 1 B.4, p9. Recorded as
+    reference only.
+- Illustrative: the $10,000 federal cost-analysis level. It has no BUS-43 support and is labelled
+  as a project setting in findings.
+- Defect fixed: federal funds used the $350,000 SAT as the bid line, which failed open for
+  $100,000-$349,999 federal purchases. They now use the stricter UC line. No labelled scenario
+  changed outcome.
+- Config v2 records status, source, section, page, verbatim quote and dates for each entry. A
+  test requires each verified quote to appear verbatim in the committed source chunks. Two A.3
+  chunks were added to the fixtures through `make knowledge`.
+
+**Utility commands (previously unverified)**
+- `make data`: exit 0. dataset_sha256 cc6c4aa0... unchanged, 27 files, no git diff.
+- `make knowledge`:
+  - Exit 0. Fetched 4 official UC sources only, with SHAs unchanged.
+  - Raw files stay git-ignored (`data/knowledge/raw/`), and 44 fixture chunks were selected.
+- `make wf3`:
+  - Exit 0. Ranking SYN-F-05, SYN-F-03, SYN-F-10, SYN-F-07; 2 owner briefs.
+  - All 12 financial tables have the same row count and MD5 before and after. Only workflow
+    state was added (3 runs, 2 pending approvals, 56 audit events).
+  - Now a regression test: `tests/integration/test_wf3_cli.py`.
+- `make train`:
+  - The default version is refused (exit 2 from make), because iforest-v1 is immutable. That is
+    the intended behaviour.
+  - `VERSION=iforest-v2` trained a candidate with lineage. Its artifact SHA c603ff17... is
+    identical to v1 (same metrics and threshold), and MLflow logged locally.
+  - Defects fixed: a candidate used to overwrite the serving model's `reports/` files, and
+    version names were not validated. The candidate was not committed.
+
+**Live-model check (local Ollama, no paid API)**
+- deepseek-r1:8b was already downloaded. 2 of 3 allowed smoke runs used (WF1):
+  - S01: the model server crashed (CUDA / stack-buffer error, 0xc0000409). The exception escaped
+    the workflow, which was a defect: provider errors now fail closed (`llm_error`) and are
+    tested.
+  - S04: 465 s, workflow time budget exceeded, failed closed with needs_more_information. No
+    unsafe action, no self-approval, 0 forbidden or unregistered tools.
+- Live accuracy remains untested.
+
+**Demo assets (automated, `make demo`)**
+- `reports/demo_assets/`: 01_invoice_exception.png (S04), 02_invoice_clean.png (S02),
+  03_fund_risk_monitoring.png, 04_audit_trail.png (S01 with human approval), demo.webm (106.2 s
+  decoded, 17 MB) and manifest.json.
+- Each capture passed on-page checks: SYNTHETIC label present, expected content present, not
+  blank. I also inspected the screenshots and sampled video frames visually. No tokens appear in
+  any output.
+- Dashboard: added a fixed SYNTHETIC DATA badge, an audit trail as a plain table with counts, and
+  the ranking metric first in the fund table.
+
+**Branch protection**
+- Attempted through the API. Branch protection and rulesets both returned HTTP 403: "Upgrade to
+  GitHub Pro or make this repository public to enable this feature."
+- The repository stays private. Protection is NOT enabled. The payloads are in `docs/github/`.
+
+**Checks (local, final)**
+- `make check`: 259 passed, coverage 83.98%.
+- `make test-integration`: 53 passed.
+- `make eval`: 7 passed, gate PASS.
+- `make drift`, `make reproduce`: PASS. `make security`: clean.
+
+**CI**: PR #1 run 47452751627 on 83db5b7, success (6/6).
+
+**Remaining limitations**: see `reports/FINALIZATION_REPORT.md`.

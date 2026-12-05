@@ -69,6 +69,7 @@ FIXTURE_PATTERNS: list[tuple[str, str, int]] = [
     ("bfb-bus-43", r"small business", 3),
     ("bfb-bus-43", r"restrict", 3),
     ("bfb-bus-43", r"payment", 3),
+    ("bfb-bus-43", r"take precedence over the requirements in BUS-43", 2),  # Part 1 A.3
     ("ucop-bus-43-news", r"threshold|competitive|bid|federal", 6),
     ("uc-afr-2024-25", r"restricted", 3),
     ("uc-afr-2024-25", r"contracts? and grants", 3),

@@ -74,9 +74,10 @@ def test_single_request_over_threshold_is_not_a_split() -> None:
     )  # type: ignore[list-item]
 
 
-def test_federal_fund_uses_simplified_acquisition_threshold() -> None:
+def test_federal_fund_does_not_relax_the_uc_bid_line() -> None:
+    # BUS-43 Part 1 A.3 / C.1: the $350,000 federal SAT never relaxes the $100,000 UC line.
     reqs = [
         prior("40000", dt.date(2026, 3, 5), rid="A"),
         prior("35000", dt.date(2026, 3, 15), rid="B"),
     ]
-    assert codes(reqs, federal=True) == []
+    assert codes(reqs, federal=True) == ["split_purchase"]
