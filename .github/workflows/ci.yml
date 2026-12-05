@@ -116,3 +116,65 @@ jobs:
           push: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  perf-smoke:
+    name: Performance smoke (k6, mocked LLM)
+    runs-on: ubuntu-latest
+    needs: [quality]
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: unifinops
+          POSTGRES_USER: unifinops
+          POSTGRES_PASSWORD: unifinops_dev
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U unifinops -d unifinops"
+          --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
+      LLM_MODE: mock
+      WORKFLOW_EXECUTION_MODE: queued
+      DOCUMENT_STORE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - run: uv sync --locked --all-groups
+      - name: Migrate and load the SYNTHETIC dataset
+        run: |
+          uv run alembic upgrade head
+          uv run python -m backend.db.seed
+          uv run python -m rag.ingest
+      - name: Start an ephemeral API (2 processes, queued mode) and one workflow worker
+        run: |
+          mkdir -p /tmp/prometheus-multiproc
+          PROMETHEUS_MULTIPROC_DIR=/tmp/prometheus-multiproc nohup uv run uvicorn backend.main:app \
+            --host 127.0.0.1 --port 8000 --workers 2 > api.log 2>&1 &
+          nohup uv run python -m workflows.worker > worker.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8000/health/ready && exit 0; sleep 2; done
+          cat api.log; exit 1
+      - name: k6 smoke (5 VUs, 30 s; fails on errors, failed checks or smoke thresholds)
+        run: make perf-smoke K6_NETWORK=host PERF_BASE_URL=http://127.0.0.1:8000 PERF_CONTAINERS= PERF_PG=
+      - name: Queue drains and no job is dead-lettered
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/metrics | grep -E '^unifinops_queue_jobs' > queue.txt
+            if grep -q 'status="queued"} 0.0' queue.txt && grep -q 'status="running"} 0.0' queue.txt; then break; fi
+            sleep 2
+          done
+          cat queue.txt
+          grep -q 'status="queued"} 0.0' queue.txt && grep -q 'status="running"} 0.0' queue.txt
+          grep -q 'status="dead"} 0.0' queue.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-smoke
+          path: |
+            reports/performance/loadtest_results/smoke/
+            api.log
+            worker.log

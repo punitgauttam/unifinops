@@ -41,3 +41,7 @@ data/raw/
 data/knowledge/raw/
 .claude/settings.local.json
 reports/mlruns/
+
+# Local perf runs (make perf-smoke / make perf-local); committed results live in named folders
+reports/performance/loadtest_results/smoke/
+reports/performance/loadtest_results/local/

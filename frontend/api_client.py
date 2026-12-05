@@ -4,6 +4,8 @@ and every decision goes through the API, which enforces roles and eligibility.""
 from __future__ import annotations
 
 import json
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -35,7 +37,15 @@ class ApiError(Exception):
 
 
 class Api:
-    def __init__(self, base_url: str, token: str, transport: httpx.BaseTransport | None = None):
+    def __init__(
+        self,
+        base_url: str,
+        token: str,
+        transport: httpx.BaseTransport | None = None,
+        job_timeout_s: float = 180.0,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        self._job_timeout_s, self._sleep = job_timeout_s, sleep
         self._client = httpx.Client(
             base_url=base_url.rstrip("/"),
             headers={"Authorization": f"Bearer {token}"},
@@ -54,14 +64,33 @@ class Api:
             except ValueError:
                 detail = r.text
             raise ApiError(r.status_code, detail)
+        if r.status_code == 202:  # queued execution: wait for the worker, then load the run
+            return self._finished(r.json())
         return r.json()
+
+    def _finished(self, job: dict[str, Any]) -> Any:
+        deadline = time.monotonic() + self._job_timeout_s
+        while job.get("status") in ("queued", "running"):
+            if time.monotonic() > deadline:
+                raise ApiError(
+                    504, f"workflow job {job.get('job_id')} is still {job.get('status')}"
+                )
+            self._sleep(1.0)
+            job = self._call("GET", str(job["status_url"]))
+        if job.get("status") != "succeeded" or not job.get("result_url"):
+            raise ApiError(
+                500, f"workflow job ended as {job.get('status')} ({job.get('last_error')})"
+            )
+        return self._call("GET", str(job["result_url"]))["result"]
 
     def me(self) -> dict[str, str]:
         result: dict[str, str] = self._call("GET", "/me")
         return result
 
     def approvals(self, status: str | None = "pending") -> list[dict[str, Any]]:
-        params = {"status": status} if status else {}
+        params: dict[str, Any] = {"limit": 200}
+        if status:
+            params["status"] = status
         result: list[dict[str, Any]] = self._call("GET", "/approvals", params=params)
         return result
 

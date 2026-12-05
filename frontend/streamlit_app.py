@@ -115,7 +115,10 @@ with tab_queue:
     except ApiError as exc:
         show_error(exc)
         pending = []
-    st.write(f"{len(pending)} pending request(s). Your role: **{chosen.role}**.")
+    st.write(
+        f"{len(pending)} pending request(s) shown (newest first, up to 200). "
+        f"Your role: **{chosen.role}**."
+    )
     if pending:
         st.dataframe([{"subject": f"{a['subject_type']} {a['subject_id']}",
                        "recommendation": outcome_badge(a["recommendation"]),

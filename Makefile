@@ -9,7 +9,7 @@ endif
 DATABASE_URL ?= postgresql+psycopg://unifinops:unifinops_dev@127.0.0.1:5432/unifinops
 export DATABASE_URL
 
-.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up stack down api ui demo wf3 data db-migrate db-seed db knowledge ingest
+.PHONY: install lint format typecheck test test-integration eval eval-baseline drift train reproduce security check up stack stack-queued observability down api worker ui demo wf3 data db-migrate db-seed db knowledge ingest perf-smoke perf-local
 
 install:
 	uv sync --all-groups
@@ -85,14 +85,44 @@ up:
 	docker compose up -d postgres
 
 # Full stack in containers: PostgreSQL + API (seeded with SYNTHETIC data). The UI runs locally.
+# COMPOSE_BAKE=false: the classic builder; the bake builder asks for an fs.read entitlement on some Docker Desktop setups.
 stack:
-	docker compose up -d --build postgres api
+	COMPOSE_BAKE=false docker compose up -d --build postgres api
+
+# Scale profile: API in queued mode (202 + job), durable PostgreSQL queue, one workflow worker.
+stack-queued:
+	WORKFLOW_EXECUTION_MODE=queued DOCUMENT_STORE=postgres COMPOSE_BAKE=false docker compose --profile queue up -d --build postgres api worker
+
+# Local Prometheus (127.0.0.1:9091) and Grafana (127.0.0.1:3001); internal metrics only.
+observability:
+	docker compose --profile observability up -d prometheus grafana
 
 down:
 	docker compose down
 
 api:
 	uv run uvicorn backend.main:app --reload
+
+# Workflow worker for WORKFLOW_EXECUTION_MODE=queued (claims jobs from PostgreSQL).
+worker:
+	uv run python -m workflows.worker
+
+# k6 smoke (5 VUs, 30 s, SYNTHETIC identities) against an isolated local or CI test API only.
+# Runs grafana/k6 in Docker; fails on errors, failed checks or crossed smoke thresholds.
+K6_NETWORK ?= unifinops_starter_pack_default
+PERF_BASE_URL ?= http://unifinops-api:8000
+PERF_CONTAINERS ?= unifinops-api unifinops-postgres
+PERF_PG ?= unifinops-postgres
+perf-smoke:
+	uv run python scripts/perf_steps.py --script smoke.js --label smoke --steps 5 --duration 30s --network $(K6_NETWORK) --base-url $(PERF_BASE_URL) --containers $(PERF_CONTAINERS) --pg "$(PERF_PG)" --strict
+
+# Opt-in stepped local load (read mix, then workflow submissions). Laptop-safe steps only; it
+# stops increasing load when errors or p95 cross the safety limits. Never point it at a shared
+# or public endpoint. Results: reports/performance/loadtest_results/$(PERF_LABEL)/.
+PERF_LABEL ?= local
+perf-local:
+	uv run python scripts/perf_steps.py --script read_mix.js --label $(PERF_LABEL) --steps 1,5,10,25,50,100,250 --network $(K6_NETWORK) --base-url $(PERF_BASE_URL) --containers $(PERF_CONTAINERS) --pg "$(PERF_PG)"
+	uv run python scripts/perf_steps.py --script workflow_submit.js --label $(PERF_LABEL) --tag mix --steps 1,5,10,25,50 --network $(K6_NETWORK) --base-url $(PERF_BASE_URL) --containers $(PERF_CONTAINERS) --pg "$(PERF_PG)"
 
 ui:
 	uv run streamlit run frontend/streamlit_app.py

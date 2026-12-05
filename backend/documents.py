@@ -8,16 +8,21 @@ from pathlib import Path
 from typing import Protocol
 
 import pymupdf
+from sqlalchemy.orm import Session
+
+from backend.db.models import StoredDocument
+from backend.observability import span
 
 _SHA = re.compile(r"^[0-9a-f]{64}$")
 
 
 def pdf_text(data: bytes) -> tuple[str, int]:
-    doc = pymupdf.open(stream=data, filetype="pdf")
-    try:
-        return "\n".join(doc[i].get_text() for i in range(doc.page_count)), doc.page_count
-    finally:
-        doc.close()
+    with span("pdf_parse"):
+        doc = pymupdf.open(stream=data, filetype="pdf")
+        try:
+            return "\n".join(doc[i].get_text() for i in range(doc.page_count)), doc.page_count
+        finally:
+            doc.close()
 
 
 class DocumentStore(Protocol):
@@ -57,3 +62,25 @@ class FileDocumentStore:
             return None
         path = self._root / f"{document_id}.pdf"
         return path.read_bytes() if path.exists() else None
+
+
+class PostgresDocumentStore:
+    """Shared by every API replica and worker: the PDF is stored in PostgreSQL by SHA-256 in the
+    caller's transaction, so it commits atomically with the run or job that references it.
+    Suitable for the 5 MiB invoice cap; an S3-compatible store is the production alternative."""
+
+    def __init__(self, session: Session) -> None:
+        self._s = session
+
+    def put(self, data: bytes) -> str:
+        sha = hashlib.sha256(data).hexdigest()
+        if self._s.get(StoredDocument, sha) is None:
+            self._s.add(StoredDocument(sha256=sha, content=data, size_bytes=len(data)))
+            self._s.flush()
+        return sha
+
+    def get(self, document_id: str) -> bytes | None:
+        if not _SHA.match(document_id):
+            return None
+        row = self._s.get(StoredDocument, document_id)
+        return bytes(row.content) if row else None

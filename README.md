@@ -46,7 +46,8 @@ gate CI. See `BRIEF.md` section 10b.
 
 GitHub Actions run on every push and pull request: lint and format, strict typing, unit tests with
 coverage, integration tests against PostgreSQL with pgvector, mocked-LLM agent evals with a
-regression gate, drift check, reproducibility check, security scan, and a Docker build. Pushing a
+regression gate, drift check, reproducibility check, security scan, a Docker build, and a small
+k6 performance smoke test (mocked LLM, queued mode). Pushing a
 version tag `vX.Y.Z` re-verifies and publishes an image to GHCR with least-privilege permissions.
 See `docs/CI_CD_AND_TESTING.md`.
 
@@ -95,6 +96,11 @@ API docs at `http://127.0.0.1:8000/docs`. Development uses a mocked LLM; set a p
 | `make train VERSION=...` | Train a candidate anomaly model version (the serving `iforest-v1` is immutable; candidates never overwrite `reports/`) |
 | `make knowledge` | Re-fetch the official UC sources (raw files git-ignored), record hashes, select fixture chunks |
 | `make data` | Regenerate the SYNTHETIC dataset (seed 42; must reproduce the committed hash) |
+| `make stack-queued` | Stack in queued mode: API returns 202 + `/jobs/{id}`, a worker runs workflows |
+| `make worker` | Run a workflow worker locally (queued mode) |
+| `make observability` | Prometheus and Grafana dashboard on 127.0.0.1 |
+| `make perf-smoke` | k6 smoke test against the local stack (5 VUs, mocked LLM) |
+| `make perf-local` | Opt-in stepped load test on this machine (see `docs/PERFORMANCE_AND_SCALING.md`) |
 | `make demo` | Automated screenshots and a 90-120 s WebM of the dashboard into `reports/demo_assets/` |
 
 ## Data policy
@@ -111,6 +117,9 @@ values and are not UC policy unless verified.
 - `AGENTS.md`: short pointer and Codex role
 - `PLAN.md`: 20-hour build schedule and 10-hour poster/presentation plan
 - `docs/CI_CD_AND_TESTING.md`: pipeline and testing strategy
+- `docs/PERFORMANCE_AND_SCALING.md`, `docs/SCALING_RUNBOOK.md`: measurements, queued execution,
+  connection budget, scale-out design (5k-10k user profiles are NOT VERIFIED)
+- `reports/performance/`: baseline and optimization results (SYNTHETIC data, mocked LLM)
 - `docs/CLAUDE_CODE_PROMPTS.md`: ready-to-paste prompts per build block
 
 ## Disclaimer

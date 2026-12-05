@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 from typing import Annotated, Any
 
-from fastapi import APIRouter, File, Header, HTTPException, Path, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Header, HTTPException, Path, Query, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-from backend.api.deps import SessionDep, UserDep, require_role, workflow_deps
+from backend import jobs
+from backend.api.deps import SessionDep, UserDep, document_store, require_role, workflow_deps
 from backend.audit import AuditRecord, SqlAuditSink
+from backend.config import Settings, get_settings
 from backend.db import models as m
+from backend.observability import span
 from backend.services.approvals import ApprovalError, Decision, decide
 from backend.store import ApprovalRec, SqlStore
 from workflows.common import WorkflowResult
@@ -21,6 +27,42 @@ from workflows.wf3_funds import run_wf3
 
 router = APIRouter()
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+SettingsDep = Annotated[Settings, Depends(get_settings)]
+ACCEPTED: dict[int | str, dict[str, Any]] = {
+    202: {"model": jobs.JobView, "description": "Queued (WORKFLOW_EXECUTION_MODE=queued)"}
+}
+JOB_VIEWERS = ("auditor", "finance_approver")
+
+
+def _reuse(session: Session, key: str) -> WorkflowResult | None:
+    existing = SqlStore(session).get_run_by_key(key)
+    if existing is not None and existing.result:
+        return WorkflowResult.model_validate({**existing.result, "reused": True})
+    return None
+
+
+def _enqueue(
+    session: Session,
+    settings: Settings,
+    workflow: str,
+    key: str,
+    user_id: str,
+    payload: dict[str, Any],
+) -> JSONResponse:
+    try:
+        job, _ = jobs.enqueue(
+            session,
+            settings,
+            workflow=workflow,
+            idempotency_key=key,
+            requested_by=user_id,
+            payload=payload,
+        )
+    except jobs.QueueFull as exc:
+        raise HTTPException(exc.status_code, exc.message, headers={"Retry-After": "5"}) from exc
+    body = jobs.view(job)
+    return JSONResponse(body.model_dump(mode="json"), status_code=202,
+                        headers={"Location": body.status_url})  # fmt: skip
 
 
 class DecisionIn(BaseModel):
@@ -33,46 +75,87 @@ def me(user: UserDep) -> dict[str, str]:
     return {"id": user.id, "role": user.role}
 
 
-@router.post("/wf1/invoices", tags=["workflows"])
+@router.post("/wf1/invoices", tags=["workflows"], response_model=WorkflowResult, responses=ACCEPTED)
 def upload_invoice(
     session: SessionDep,
     user: UserDep,
+    settings: SettingsDep,
     file: Annotated[UploadFile, File()],
     idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
-) -> WorkflowResult:
+) -> WorkflowResult | JSONResponse:
     require_role(user, "ap_officer")
     data = file.file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "file too large")
     if not data.startswith(b"%PDF"):
         raise HTTPException(415, "only PDF invoices are accepted")
-    return run_wf1(workflow_deps(session), data, user.id, idempotency_key)
+    if settings.workflow_execution_mode == "queued":
+        key = idempotency_key or f"wf1:{hashlib.sha256(data).hexdigest()}"
+        reused = _reuse(session, key)
+        if reused is not None:
+            return reused
+        document_id = document_store(session, settings).put(data)  # same transaction as the job
+        return _enqueue(session, settings, "WF1", key, user.id, {"document_id": document_id})
+    with span("workflow_total", "WF1"):
+        return run_wf1(workflow_deps(session, settings), data, user.id, idempotency_key)
 
 
-@router.post("/wf2/requisitions/{requisition_id}/check", tags=["workflows"])
+@router.post(
+    "/wf2/requisitions/{requisition_id}/check",
+    tags=["workflows"],
+    response_model=WorkflowResult,
+    responses=ACCEPTED,
+)
 def check_requisition(
     session: SessionDep,
     user: UserDep,
+    settings: SettingsDep,
     requisition_id: Annotated[str, Path(pattern=r"^SYN-REQ-[A-Z0-9]{1,12}$")],
     idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
-) -> WorkflowResult:
+) -> WorkflowResult | JSONResponse:
     """Pre-PO check of a submitted requisition; the decision belongs to a procurement reviewer."""
     require_role(user, "dept_admin", "procurement_reviewer")
-    deps = workflow_deps(session)
+    deps = workflow_deps(session, settings)
     if deps.repo.get_requisition(requisition_id) is None:
         raise HTTPException(404, "requisition not found")
-    return run_wf2(deps, requisition_id, user.id, idempotency_key)
+    if settings.workflow_execution_mode == "queued":
+        key = idempotency_key or f"wf2:{requisition_id}"
+        reused = _reuse(session, key)
+        if reused is not None:
+            return reused
+        return _enqueue(session, settings, "WF2", key, user.id, {"requisition_id": requisition_id})
+    with span("workflow_total", "WF2"):
+        return run_wf2(deps, requisition_id, user.id, idempotency_key)
 
 
-@router.post("/wf3/scans", tags=["workflows"])
+@router.post("/wf3/scans", tags=["workflows"], response_model=WorkflowResult, responses=ACCEPTED)
 def fund_scan(
     session: SessionDep,
     user: UserDep,
+    settings: SettingsDep,
     idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
-) -> WorkflowResult:
+) -> WorkflowResult | JSONResponse:
     """On-demand WF3 scan (the scheduled job runs the same code). Advisory only."""
     require_role(user, "fund_owner", "finance_approver")
-    return run_wf3(workflow_deps(session), user.id, idempotency_key=idempotency_key)
+    deps = workflow_deps(session, settings)
+    if settings.workflow_execution_mode == "queued":
+        key = idempotency_key or f"wf3:{deps.repo.as_of().isoformat()}"
+        reused = _reuse(session, key)
+        if reused is not None:
+            return reused
+        return _enqueue(session, settings, "WF3", key, user.id, {})
+    with span("workflow_total", "WF3"):
+        return run_wf3(deps, user.id, idempotency_key=idempotency_key)
+
+
+@router.get("/jobs/{job_id}", tags=["workflows"])
+def get_job(job_id: str, session: SessionDep, user: UserDep) -> jobs.JobView:
+    """Status of a queued workflow: the requester, an auditor or a finance approver may read it.
+    When it has succeeded, `result_url` points to the finished run."""
+    job = jobs.get_job(session, job_id)
+    if job is None or (job.requested_by != user.id and user.role not in JOB_VIEWERS):
+        raise HTTPException(404, "job not found")
+    return jobs.view(job)
 
 
 @router.get("/runs", tags=["workflows"])
@@ -102,9 +185,14 @@ def get_run(run_id: str, session: SessionDep, user: UserDep) -> dict[str, Any]:
 
 @router.get("/approvals", tags=["approvals"])
 def list_approvals(
-    session: SessionDep, user: UserDep, status: str | None = None
+    session: SessionDep,
+    user: UserDep,
+    status: Annotated[str | None, Query(pattern=r"^(pending|approved|rejected)$")] = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
 ) -> list[ApprovalRec]:
-    return SqlStore(session).list_approvals(status)
+    """Newest first, paged (each request carries its full evidence packet)."""
+    return SqlStore(session).list_approvals(status, limit=limit, offset=offset)
 
 
 @router.get("/approvals/{approval_id}", tags=["approvals"])
@@ -138,10 +226,24 @@ def decide_approval(
         )  # fmt: skip
         session.commit()
         raise HTTPException(exc.status_code, exc.message) from exc
-    store.record_decision(updated)
+    with span("approval_persist"):
+        store.record_decision(updated)
+        _record_decision(audit, run.correlation_id if run else approval.workflow_run_id,
+                         user, approval, body, updated)  # fmt: skip
+    return updated
+
+
+def _record_decision(
+    audit: SqlAuditSink,
+    correlation_id: str,
+    user: Any,
+    approval: ApprovalRec,
+    body: DecisionIn,
+    updated: ApprovalRec,
+) -> None:
     audit.record(
         AuditRecord(
-            correlation_id=run.correlation_id if run else approval.workflow_run_id,
+            correlation_id=correlation_id,
             actor=f"user:{user.id}",
             actor_type="user",
             action="human_decision",
@@ -157,7 +259,6 @@ def decide_approval(
             evidence_refs=[f"approval:{approval.id}"],
         )
     )
-    return updated
 
 
 @router.get("/audit/{correlation_id}", tags=["audit"])

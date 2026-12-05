@@ -1,0 +1,76 @@
+# ILLUSTRATIVE TEMPLATE - not deployed or tested on a cluster. See deploy/k8s/README.md.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unifinops-worker
+  labels: {app: unifinops-worker}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: unifinops-worker}
+  template:
+    metadata:
+      labels: {app: unifinops-worker}
+    spec:
+      # Longer than the workflow time budget (120 s): a draining worker finishes its jobs; if it is
+      # killed anyway, the job lease (JOB_LEASE_S) expires and another worker retries it.
+      terminationGracePeriodSeconds: 180
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: worker
+          image: ghcr.io/OWNER/unifinops:VERSION  # placeholder; no image is published by this project
+          command: ["uv", "run", "--no-sync", "python", "-m", "workflows.worker"]
+          env:
+            - {name: WORKFLOW_EXECUTION_MODE, value: queued}
+            - {name: DOCUMENT_STORE, value: postgres}
+            - {name: LLM_MODE, value: mock}
+            - {name: WORKER_CONCURRENCY, value: "4"}
+            - {name: LLM_MAX_CONCURRENCY, value: "4"}  # per pod; fleet cap = replicas x 4
+            - {name: JOB_LEASE_S, value: "300"}
+            - {name: JOB_MAX_ATTEMPTS, value: "3"}
+            - {name: DB_POOL_SIZE, value: "5"}
+            - {name: DB_MAX_OVERFLOW, value: "0"}
+            - {name: WORKER_METRICS_PORT, value: "9101"}
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: unifinops-db, key: database_url}}
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          livenessProbe:
+            exec: {command: ["uv", "run", "--no-sync", "python", "-m", "workflows.worker", "--check"]}
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 3
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: unifinops-worker
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {app: unifinops-worker}
+---
+# KEDA: scale workers on queue depth and on the age of the oldest queued job, never above the
+# replica cap that the DB connection budget and the model provider's concurrency quota allow.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: unifinops-worker
+spec:
+  scaleTargetRef: {name: unifinops-worker}
+  minReplicaCount: 2
+  maxReplicaCount: 10  # 10 x LLM_MAX_CONCURRENCY 4 = 40 concurrent model calls: set from the provider quota
+  cooldownPeriod: 300
+  pollingInterval: 15
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring:9090
+        query: max(unifinops_queue_jobs{status="queued"})
+        threshold: "20"  # about 20 queued jobs per worker replica
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring:9090
+        query: max(unifinops_queue_oldest_queued_age_seconds)
+        threshold: "60"

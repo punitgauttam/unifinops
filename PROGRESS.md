@@ -622,3 +622,51 @@ No rebuild. All work below runs on SYNTHETIC data, and CI uses the mocked LLM on
 **CI**: PR #1 run 47452751627 on 83db5b7, success (6/6).
 
 **Remaining limitations**: see `reports/FINALIZATION_REPORT.md`.
+
+## Performance and scaling (2026-12-05, branch `perf/latency-capacity`)
+
+SYNTHETIC data and the mocked LLM throughout. No live model was called. Details:
+`reports/performance/BASELINE.md`, `reports/performance/OPTIMIZATION_RESULTS.md`,
+`docs/PERFORMANCE_AND_SCALING.md`, `docs/SCALING_RUNBOOK.md`.
+
+**Baseline (main ce9c1c5, laptop, API capped at 2 CPUs)**
+- Read mix: about 210 req/s up to 50 VUs. At 100 VUs it collapsed to 7.7 req/s with 12% errors:
+  a thread-pool vs connection-pool deadlock (CPU 1%, 15 connections idle in transaction).
+- Inline workflows were flat: WF1 about 6/s, WF2 about 10/s, WF3 about 1.2/s.
+- `/approvals` returned 12.7 MB once about 3,000 approvals were pending.
+
+**Changes**
+- Admission control sized to the DB pool, with 503 + `Retry-After`.
+- `API_WORKERS=2` with multiprocess metrics, validated pool settings, and a statement timeout.
+- `/approvals` paging; memoization of immutable reference reads (SQL per WF1 132 -> 99); two list
+  indexes.
+- Commit before respond (session dependency scope).
+- Optional queued execution: PostgreSQL job outbox, `FOR UPDATE SKIP LOCKED` workers with leases,
+  fenced completion, retries with jitter, dead letters, reaper, per-user and depth limits, and a
+  PostgreSQL document store.
+- LLM provider guard: concurrency cap, bounded retries, circuit breaker, all failing closed.
+- Prometheus metrics with bounded labels; `/health/live` and `/health/ready`; an optional
+  Prometheus/Grafana profile.
+- k6 scripts (smoke, read_mix, workflow_submit, spike, capacity); `make perf-smoke` and
+  `make perf-local`; CI job `perf-smoke`.
+- Illustrative k8s/KEDA templates (not deployed).
+
+**After (same limits)**
+- Read mix: 0 errors at every step. 225 req/s with p95 838 ms at 100 VUs; 228 req/s with p95
+  1.8 s at 250 VUs.
+- Inline peaks: WF1 14.1/s, WF2 26.7/s, WF3 3.0/s.
+- Queued mix: ack p95 ≤ 605 ms to 50 VUs, 0 failed jobs.
+- Spike 10 -> 200 VUs: 0 errors, 1,657 of 1,657 jobs succeeded, drained in 257 s.
+- With a simulated 200 ms model delay, WF2 at 50 VUs: inline refused 55% of requests; queued had
+  0 errors with ack p95 524 ms.
+
+**Not run / not verified**: the 1k/5k/10k VU profiles, live-model latency, PgBouncer, multiple
+replicas, the k8s templates, and Streamlit under load.
+
+**Checks (local)**
+- `make check`: 300 passed, coverage 80.50%. The worker and job code is covered by integration
+  tests.
+- `make test-integration`: 70 passed.
+- `make eval`: gate PASS, only latency changed.
+- `make drift`, `make reproduce`: PASS. `make security`: clean.
+- `make perf-smoke` on a fresh queued stack: 0 errors, 55 of 55 jobs succeeded.
