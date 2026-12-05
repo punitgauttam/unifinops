@@ -10,6 +10,7 @@
 | `reproducibility` | push, PR | Same seed gives identical dataset hashes |
 | `security` | push, PR | Bandit static scan and pip-audit dependency audit |
 | `docker` | push, PR | Image builds (no push) |
+| `perf-smoke` | push, PR | Queued-mode API (2 processes) + one worker on PostgreSQL; k6 `smoke.js` at 5 VUs with mocked LLM; fails on errors or failed checks, and if the queue does not drain or any job is dead-lettered. A smoke test, not a capacity test |
 | `release` | tag `vX.Y.Z` | Re-verifies, then builds and pushes image to GHCR |
 
 All workflows use `uv sync --locked`, so `uv.lock` must be committed. CI never calls a live LLM.

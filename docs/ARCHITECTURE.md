@@ -16,6 +16,8 @@ reference institution only. Diagram source: `reports/architecture.mmd`.
 | RAG | `rag/` | Public UC documents, hybrid pgvector + full-text, RRF fusion, citations with provenance |
 | ML | `ml/` | Seeded data generator, anomaly model (review signal), drift check |
 | Audit | `backend/audit.py` | Append-only `audit_events` (DB trigger rejects UPDATE/DELETE/TRUNCATE) |
+| Jobs | `backend/jobs.py`, `workflows/worker.py` | Optional queued execution: `workflow_jobs` outbox in PostgreSQL, workers claim with `FOR UPDATE SKIP LOCKED` |
+| Observability | `backend/observability.py` | Prometheus metrics (bounded labels), admission control, `/health/live`, `/health/ready` |
 
 ## WF1 state machine
 
@@ -90,6 +92,24 @@ Outcome rule: any blocking finding gives `blocked`; else any needs-information f
 - `make stack`: PostgreSQL plus the API container (`scripts/docker_entrypoint.sh` migrates and, with
   `SEED_ON_START=true`, loads the SYNTHETIC dataset and fixture chunks; runs as a non-root user).
   `make ui` runs the dashboard locally against it.
+
+## Execution modes and scaling
+
+- **Inline** (default, `WORKFLOW_EXECUTION_MODE=inline`): the request runs the workflow in its own
+  transaction and returns the result. Used for development, tests, evals and the demo.
+- **Queued** (`WORKFLOW_EXECUTION_MODE=queued`, requires `DOCUMENT_STORE=postgres`): the request
+  validates the role and the input, then stores the PDF (`stored_documents`, by SHA-256) and a
+  `workflow_jobs` row in one transaction, and returns 202 with `/jobs/{id}`. A worker
+  (`python -m workflows.worker`) runs the same orchestrator and writes the run, approval, audit
+  rows and the fenced job completion in one transaction. Delivery is at-least-once; unique
+  idempotency keys make duplicates harmless. Expired leases are requeued or dead-lettered.
+- Each API process limits admitted requests to its DB pool capacity (503 + `Retry-After`
+  otherwise), and the session commits before the response is sent.
+- Live model calls go through a per-process concurrency cap, bounded retries with jitter and a
+  circuit breaker. Every refusal fails closed.
+
+Details, measurements and the connection budget: `docs/PERFORMANCE_AND_SCALING.md`;
+operations: `docs/SCALING_RUNBOOK.md`.
 
 ## Human decision
 

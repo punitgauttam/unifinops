@@ -1,0 +1,315 @@
+{
+ "root_group": {
+  "groups": [],
+  "checks": [
+   {
+    "fails": 0,
+    "name": "wf3 accepted",
+    "path": "::wf3 accepted",
+    "id": "3d79e24d459640ffcbda2d717a63777e",
+    "passes": 26
+   },
+   {
+    "id": "cf519541dadadb65518733ea16a6348e",
+    "passes": 24,
+    "fails": 0,
+    "name": "wf2 accepted",
+    "path": "::wf2 accepted"
+   },
+   {
+    "id": "99cf9d08248f2e05ff034a5c03870c0c",
+    "passes": 44,
+    "fails": 0,
+    "name": "wf1 accepted",
+    "path": "::wf1 accepted"
+   }
+  ],
+  "name": "",
+  "path": "",
+  "id": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ "options": {
+  "noColor": false,
+  "summaryTrendStats": [
+   "avg",
+   "min",
+   "med",
+   "max",
+   "p(90)",
+   "p(95)",
+   "p(99)"
+  ],
+  "summaryTimeUnit": ""
+ },
+ "state": {
+  "isStdOutTTY": false,
+  "isStdErrTTY": false,
+  "testRunDurationMs": 43418.94287
+ },
+ "metrics": {
+  "workflow_queue_wait_ms": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 7371.568699999999,
+    "avg": 4071.944574468084,
+    "min": 144.88400000000001,
+    "med": 4352.005,
+    "max": 7523.54,
+    "p(90)": 6873.634599999999,
+    "p(95)": 7057.6541
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 1,
+    "min": 1,
+    "max": 25
+   }
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 0.02577725,
+    "p(99)": 3.273597600000014,
+    "avg": 0.08586223552123548,
+    "min": 0.002639,
+    "med": 0.008365500000000001,
+    "max": 5.380022,
+    "p(90)": 0.017494
+   }
+  },
+  "http_req_connecting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.01434935328185328,
+    "min": 0,
+    "med": 0,
+    "max": 1.756914,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0.5733225500000003
+   }
+  },
+  "workflow_exec_ms": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 13932.6082,
+    "p(99)": 15271.910779999998,
+    "avg": 4684.655329787233,
+    "min": 344.483,
+    "med": 3213.7765,
+    "max": 15406.811,
+    "p(90)": 12148.973000000002
+   }
+  },
+  "workflow_ack_ms": {
+   "values": {
+    "p(95)": 323.6052479999995,
+    "p(99)": 413.92340881999996,
+    "avg": 96.53840345744678,
+    "min": 11.291968,
+    "med": 30.1705215,
+    "max": 418.636394,
+    "p(90)": 266.4600595
+   },
+   "thresholds": {
+    "p(95)<500": {
+     "ok": true
+    },
+    "p(99)<1500": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 0.48653345000000003,
+    "avg": 0.1491695984555984,
+    "min": 0.014863,
+    "med": 0.12524649999999998,
+    "max": 1.001272,
+    "p(90)": 0.254048,
+    "p(95)": 0.33477925
+   }
+  },
+  "data_received": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 532751,
+    "rate": 12270.013150598845
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1036,
+    "rate": 23.860553286658128
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(90)": 57.960017,
+    "p(95)": 155.8434105,
+    "p(99)": 403.1730890000003,
+    "avg": 34.59347419401547,
+    "min": 3.950228,
+    "med": 13.582653,
+    "max": 663.643844
+   }
+  },
+  "http_req_waiting": {
+   "values": {
+    "p(99)": 402.9489740000003,
+    "avg": 34.37311520366796,
+    "min": 3.863918,
+    "med": 13.483769,
+    "max": 663.510689,
+    "p(90)": 57.7345785,
+    "p(95)": 155.63921525
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_duration": {
+   "contains": "time",
+   "values": {
+    "p(99)": 403.1730890000003,
+    "avg": 34.59347419401547,
+    "min": 3.950228,
+    "med": 13.582653,
+    "max": 663.643844,
+    "p(90)": 57.960017,
+    "p(95)": 155.8434105
+   },
+   "type": "trend"
+  },
+  "http_req_sending": {
+   "contains": "time",
+   "values": {
+    "max": 1.905162,
+    "p(90)": 0.12598700000000002,
+    "p(95)": 0.16263125,
+    "p(99)": 0.5412777,
+    "avg": 0.07118939189189193,
+    "min": 0.009493,
+    "med": 0.0407195
+   },
+   "type": "trend"
+  },
+  "workflow_failed": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 94
+   },
+   "thresholds": {
+    "rate<0.001": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "max": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "avg": 0
+   }
+  },
+  "checks": {
+   "contains": "default",
+   "values": {
+    "passes": 94,
+    "fails": 0,
+    "rate": 1
+   },
+   "type": "rate"
+  },
+  "workflow_e2e_ms": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 19781.399999999994,
+    "p(99)": 21345.95,
+    "avg": 9412.202127659575,
+    "min": 1457,
+    "med": 8253,
+    "max": 21425,
+    "p(90)": 16306.400000000001
+   }
+  },
+  "vus_max": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 94,
+    "rate": 2.164953676588672
+   }
+  },
+  "http_req_failed": {
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 1036
+   },
+   "thresholds": {
+    "rate<0.001": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "rate": 8775.893073695186,
+    "count": 381040
+   }
+  },
+  "iteration_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 9413.117324042554,
+    "min": 1457.279172,
+    "med": 8253.530021499999,
+    "max": 21427.747013,
+    "p(90)": 16308.7524217,
+    "p(95)": 19783.724639999993,
+    "p(99)": 21345.65948048
+   }
+  }
+ }
+}

@@ -1,0 +1,98 @@
+Pager usage is off.
+                                     QUERY PLAN                                     
+------------------------------------------------------------------------------------
+ Limit (actual time=2.468..2.475 rows=20 loops=1)
+   Buffers: shared hit=183
+   ->  Sort (actual time=2.464..2.468 rows=20 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 42kB
+         Buffers: shared hit=183
+         ->  Seq Scan on workflow_runs (actual time=0.017..1.471 rows=3145 loops=1)
+               Buffers: shared hit=180
+ Planning:
+   Buffers: shared hit=153
+ Planning Time: 1.310 ms
+ Execution Time: 3.097 ms
+(12 rows)
+
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.699..0.704 rows=20 loops=1)
+   Buffers: shared hit=180
+   ->  Sort (actual time=0.698..0.700 rows=20 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 35kB
+         Buffers: shared hit=180
+         ->  Seq Scan on workflow_runs (actual time=0.009..0.641 rows=192 loops=1)
+               Filter: (((workflow)::text = 'WF3'::text) AND ((subject_type)::text = 'fund_scan'::text))
+               Rows Removed by Filter: 2953
+               Buffers: shared hit=180
+ Planning Time: 0.106 ms
+ Execution Time: 0.726 ms
+(12 rows)
+
+                                   QUERY PLAN                                   
+--------------------------------------------------------------------------------
+ Limit (actual time=2.141..2.149 rows=50 loops=1)
+   Buffers: shared hit=167
+   ->  Sort (actual time=2.140..2.143 rows=50 loops=1)
+         Sort Key: requested_at DESC
+         Sort Method: top-N heapsort  Memory: 85kB
+         Buffers: shared hit=167
+         ->  Seq Scan on approvals (actual time=0.042..1.587 rows=2953 loops=1)
+               Filter: ((status)::text = 'pending'::text)
+               Buffers: shared hit=167
+ Planning:
+   Buffers: shared hit=80
+ Planning Time: 0.593 ms
+ Execution Time: 2.172 ms
+(13 rows)
+
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Sort (actual time=1.480..1.635 rows=2953 loops=1)
+   Sort Key: requested_at DESC
+   Sort Method: quicksort  Memory: 1178kB
+   Buffers: shared hit=167
+   ->  Seq Scan on approvals (actual time=0.006..0.534 rows=2953 loops=1)
+         Filter: ((status)::text = 'pending'::text)
+         Buffers: shared hit=167
+ Planning Time: 0.061 ms
+ Execution Time: 1.846 ms
+(9 rows)
+
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Sort (actual time=0.406..0.410 rows=39 loops=1)
+   Sort Key: audit_events.id
+   Sort Method: quicksort  Memory: 41kB
+   Buffers: shared hit=9
+   InitPlan 1 (returns $0)
+     ->  Limit (actual time=0.021..0.022 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on workflow_runs (actual time=0.018..0.019 rows=1 loops=1)
+                 Buffers: shared hit=1
+   ->  Bitmap Heap Scan on audit_events (actual time=0.277..0.375 rows=39 loops=1)
+         Recheck Cond: ((correlation_id)::text = ($0)::text)
+         Heap Blocks: exact=3
+         Buffers: shared hit=6
+         ->  Bitmap Index Scan on ix_audit_events_correlation_id (actual time=0.204..0.204 rows=39 loops=1)
+               Index Cond: ((correlation_id)::text = ($0)::text)
+               Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=114
+ Planning Time: 0.759 ms
+ Execution Time: 0.494 ms
+(20 rows)
+
+                                         QUERY PLAN                                         
+--------------------------------------------------------------------------------------------
+ Index Scan using users_token_sha256_key on users (actual time=0.007..0.007 rows=0 loops=1)
+   Index Cond: ((token_sha256)::text = 'x'::text)
+   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=43
+ Planning Time: 0.303 ms
+ Execution Time: 0.020 ms
+(7 rows)
+
