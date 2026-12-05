@@ -139,10 +139,15 @@ def metric(summary: dict[str, Any], name: str, stat: str) -> float | None:
     return round(float(v[stat]), 2) if stat in v else None
 
 
+def k6_cpus(requested: float) -> float:
+    """Docker refuses --cpus above the CPUs it has (2 on a private-repo CI runner)."""
+    return max(0.5, min(requested, float(os.cpu_count() or 1)))
+
+
 def run_step(args: argparse.Namespace, vus: int, label_dir: Path) -> dict[str, Any]:
     result_name = f"{Path(args.script).stem}_{args.tag + '_' if args.tag else ''}{vus}vu.json"
     env = {**os.environ, **token_env()}
-    cmd = ["docker", "run", "--rm", "--network", args.network, "--cpus", str(args.k6_cpus),
+    cmd = ["docker", "run", "--rm", "--network", args.network, "--cpus", str(k6_cpus(args.k6_cpus)),
            "-v", f"{REPO / 'loadtests' / 'k6'}:/scripts:ro",
            "-v", f"{REPO / 'data' / 'synthetic'}:/data:ro",
            "-v", f"{label_dir}:/results"]  # fmt: skip
@@ -248,6 +253,9 @@ def main(argv: list[str] | None = None) -> int:
     failed = [r["vus"] for r in rows if r["k6_exit"] != 0]
     if args.strict and failed:
         print(f"FAIL: k6 reported failures at {failed} VUs (see {label_dir})")
+        for r in rows:
+            if r.get("k6_stderr_tail"):
+                print(f"k6 stderr at {r['vus']} VUs: {r['k6_stderr_tail']}")
         return 1
     return 0
 
